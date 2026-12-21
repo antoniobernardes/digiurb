@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Digi.Urb | Autorização</title>
+<style>body{font:17px/1.6 system-ui;color:#123b3c;background:#eff5f1;margin:12vh auto;padding:20px;max-width:560px}main{background:white;border-radius:18px;padding:8%;border-top:6px solid #167469}b{letter-spacing:.1em}h1{line-height:1.15}button{padding:15px;border:none;border-radius:8px;background:#13594e;color:white;font:inherit;cursor:pointer}</style>
+<main><b>DIGI.URB · ACESSO LOCAL</b><h1>Retorno da autorização</h1><p id="msg">Inicie a autorização pelo coletor local do Digi.Urb. Esta página só funciona ao retornar do Mercado Livre.</p><button hidden>Copiar retorno para o coletor</button><p id="status" role="status"></p></main>
+<script>
+const params=new URLSearchParams(location.search);
+history.replaceState(null,'',location.pathname);
+const msg=document.querySelector('#msg'),btn=document.querySelector('button'),out=document.querySelector('#status');
+if(params.has('error'))msg.textContent='Autorização não concluída. Reinicie o coletor se desejar tentar novamente.';
+else if(params.get('code')&&params.get('state')){
+msg.textContent='Se você iniciou a autorização no seu computador, copie o retorno e cole apenas no campo oculto do coletor local. Não compartilhe no chat. A validação será feita pelo coletor.';
+btn.hidden=false;btn.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify([params.get('state'),params.get('code')]));out.textContent='Copiado. Após colar no coletor, copie um texto comum para substituir o conteúdo da área de transferência e feche esta aba.'}catch{out.textContent='Permita a cópia neste navegador e tente novamente.'}}}
+</script></html>
