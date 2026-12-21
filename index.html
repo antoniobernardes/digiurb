@@ -43,14 +43,46 @@ nav select{min-width:0}
 </style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <nav></nav>
+<style>
+#tools{background:white;padding:14px 18px;border-radius:12px;margin-top:14px;border:1px solid #ceded6}
+#tools header{border:0;padding:0;justify-content:flex-start;align-items:center;font-weight:500}
+#tools label,#tools small{font-size:13px}#tools input{accent-color:#116458;vertical-align:middle}
+#tools select{font-weight:600;max-width:185px}#tools output{font-weight:700;color:#254798}
+#tools fieldset{display:flex;gap:8px 15px;align-items:center;flex-wrap:wrap;border:none;margin:6px 0;padding:0}
+#tools fieldset label{white-space:nowrap;cursor:pointer}
+#tools button:disabled{opacity:.5}
+#tools a,details a{color:#14584e}
+#map{height:555px}
+#map .ringtag{font:600 11px system-ui;color:#254798;border:0;padding:1px 5px;box-shadow:none;background:#fffffff2;border-radius:10px}
+#map .ringtag:before{display:none}
+#map .leaflet-popup-content{line-height:1.5}
+#places button{flex-wrap:wrap}
+#places em{font-style:normal;font-size:12px;color:#315283;flex-basis:100%;padding-left:20px}
+#side button{padding:9px 4px;gap:4px}
+details{background:#e2ece8;padding:14px;border-radius:8px;margin:12px 0;font-size:14px;line-height:1.5}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:650px){#map{height:430px}#tools header{gap:4px}#tools header label{display:flex;align-items:center;justify-content:space-between;width:100%}#tools select{max-width:65%}}
+</style>
+<aside id="tools">
+<header><label>Origem <select id="from"></select></label><label>Destino <select id="to"></select></label>
+<output id="direct"></output><button id="road">Calcular por estrada</button><output id="result" aria-live="polite"></output>
+<a id="ext" target="_blank" rel="noopener">Abrir trajeto ↗</a></header>
+<fieldset id="rings"><small>Raios em linha reta</small></fieldset>
+<fieldset><label><input type="checkbox" id="bases"> ◆ Referências logísticas (4)</label><label><input type="checkbox" id="agents"> ■ Agência a verificar (1)</label><button id="zoomlog">Ver pontos logísticos</button><button id="pair">Ver trecho</button></fieldset>
+<small>Azul · linha reta entre os pontos de referência. Roxo · rota de carro sob consulta. As distâncias independem dos fretes simulados.</small>
+</aside>
 <aside id="geo">
 <div id="map" aria-label="Mapa dos municípios de São Paulo e Rio de Janeiro">Carregando mapa…</div>
 <aside id="side"><h3>Comparar municípios</h3>
 <select id="metric" aria-label="Indicador do mapa"><option>Frete médio</option><option>Prazo médio</option></select>
-<button id="allmap">Ver conjunto</button><div id="scale"></div><div id="places"></div>
-<small>Selecione uma cidade para ver as zonas. Os pontos indicam referências municipais aproximadas, sem localizar os CEPs fictícios. A escala de cores acompanha os filtros.</small>
+<button id="allmap">Ver piloto</button><div id="scale"></div><div id="places"></div>
+<small>Selecione uma cidade para ver as zonas. Os pontos indicam referências municipais aproximadas, sem localizar os CEPs fictícios. A escala de cores acompanha os filtros. As distâncias usam a origem selecionada.</small>
 </aside></aside>
-<article></article><div><table><thead><tr></tr></thead><tbody></tbody></table></div>
+<details><summary>Como interpretar os raios, as rotas e os pontos logísticos</summary>
+<p>Os anéis partem da origem escolhida. Cada linha une pontos à mesma distância sobre uma esfera de raio médio de 6.371 km. O anel contínuo destaca 200 km. O ponto de cada cidade é uma referência aproximada. Os filtros de produto, zona, data e CEP alteram os indicadores, mantendo a origem e o destino para comparação.</p>
+<p>Para testar a faixa de 180 a 220 km por estrada, escolha o destino e clique em <b style="display:inline;font-size:inherit">Calcular por estrada</b>. A estimativa usa uma rota de carro do OSRM sobre o OpenStreetMap. A operação envia as coordenadas selecionadas ao serviço público de rotas, que pode ficar indisponível. “Abrir trajeto” leva os dois pontos ao Google Maps. O percurso real das entregas é desconhecido.</p>
+<p>As quatro referências logísticas têm graus diferentes de confirmação. Clique nos símbolos para ver a fonte. A presença de um ponto não confirma sua operação ou o atendimento de um CEP. A classificação por distância ao CD depende da identificação de qual unidade atende o destino. Para conferir as agências, consulte o <a href="https://envios.mercadolivre.com.br/agencias">Mercado Livre</a>.</p>
+</details><article></article><div><table><thead><tr></tr></thead><tbody></tbody></table></div>
 <p>O frete médio inclui as opções gratuitas. O prazo é a diferença em dias corridos entre a consulta e a data prometida.</p>
 <footer><h2>Como funciona a pesquisa</h2>
 <p>O protocolo prevê comparar o mesmo anúncio, vendedor e quantidade em diferentes CEPs e horários. A proposta é consultar estimativas de envio pela API do Mercado Livre, mediante autorização, sem fazer pedidos. A data prometida não permite determinar quando uma encomenda chegou ou de qual centro de distribuição saiu.</p>
@@ -70,7 +102,7 @@ const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const pos={'Sorocaba':[-23.4969,-47.4451,'top'],'Votorantim':[-23.5446,-47.4388,'bottom'],'Resende':[-22.4705,-44.4509,'left'],'Volta Redonda':[-22.5202,-44.0996,'top'],'Barra Mansa':[-22.5481,-44.1752,'bottom'],'Angra dos Reis':[-23.0011,-44.3196,'bottom']};
 const datePick=add(q('nav'),'select','');datePick.setAttribute('aria-label','Data de consulta');add(datePick,'option','Data · todas').value='';
 for(const dt of new Set(rows.map(r=>r[0])))add(datePick,'option',dt.slice(0,10).split('-').reverse().join('/')).value=dt;
-filters.push([datePick,0]);datePick.onchange=draw;q('#allmap').onclick=draw;q('#metric').onchange=draw;
+filters.push([datePick,0]);datePick.onchange=draw;q('#allmap').onclick=()=>zoomPts(Object.keys(pos).map(coord));q('#metric').onchange=draw;
 const days=r=>(Date.parse(r[10])-Date.parse(r[0].slice(0,10)))/86400000;
 let map,markers;
 if(window.L){
@@ -79,28 +111,94 @@ map=L.map('map',{scrollWheelZoom:false,zoomSnap:.25,minZoom:3,maxZoom:18});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(map);
 markers=L.layerGroup().addTo(map);L.control.scale({imperial:false}).addTo(map);
 }else q('#map').textContent='Mapa indisponível. Os resultados continuam na lista e na tabela.';
+const caps={"Rio Branco":[-9.97499,-67.8243],"Rio de Janeiro":[-22.9129,-43.2003],"Macapá":[0.034934,-51.0694],"Maceió":[-9.66599,-35.735],"Manaus":[-3.11866,-60.0212],"Salvador":[-12.9718,-38.5011],"Porto Alegre":[-30.0318,-51.2065],"Porto Velho":[-8.76077,-63.8999],"Boa Vista":[2.82384,-60.6753],"Florianópolis":[-27.5945,-48.5477],"São Paulo":[-23.5329,-46.6395],"Aracaju":[-10.9091,-37.0677],"Palmas":[-10.24,-48.3558],"Fortaleza":[-3.71664,-38.5423],"Brasília":[-15.7795,-47.9297],"Vitória":[-20.3155,-40.3128],"Goiânia":[-16.6864,-49.2643],"São Luís":[-2.53874,-44.2825],"Cuiabá":[-15.601,-56.0974],"Curitiba":[-25.4195,-49.2646],"Campo Grande":[-20.4486,-54.6295],"Belo Horizonte":[-19.9102,-43.9266],"Belém":[-1.4554,-48.4898],"João Pessoa":[-7.11509,-34.8641],"Recife":[-8.04666,-34.8771],"Teresina":[-5.09194,-42.8034],"Natal":[-5.79357,-35.1986]};
+const hubs={
+'Éden · Sorocaba':[-23.440943,-47.388903,'Sorocaba Business Park. Registro histórico do Mercado Envios. Operação atual não verificada.','https://fulwood.com.br/empreendimento/sorocaba-business-park'],
+'Guitti · Sorocaba':[-23.45546,-47.44495,'Referência da rua pelo CEP. Portaria e função da instalação a confirmar.','https://www.ruacep.com.br/sp/sorocaba/jardim-ibiti-do-paco/18086020-rua-moacyr-ozeas-guitti/'],
+'SRJ3 · Barra Mansa':[-22.5610272,-44.1512625,'Referência de centro de serviços na Dutra, km 268,5. Destinos atendidos a verificar.','https://www.benditoguia.com.br/empresa/mercado-livre-srj3-barra-mansa-rj'],
+'Bresco · Resende':[-22.4506137,-44.3825869,'Condomínio industrial na Dutra, km 298. Referência do SRJ16. Rotas não confirmadas.','https://www.benditoguia.com.br/empresa/bresco-resende-parque-embaixador-rj'],
+'Artscar · Sorocaba':[-23.4635704,-47.4941345,'Ponto Kangu citado em diretório. Credenciamento atual como agência Mercado Livre a verificar.','https://www.benditoguia.com.br/empresa/artscar-ponto-kangu-mercado-livre-jardim-novo-horizonte-sorocaba-sp']};
+const refs={...pos,...caps,...hubs},from=q('#from'),to=q('#to'),road=q('#road'),result=q('#result');
+for(const sel of [from,to])for(const [label,coll] of [['Piloto',pos],['Capitais',caps],['Logística · referências',hubs]]){
+const opt=add(sel,'optgroup','');opt.label=label;for(const name of Object.keys(coll).sort((a,b)=>a.localeCompare(b,'pt-BR')))add(opt,'option',name)}
+from.value='Sorocaba';to.value='Resende';
+const coord=n=>refs[n].slice(0,2),km=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' km';
+const rad=Math.PI/180,R=6371.0088;
+function distance([a,b],[c,d]){return 2*R*Math.asin(Math.sqrt(Math.sin((a-c)*rad/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin((b-d)*rad/2)**2))}
+function dest([a,b],k,t){const f=a*rad,h=k/R,y=Math.asin(Math.sin(f)*Math.cos(h)+Math.cos(f)*Math.sin(h)*Math.cos(t));return [y/rad,b+Math.atan2(Math.sin(t)*Math.sin(h)*Math.cos(f),Math.cos(h)-Math.sin(f)*Math.sin(y))/rad]}
+const radii=[50,100,200,300,500].map(n=>{const l=add(q('#rings'),'label',''),el=add(l,'input','');el.type='checkbox';el.checked=true;el.value=n;l.append(' '+n+' km');el.onchange=draw;return el});
+const toggle=add(q('#rings'),'button','Ocultar raios');toggle.onclick=()=>{const on=!radii.some(x=>x.checked);radii.forEach(x=>x.checked=on);draw()};
+const layer=map&&L.layerGroup().addTo(map),routes=map&&L.layerGroup().addTo(map);
+const zoomPts=pts=>map?.fitBounds(pts,{padding:[35,33],animate:false,maxZoom:13});
+function showDistances(){
+const a=coord(from.value),b=coord(to.value),d=distance(a,b);
+q('#direct').textContent=km(d)+' em linha reta';
+q('#ext').href='https://www.google.com/maps/dir/?api=1&origin='+a.join(',')+'&destination='+b.join(',')+'&travelmode=driving';
+toggle.textContent=radii.some(x=>x.checked)?'Ocultar raios':'Mostrar raios';
+if(!map)return;
+layer.clearLayers();
+const fit=[a,b];
+for(const el of radii.filter(x=>x.checked)){
+const n=+el.value,pts=Array.from({length:181},(_,i)=>dest(a,n,i*Math.PI/90));fit.push(...pts);
+L.polyline(pts,{interactive:false,color:'#284fa0',opacity:n===200?.95:.68,weight:n===200?2.4:1.4,dashArray:n===200?null:'5 4'}).addTo(layer);
+L.tooltip({permanent:true,direction:'center',className:'ringtag',opacity:1}).setLatLng(dest(a,n,({50:4.8,100:2.6,200:.45,300:5.4,500:0})[n])).setContent(n+' km').addTo(layer)}
+if(d>0){const [y,x]=a,[v,u]=b,theta=Math.atan2(Math.sin((u-x)*rad)*Math.cos(v*rad),Math.cos(y*rad)*Math.sin(v*rad)-Math.sin(y*rad)*Math.cos(v*rad)*Math.cos((u-x)*rad));
+L.polyline(Array.from({length:65},(_,j)=>dest(a,d*j/64,theta)),{color:'#244993',weight:2.7}).addTo(layer).bindTooltip(km(d))}
+for(const [name,col] of [[from.value,'#153887'],[to.value,'#87374a']]){
+L.circleMarker(coord(name),{interactive:false,radius:11,fillOpacity:0,color:col,weight:3}).addTo(layer).bindTooltip(name,{permanent:true,direction:name===from.value?'bottom':'top',offset:[0,name===from.value?11:-11]})}
+for(const [name,h] of Object.entries(hubs)){
+const agent=name.startsWith('Artscar');if(!q(agent?'#agents':'#bases').checked)continue;
+const ll=coord(name);fit.push(ll);
+const pop=document.createElement('aside');add(pop,'h3',name);add(pop,'p',h[2]);add(pop,'p',km(distance(a,ll))+' em linha reta da origem');const link=add(pop,'a','Fonte da localização ↗');link.href=h[3];link.target='_blank';link.rel='noopener';
+add(pop,'button','Usar como origem').onclick=()=>{from.value=name;changePair()};
+L.marker(ll,{title:name,icon:L.divIcon({className:'hub',iconSize:[22,22],html:'<span style="font: bold 22px/22px Arial;color:'+(agent?'#86228b':'#9e4910')+';text-shadow:0 0 3px white">'+(agent?'■':'◆')+'</span>'})}).addTo(layer).bindPopup(pop).bindTooltip(name)}
+if(radii.some(x=>x.checked))zoomPts(fit);else zoomPts([...fit,...Object.keys(pos).map(coord)])}
+let version=0,lastRequest=0,busy=false;
+const cache=new Map();
+function changePair(){version++;result.textContent='';routes?.clearLayers();road.disabled=busy||from.value===to.value;draw()}
+from.onchange=to.onchange=changePair;
+q('#pair').onclick=()=>zoomPts([coord(from.value),coord(to.value)]);
+q('#bases').onchange=q('#agents').onchange=draw;
+q('#zoomlog').onclick=()=>{q('#bases').checked=q('#agents').checked=true;draw();zoomPts(Object.keys(hubs).map(coord))};
+road.onclick=async()=>{
+const id=version,a=coord(from.value),b=coord(to.value),key=[a,b].map(x=>x.slice().reverse().join(',')).join(';');
+if(busy||from.value===to.value)return;
+if(!cache.has(key)&&Date.now()-lastRequest<1200){result.textContent='Aguarde um instante e tente novamente.';return}
+busy=true;road.disabled=true;result.textContent='Calculando…';routes?.clearLayers();
+try{
+if(!cache.has(key)){
+lastRequest=Date.now();
+const resp=await fetch('https://router.project-osrm.org/route/v1/driving/'+key+'?overview=simplified&geometries=geojson&steps=false',{signal:AbortSignal.timeout(15000)});
+const data=await resp.json();if(!resp.ok||data.code!=='Ok'||!data.routes?.length)throw Error();cache.set(key,data.routes[0])}
+if(id!==version)return;
+const r=cache.get(key);result.textContent=km(r.distance/1000)+' por estrada';
+if(map){const path=L.geoJSON(r.geometry,{style:{color:'#7628ae',weight:5,opacity:.85}}).addTo(routes);zoomPts(path.getBounds())}
+}catch(e){if(id===version)result.textContent='Rota indisponível. Use “Abrir trajeto”.'}
+finally{busy=false;road.disabled=from.value===to.value}};
+if(map)map.attributionControl.addAttribution('<a href="https://project-osrm.org/">OSRM</a> · <a href="https://www.openstreetmap.org/fixthemap">Corrigir mapa</a>');
+
 function geo(data){
 const time=q('#metric').selectedIndex===1;
 const avg=rs=>rs.reduce((n,r)=>n+(time?days(r):r[8]),0)/rs.length;
 const fmt=n=>time?n.toFixed(1).replace('.',',')+' d':money(n);
 const group=Object.keys(pos).map(c=>[c,data.filter(r=>r[1]===c)]).filter(x=>x[1].length).sort((a,b)=>avg(a[1])-avg(b[1]));
-markers?.clearLayers();const list=q('#places'),scale=q('#scale');list.replaceChildren();scale.replaceChildren();
+markers?.clearLayers();showDistances();const list=q('#places'),scale=q('#scale');list.replaceChildren();scale.replaceChildren();
 if(!group.length){list.textContent='Sem resultados. Limpe os filtros.';return}
 const low=avg(group[0][1]),high=avg(group.at(-1)[1]);
 if(low===high)scale.textContent='Média · '+fmt(low);else{add(scale,'span',fmt(low));add(scale,'i','');add(scale,'span',fmt(high))}
-if(map){const pts=group.map(([c])=>pos[c].slice(0,2));map.fitBounds(pts,{padding:[54,75],maxZoom:11,animate:false})}
+
 for(const [city,rs] of group){
 const n=avg(rs),k=(n-low)/(high-low||1),color=k<.5?'rgb('+[21+Math.round(382*k),121+Math.round(78*k),108-Math.round(134*k)]+')':'rgb('+[212-Math.round(60*(k-.5)),160-Math.round(198*(k-.5)),41-Math.round(2*(k-.5))]+')';
-const btn=add(list,'button','');add(btn,'i','').style.background=color;btn.append(city);add(btn,'span',fmt(n));
+const btn=add(list,'button','');add(btn,'i','').style.background=color;btn.append(city);add(btn,'span',fmt(n));add(btn,'em',city===from.value?'Origem':km(distance(coord(from.value),coord(city)))+' em linha reta');
 if(!map)continue;
 const [lat,lon,dir]=pos[city],pt=[lat,lon];
 const pin=L.circleMarker(pt,{radius:8,weight:2,color:'white',fillColor:color,fillOpacity:1}).addTo(markers);
 const box=document.createElement('aside');add(box,'h3',city+' · '+(lon<-46?'SP':'RJ'));add(box,'small',rs.length+' opções simuladas');
 for(const z of ['Centro','Intermediária','Periferia']){const zs=rs.filter(r=>r[2]===z);if(zs.length)add(box,'p',z+' · '+fmt(avg(zs)))}
 const select=add(box,'button','Filtrar município');select.onclick=()=>{filters[0][0].value=city;draw()};
-pin.bindPopup(box,{minWidth:185});
+add(box,'button','Usar como destino').onclick=()=>{to.value=city;changePair()};pin.bindPopup(box,{minWidth:185});
 btn.onclick=()=>{map.setView(pt,11,{animate:false});pin.openPopup()};
-if(map.getSize().x>490||group.length===1)pin.bindTooltip(city,{permanent:true,direction:dir,offset:dir==='top'?[0,-7]:dir==='left'?[-7,0]:[0,7],opacity:1,interactive:false});else pin.bindTooltip(city)
+pin.bindTooltip(city+' · '+fmt(n))
 }}
 
 function draw(){
