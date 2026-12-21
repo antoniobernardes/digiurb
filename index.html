@@ -141,7 +141,7 @@ const fit=[a,b];
 for(const el of radii.filter(x=>x.checked)){
 const n=+el.value,pts=Array.from({length:181},(_,i)=>dest(a,n,i*Math.PI/90));fit.push(...pts);
 L.polyline(pts,{interactive:false,color:'#284fa0',opacity:n===200?.95:.68,weight:n===200?2.4:1.4,dashArray:n===200?null:'5 4'}).addTo(layer);
-L.tooltip({permanent:true,direction:'center',className:'ringtag',opacity:1}).setLatLng(dest(a,n,({50:4.8,100:2.6,200:.45,300:5.4,500:0})[n])).setContent(n+' km').addTo(layer)}
+L.tooltip({permanent:true,direction:'center',className:'ringtag',opacity:1}).setLatLng(dest(a,n,({50:4.8,100:0,200:.45,300:5.4,500:0})[n])).setContent(n+' km').addTo(layer)}
 if(d>0){const [y,x]=a,[v,u]=b,theta=Math.atan2(Math.sin((u-x)*rad)*Math.cos(v*rad),Math.cos(y*rad)*Math.sin(v*rad)-Math.sin(y*rad)*Math.cos(v*rad)*Math.cos((u-x)*rad));
 L.polyline(Array.from({length:65},(_,j)=>dest(a,d*j/64,theta)),{color:'#244993',weight:2.7}).addTo(layer).bindTooltip(km(d))}
 for(const [name,col] of [[from.value,'#153887'],[to.value,'#87374a']]){
