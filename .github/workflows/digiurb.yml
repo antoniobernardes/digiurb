@@ -1,5 +1,8 @@
 name: Digi.Urb
 on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/digiurb.yml", "coleta/**", "site/**"]
   workflow_dispatch:
     inputs:
       tarefa:
@@ -17,11 +20,12 @@ permissions:
   contents: read
 jobs:
   preparar:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.COLETAS_ATIVAS == 'sim')
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.COLETAS_ATIVAS == 'sim')
     runs-on: ubuntu-latest
     timeout-minutes: 65
     permissions:
       contents: write
+      pages: write
     outputs:
       publicar: ${{ steps.task.outputs.publicar }}
     steps:
@@ -35,6 +39,7 @@ jobs:
           CRON: ${{ github.event.schedule }}
           PAGES: ${{ vars.PUBLICAR_PAGES }}
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then TAREFA=validar; fi
           if [[ "$CRON" == "13 11 * * 1" ]]; then
             if (( 10#$(TZ=America/Sao_Paulo date +%d) <= 7 )); then TAREFA=google; else TAREFA=ignorar; fi
           elif [[ "$CRON" == "17 12 * * 1" ]]; then TAREFA=fretes; fi
@@ -69,6 +74,8 @@ jobs:
         run: node coleta/google.mjs
       - name: Conferir e registrar somente resultados completos
         if: steps.task.outputs.tipo == 'fretes' || steps.task.outputs.tipo == 'google'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           GITHUB_STEP_SUMMARY='' node coleta/testar.mjs
           git config user.name "github-actions[bot]"
@@ -77,6 +84,9 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Digi.Urb • atualizar dados verificados"
             git push origin HEAD:main
+            if [[ "${{ steps.task.outputs.publicar }}" != sim ]]; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            fi
           fi
       - uses: actions/upload-pages-artifact@v4
         if: steps.task.outputs.publicar == 'sim'
