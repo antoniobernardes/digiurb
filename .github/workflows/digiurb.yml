@@ -1,0 +1,97 @@
+name: Digi.Urb
+on:
+  workflow_dispatch:
+    inputs:
+      tarefa:
+        description: Operação
+        type: choice
+        options: [validar, publicar, fretes, google]
+        default: validar
+  schedule:
+    - cron: '13 11 * * 1'
+    - cron: '17 12 * * 1'
+concurrency:
+  group: digiurb-publicacao
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.COLETAS_ATIVAS == 'sim')
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: write
+    outputs:
+      publicar: ${{ steps.task.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: task
+        env:
+          TAREFA: ${{ inputs.tarefa }}
+          CRON: ${{ github.event.schedule }}
+          PAGES: ${{ vars.PUBLICAR_PAGES }}
+        run: |
+          if [[ "$CRON" == "13 11 * * 1" ]]; then
+            if (( 10#$(TZ=America/Sao_Paulo date +%d) <= 7 )); then TAREFA=google; else TAREFA=ignorar; fi
+          elif [[ "$CRON" == "17 12 * * 1" ]]; then TAREFA=fretes; fi
+          echo "tipo=$TAREFA" >> "$GITHUB_OUTPUT"
+          echo "data=$(TZ=America/Sao_Paulo date +%F)" >> "$GITHUB_OUTPUT"
+          if [[ "$PAGES" == sim && "$TAREFA" =~ ^(publicar|fretes|google)$ ]]; then echo "publicar=sim" >> "$GITHUB_OUTPUT"; fi
+      - name: Validar mapas e recuperação em ambiente simulado
+        if: steps.task.outputs.tipo != 'ignorar'
+        run: GITHUB_STEP_SUMMARY='' node coleta/testar.mjs
+      - uses: actions/cache/restore@v4
+        if: steps.task.outputs.tipo == 'fretes'
+        with:
+          path: .state
+          key: fretes-${{ steps.task.outputs.data }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fretes-${{ steps.task.outputs.data }}-
+      - name: Consultar fretes
+        if: steps.task.outputs.tipo == 'fretes'
+        env:
+          MELI_ACCESS_TOKEN: ${{ secrets.MELI_ACCESS_TOKEN }}
+          MELI_CLIENT_ID: ${{ secrets.MELI_CLIENT_ID }}
+          MELI_CLIENT_SECRET: ${{ secrets.MELI_CLIENT_SECRET }}
+          MELI_REFRESH_TOKEN: ${{ secrets.MELI_REFRESH_TOKEN }}
+          ROTATION_TOKEN: ${{ secrets.ROTATION_TOKEN }}
+        run: node coleta/coletar.mjs
+      - uses: actions/cache/save@v4
+        if: failure() && steps.task.outputs.tipo == 'fretes' && hashFiles('.state/parcial.json') != ''
+        with:
+          path: .state
+          key: fretes-${{ steps.task.outputs.data }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Consultar Google Shopping Brasil
+        if: steps.task.outputs.tipo == 'google'
+        run: node coleta/google.mjs
+      - name: Conferir e registrar somente resultados completos
+        if: steps.task.outputs.tipo == 'fretes' || steps.task.outputs.tipo == 'google'
+        run: |
+          GITHUB_STEP_SUMMARY='' node coleta/testar.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/atlas
+          if ! git diff --cached --quiet; then
+            git commit -m "Digi.Urb • atualizar dados verificados"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.task.outputs.publicar == 'sim'
+        with:
+          path: site
+  publicar:
+    needs: preparar
+    if: needs.preparar.outputs.publicar == 'sim'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
