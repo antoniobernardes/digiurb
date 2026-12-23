@@ -32,3 +32,31 @@ body > footer.wrap{display:none!important}
 .btn.primary{font-weight:700}.check input:checked{background:var(--accent)}.choice[aria-pressed=true]:after{box-shadow:inset 0 0 0 2px white}.choice[aria-pressed=true] svg{color:#d85c00}
 .filters input#cep{width:100%;padding:11px 12px;border-radius:8px;border:1px solid #d4d8de;font-size:15px}
 @media(max-width:850px){.brand img{width:122px}header .wrap{padding-top:3px}.datebar{gap:9px 16px}.datebar select{max-width:100%}}
+.mapTitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 14px}.mapTitle small{font-size:14px;color:var(--muted)}
+.access{max-width:480px;margin:4vh auto;padding:clamp(20px,3vw,34px)}.access p{margin:12px 0}.access label,.access small{display:block;margin-top:16px}.access label{font-size:14px;font-weight:600}.access input{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #cbd0d6;border-radius:7px;font-size:16px}.access button{width:100%}#accessError{font-size:14px;color:#9d3011}.privateBar{margin-bottom:16px}
+@media(max-width:850px){.mapTitle small{font-size:13px}.privateBar .row{gap:6px}}
+@media(max-width:850px){nav{flex-wrap:wrap;gap:0 16px;padding-top:5px}nav a{height:37px}nav a[href="#privada"] svg{display:inline-block;width:15px}}
+@media(min-width:851px) and (max-width:1210px){header .wrap{gap:20px}nav{gap:16px}.uni{display:none}nav a{font-size:14px}}
+
+/* Cartografia e seletor no fim do painel de camadas */
+.atlasView .wrap{width:calc(100% - clamp(24px,3.2vw,72px))}
+.atlasView .title{padding:16px 0}
+.atlasView .mapwrap{min-height:clamp(520px,calc(100dvh - 218px),1400px)}
+.shell aside .datebar{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.datebar label{font-weight:650;margin-bottom:7px}
+.datebar select{width:100%;padding-block:10px}
+.datebar small:not(:empty){display:block;margin-top:6px}
+#mapCredits{line-height:1.35}
+#mapCredits div+div{margin-top:3px}
+#mapCredits summary{cursor:pointer;font-weight:650;color:var(--ink);padding-top:8px;width:fit-content}
+#mapCredits details p{text-align:left;line-height:1.35;margin-top:1em;max-width:95ch}
+#mapCredits details a{text-decoration:underline}
+#view .privateBar + .box .btn[download]{display:inline-flex;margin:6px 8px 0 0}
+@media(max-width:850px){
+ .atlasView .mapwrap{min-height:clamp(400px,68dvh,800px)}
+ .shell aside .datebar{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px}
+ .datebar label{margin:0;font-size:13px}
+ .datebar select{flex:1;min-width:164px;font-size:13px;padding-block:8px}
+ .atlasView .title h1{font-size:clamp(22px,5vw,28px)}
+ .privateBar select{max-width:100%}
+}

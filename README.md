@@ -4,6 +4,8 @@ O atlas estático em `site/` lê apenas os arquivos publicados. O mapa reúne se
 
 ## Privacidade e acesso
 
+O menu **Área privada** abre o ambiente protegido do Digi.Urb, que exige conta autorizada e senha. Dados, Infraestrutura e Histórico funcionam nesse ambiente. O Pages não recebe planilhas de infraestrutura nem autentica usuários. O seletor de período usa somente as rodadas disponíveis no atlas público. As bases públicas generalizadas já publicadas continuam acessíveis. As coletas do GitHub e as do ambiente privado têm armazenamento independente.
+
 A versão pública representa todos os pontos pelo centro de células de 1 km no sistema SIRGAS 2000 / UTM 23S. Tabelas e CSVs públicos não contêm latitude ou longitude. Vários pontos podem coincidir. A generalização se aplica aos marcadores. As superfícies interpoladas mantêm o cálculo original. CEPs continuam públicos e podem indicar ruas. Mantenha as coordenadas originais no ambiente privado existente. Jamais carregue a base exata, respostas brutas, arquivos .env, tokens ou a pasta .state em um repositório público. O histórico do Git também é público.
 
 ## Executar e validar
