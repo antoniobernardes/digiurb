@@ -8,6 +8,12 @@ O menu **Área privada** abre o ambiente protegido do Digi.Urb, que exige conta 
 
 A versão pública representa todos os pontos pelo centro de células de 1 km no sistema SIRGAS 2000 / UTM 23S. Tabelas e CSVs públicos não contêm latitude ou longitude. Vários pontos podem coincidir. A generalização se aplica aos marcadores. As superfícies interpoladas mantêm o cálculo original. CEPs continuam públicos e podem indicar ruas. Mantenha as coordenadas originais no ambiente privado existente. Jamais carregue a base exata, respostas brutas, arquivos .env, tokens ou a pasta .state em um repositório público. O histórico do Git também é público.
 
+## Administração
+
+Abra Área privada e selecione Administração. As ações fretes e google usam o fluxo Digi.Urb em main. Publicar mapas solicita a republicação da versão validada do repositório. Os resultados da coleta privada não são enviados ao GitHub. O painel lê o índice público, valida cada rodada acessada e mostra o histórico e os erros de execução. A agenda do GitHub é informada pela última execução identificada. A previsão do ChatGPT é calculada segundo os horários registrados, sem consultar o serviço de automações.
+
+Para uma execução manual pelo painel, use um token granular com Actions em leitura e escrita limitado a antoniobernardes/digiurb. O painel também funciona com a credencial configurada como segredo DIGIURB_ACTIONS_TOKEN no servidor privado. Nunca inclua credenciais nos arquivos do projeto. Outra opção é abrir Actions no GitHub e escolher a tarefa manualmente.
+
 ## Executar e validar
 
 Use Node.js 24, sem bibliotecas adicionais. Na raiz do projeto execute `node coleta/testar.mjs`. As falhas simuladas usam uma pasta temporária. Para ver os mapas, sirva a pasta com `python -m http.server 8090 --bind 127.0.0.1 --directory site` e abra http://127.0.0.1:8090/. Use HTTP porque a abertura direta de index.html como arquivo impede carregamentos locais.
