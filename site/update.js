@@ -5,7 +5,10 @@ const shot=()=>live?.start.slice(0,10)||'2026-12-21'
 const stamp=()=>shot().replaceAll('-','')
 const windowLabel=()=>live?live.start.slice(11,16)+' às '+live.end.slice(11,16):'21h33 às 21h39'
 const support=(k,num)=>Object.values(D.summary).filter(x=>x.n[k]===num).length
-function controls(){monthlyPanel()}
+function controls(){
+ $('view').insertAdjacentHTML('afterbegin','<div id="updatePanel"></div>')
+ monthlyPanel()
+}
 async function readData(file){
  const r=await fetch('atlas/'+file+'.json',{cache:'no-store'})
  if(!r.ok)throw Error('Rodada indisponível.')
