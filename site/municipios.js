@@ -30,8 +30,8 @@ function selectionName(){
  const names=[...selectedCities].sort((a,b)=>a.localeCompare(b,'pt-BR'))
  return !names.length?'Região Metropolitana de Sorocaba':names.length<4?names.join(' · '):names.length+' municípios da Região Metropolitana de Sorocaba'
 }
-function cityPicker(){
- const names=D.cities.map(c=>c[0]).sort((a,b)=>a.localeCompare(b,'pt-BR'))
+function cityPicker(towns=D.cities){
+ const names=towns.map(c=>c[0]).sort((a,b)=>a.localeCompare(b,'pt-BR'))
  const aside=document.querySelector('.shell aside')
  aside.insertAdjacentHTML('afterbegin',`<div class="municipal">
  <span id="cityLabel" class="label">Município</span>

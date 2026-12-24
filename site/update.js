@@ -27,7 +27,7 @@ async function prepare(data){
  if(data.products.length!==6||data.products.some(p=>Object.keys(p.r).length!==197))throw Error('Rodada incompleta.')
  const {order,grid}=await (gridPromise??=loadGrid().catch(e=>{gridPromise=null;throw e}))
  const s=synthesize(data.products,order),colors=initial.colors.slice()
- colors[3]=['#b44942','#e88355','#f6c770','#f3e490','#badbad','#84caba','#005850']
+ colors[3]=initial.colors[0].slice()
  const urls=[]
  for(let k=0;k<6;k++){
   const canvas=document.createElement('canvas')
@@ -47,8 +47,12 @@ function activate({data,urls,colors,s}){
  temporal=1
 }
 async function boot(){
- initial=await fetch('atlas/base.json').then(r=>r.json())
+ initial=await fetch('atlas/base.json?v=55').then(r=>r.json())
  D=initial
  await startProtocol()
- window.addEventListener('hashchange',render);render()
+ atlasReady=true
+ document.addEventListener('visibilitychange',refreshVisibleMap)
+ window.addEventListener('pageshow',e=>{if(e.persisted)refreshVisibleMap()})
+ setInterval(refreshVisibleMap,300000)
+ if(isScientific())render()
 }

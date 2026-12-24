@@ -14,7 +14,7 @@ async function startProtocol(){
   if(/^r[0-9]{14}$/.test(row.id)&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(row.start))remember({id:row.id,start:row.start})
  }
  for(const run of sortedRuns().filter(x=>x.id!==pilot)){
-  try{activate(await prepare(await loadRun(run.id)));return}
+  try{latestMap=await prepare(await loadRun(run.id));activate(latestMap);return}
   catch{runs.delete(run.id);progressText='Não foi possível conferir a rodada mais recente. Exibindo a última disponível.'}
  }
 }
@@ -24,14 +24,47 @@ async function loadRun(id){
  return r
 }
 function paintDates(pics,bounds){
- const raster=L.imageOverlay(rasters[layer]||'atlas/sintese-'+layer+'.png',bounds,{pane:'colors'}).addTo(pics)
+ const raster=L.imageOverlay(rasters[layer]||'atlas/sintese-'+layer+'.png?v=55',bounds,{pane:'colors'}).addTo(pics)
  if(selectedCities.size)raster.getElement().style.clipPath='url(#cityMask)'
 }
 function monthlyPanel(){
  if(!matrix)return
  const sizes=['Pequeno','Médio','Grande'],price=x=>x.price<=250?0:x.price<=2500?1:2
- const cells=sizes.map((s,i)=>[s,...sizes.map((_,j)=>matrix.items.filter(x=>x.size===i&&price(x)===j).map(x=>'<a target="_blank" rel="noopener" href="'+safe(x.source)+'">'+safe(x.name)+' · #'+x.rank+'</a><br>'+money(x.price)).join('<br>')||'Sem candidato verificado')])
+ const cells=sizes.map((s,i)=>[s,...sizes.map((_,j)=>matrix.items.filter(x=>x.size===i&&price(x)===j).map(x=>'<div class="item"><img src="intro/prod'+matrix.items.indexOf(x)+'.jpg" alt=""><div><a target="_blank" rel="noopener" href="'+safe(x.source)+'">'+safe(x.name)+' · #'+x.rank+'</a><br>'+money(x.price)+'</div></div>').join('')||'Sem candidato verificado')])
  const checked=googleData?.checked?.slice(0,10)
  const dates='<div class="matrixDates"><span>'+(checked?'Google':'Google (tentativa)')+' · <strong>'+date(checked||'2026-12-22')+'</strong></span><span>Mercado Livre · <strong>'+date(shot())+'</strong></span></div>'
- $('updatePanel').insertAdjacentHTML('afterend','<section class="box"><h2>Buscas no Google Brasil</h2>'+dates+table(['Porte','Até R$ 250','Acima de R$ 250 até R$ 2.500','Acima de R$ 2.500'],cells)+'</section>')
+ $('updatePanel').insertAdjacentHTML('afterend','<section class="box catalog">'+table(['Porte','Até R$ 250','Acima de R$ 250 até R$ 2.500','Acima de R$ 2.500'],cells)+dates+'<small>Imagens ilustrativas.</small></section>')
+ const grid=document.querySelector('.catalog table')
+ for(const row of grid.tBodies[0].rows){
+  row.cells[0].insertAdjacentHTML('afterbegin',icon('produtos'))
+  for(const cell of [...row.cells].slice(1)){
+   const caption=document.createElement('span')
+   caption.className='priceBand'
+   caption.setAttribute('aria-hidden','true')
+   caption.textContent=grid.tHead.rows[0].cells[cell.cellIndex].textContent
+   cell.prepend(caption)
+  }
+ }
+}
+function saveRows(name,rows){
+ const a=document.createElement('a');a.href=csvUrl(rows);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+
+let latestMap=null,checkingMap=false
+const onMaps=()=>location.hash==='#mapa'
+async function refreshVisibleMap(){
+ if(checkingMap||!onMaps()||document.hidden)return
+ checkingMap=true
+ try{
+  const history=await readData('history')
+  for(const row of history.filter(r=>/^r[0-9]{14}$/.test(r.id)&&r.start>(live?.start||'')).sort((a,b)=>b.start.localeCompare(a.start))){
+   try{
+    const data=await readData('history/'+row.id)
+    if(data.id!==row.id||data.start!==row.start)continue
+    latestMap=await prepare(data)
+    if(onMaps()){activate(latestMap);render()}
+    break
+   }catch{}
+  }
+ }catch{}finally{checkingMap=false}
 }

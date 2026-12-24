@@ -1,5 +1,10 @@
 const digiText=(()=>{
 const dictionary={
+'Fotos disponíveis na Plataforma Lattes do CNPq.':['Available photos from the CNPq Lattes Platform.','Fotos disponibles en la Plataforma Lattes del CNPq.'],
+'Esquema de amostragem · anéis de 5 km':['Sampling diagram · 5 km rings','Esquema de muestreo · anillos de 5 km'],
+'Ver perfil':['View profile','Ver perfil'],
+'Início':['Home','Inicio'],'Sobre':['About','Acerca de'],'Contato':['Contact','Contacto'],'Acessar observatório':['Open observatory','Acceder al observatorio'],'Matriz de produtos':['Product matrix','Matriz de productos'],'Produtos monitorados':['Monitored products','Productos monitoreados'],'Imagens ilustrativas.':['Illustrative images.','Imágenes ilustrativas.'],'Voltar ao início':['Back to home','Volver al inicio'],'Coordenação':['Coordination','Coordinación'],'Departamento de Geografia, Turismo e Humanidades':['Department of Geography, Tourism and Humanities','Departamento de Geografía, Turismo y Humanidades'],'Observatório do consumo digital':['Digital Consumption Observatory','Observatorio del consumo digital'],'Como o endereço muda o prazo e o preço de uma entrega?':['How does your address affect delivery times and costs?','¿Cómo influye la dirección en los plazos y precios de entrega?'],'O Digi.Urb investiga a geografia do consumo digital. Comparamos as opções de frete oferecidas pelo Mercado Livre para diferentes produtos e localidades.':['Digi.Urb explores the geography of digital consumption. We compare Mercado Livre shipping options across products and places.','Digi.Urb estudia la geografía del consumo digital. Comparamos las opciones de envío de Mercado Livre para distintos productos y lugares.'],'Os mapas mostram as condições oferecidas no momento da consulta. Os prazos são estimativas da plataforma.':['Maps show the offers available at the time of collection. Delivery times are platform estimates.','Los mapas muestran las ofertas disponibles en el momento de la consulta. Los plazos son estimaciones de la plataforma.'],
+"Com oferta": ["With offers", "Con oferta"], "Localidade a conferir": ["Location to verify", "Localidad por verificar"], "Teste de 24/12/2026 · um CEP por município da região. A coluna de localidades inclui ofertas em que o nome retornado difere do município cadastrado. Os erros ficam fora das ofertas.": ["Test on 24/12/2026 · one postal code per municipality in the region. Locations to verify are offers with a different place name. Errors are excluded from offers.", "Prueba del 24/12/2026 · un código postal por municipio de la región. Las localidades por verificar incluyen ofertas con un nombre diferente al municipio registrado. Los errores se excluyen de las ofertas."],"AMOSTRA DE ENDEREÇOS": ["ADDRESS SAMPLE", "MUESTRA DE DIRECCIONES"], "Amostra preliminar · fretes em validação": ["Preview · no shipping quotes shown", "Vista previa · sin cotizaciones de envío"], "Sub-região": ["Subregion", "Subregión"], "Todas": ["All", "Todas"], "Distância viária": ["Road distance", "Distancia vial"], "Pontos da amostra": ["Sample points", "Puntos de la muestra"], "Todas as faixas": ["All distance bands", "Todas las franjas"], "Baixar cobertura CSV": ["Download coverage CSV", "Descargar cobertura CSV"], "Centro de referência": ["Reference center", "Centro de referencia"], "Grade de 1 km · cor pela faixa central da célula.": ["1 km grid · color shows the middle distance band in each cell.", "Cuadrícula de 1 km · color según la franja central de cada celda."], "Cesta de referência · sem cotações regionais validadas.": ["Reference basket · no validated regional survey yet.", "Cesta de referencia · sin ronda regional validada."], "Ver amostra": ["View sample", "Ver muestra"], "Amostras do Rio de Janeiro": ["Rio de Janeiro samples", "Muestras de Río de Janeiro"], "Endereços": ["Addresses", "Direcciones"], "Origem": ["Origin", "Origen"], "Teste de frete · CSV": ["Shipping test · CSV", "Prueba de envío · CSV"], "Selecionamos 20 endereços residenciais por faixa viária de 5 km, com prioridade para municípios ainda sem pontos, diversidade de CEPs e dispersão espacial. Cada CEP contará uma vez por anúncio na consulta de frete.": ["We selected 20 residential addresses per 5 km road distance band, prioritizing municipalities without points, postal code diversity and spatial dispersion. Each postal code counts once per listing.", "Seleccionamos 20 direcciones residenciales por franja vial de 5 km, priorizando municipios sin puntos, diversidad de códigos postales y dispersión espacial. Cada código contará una vez por anuncio."], "O cálculo parte do centro de Volta Redonda ou de Angra dos Reis. Usamos a menor distância em uma rede viária dirigida do OpenStreetMap, com acesso ao nó mais próximo em até 120 m. São aproximações, sem travessias marítimas ou validação de todas as restrições de conversão. Localidades insulares ficam fora desta etapa.": ["Distances start in central Volta Redonda or Angra dos Reis. We calculate shortest paths on a directed OpenStreetMap road network with a maximum distance of 120 m to the nearest node. Estimates exclude sea crossings and do not account for every turn restriction. Islands are excluded at this stage.", "El cálculo parte del centro de Volta Redonda o Angra dos Reis. Usamos la distancia mínima en una red vial dirigida de OpenStreetMap, con hasta 120 m al nodo más cercano. Las estimaciones excluyen cruces marítimos y no validan todas las restricciones de giro. Esta etapa excluye las islas."], "O mapa agrupa os pontos em células de 1 km. CEPs do CNEFE 2022 ainda precisam de validação postal. A seleção de uma sub-região ou município filtra a amostra original.": ["The map groups points in 1 km cells. Postal codes from CNEFE 2022 still need validation. Selecting a subregion or municipality filters the original sample.", "El mapa agrupa los puntos en celdas de 1 km. Los códigos del CNEFE 2022 requieren validación postal. La selección de una subregión o municipio filtra la muestra original."],
  "Mapas": [
   "Maps",
   "Mapas"
@@ -724,6 +729,546 @@ const dictionary={
   "Unable to open the atlas. Reload the page.",
   "No se pudo abrir el atlas. Recarga la página."
  ],
+ "Verificando acesso…": [
+  "Checking access…",
+  "Verificando acceso…"
+ ],
+ "Acesso aos dados da pesquisa": [
+  "Research data access",
+  "Acceso a los datos de investigación"
+ ],
+ "Digite a senha para consultar e exportar as coordenadas exatas dos 500 pontos.": [
+  "Enter your password to view and export the exact coordinates of all 500 points.",
+  "Introduce la contraseña para consultar y exportar las coordenadas exactas de los 500 puntos."
+ ],
+ "Crie sua senha": [
+  "Create your password",
+  "Crea tu contraseña"
+ ],
+ "No primeiro acesso, escolha uma senha de 12 a 128 caracteres. Guarde-a em um local seguro.": [
+  "On your first visit, choose a password of 12 to 128 characters. Keep it safe.",
+  "En el primer acceso, elige una contraseña de 12 a 128 caracteres. Guárdala en un lugar seguro."
+ ],
+ "Senha": [
+  "Password",
+  "Contraseña"
+ ],
+ "Confirme a senha": [
+  "Confirm password",
+  "Confirma la contraseña"
+ ],
+ "Criar senha e entrar": [
+  "Create password and sign in",
+  "Crear contraseña e ingresar"
+ ],
+ "Entrar": [
+  "Sign in",
+  "Ingresar"
+ ],
+ "A sessão termina após 15 minutos.": [
+  "The session ends after 15 minutes.",
+  "La sesión finaliza después de 15 minutos."
+ ],
+ "As senhas não coincidem.": [
+  "Passwords do not match.",
+  "Las contraseñas no coinciden."
+ ],
+ "Senha incorreta.": [
+  "Incorrect password.",
+  "Contraseña incorrecta."
+ ],
+ "Sessão encerrada. Entre novamente.": [
+  "Session ended. Sign in again.",
+  "Sesión finalizada. Vuelve a ingresar."
+ ],
+ "Carregando os dados protegidos…": [
+  "Loading protected data…",
+  "Cargando datos protegidos…"
+ ],
+ "Encerrando sessão…": [
+  "Signing out…",
+  "Cerrando sesión…"
+ ],
+ "Falha na coleta.": [
+  "Data collection failed.",
+  "Error de recolección."
+ ],
+ "Todos os produtos": [
+  "All products",
+  "Todos los productos"
+ ],
+ "Digite o CEP": [
+  "Enter postal code",
+  "Introduce el código postal"
+ ],
+ "Exportar seleção": [
+  "Export selection",
+  "Exportar selección"
+ ],
+ "O código abre o anúncio no Mercado Livre. Latitude e longitude indicam o ponto da amostra em graus decimais (WGS 84). Selecione o ponto para consultar suas coordenadas. O mapa geral mostra apenas a célula de 1 km. A cotação vale para todo o CEP.": [
+  "The code opens the Mercado Livre listing. Latitude and longitude locate the sample point in decimal degrees (WGS 84). Select a point to view its coordinates. The overview map shows only the 1 km cell. The quote applies to the entire postal code.",
+  "El código abre el anuncio en Mercado Livre. La latitud y longitud indican el punto de muestra en grados decimales (WGS 84). Selecciona un punto para ver sus coordenadas. El mapa general muestra solo la celda de 1 km. La cotización se aplica a todo el código postal."
+ ],
+ "O traço indica ausência de oferta ou de comparação aplicável.": [
+  "A dash indicates no applicable offer or comparison.",
+  "El guion indica que no hay oferta o comparación aplicable."
+ ],
+ "Exportar pontos dos CEPs filtrados": [
+  "Export points for filtered postal codes",
+  "Exportar puntos de los códigos filtrados"
+ ],
+ "Baixar CSV da coleta": [
+  "Download survey CSV",
+  "Descargar CSV de la consulta"
+ ],
+ "Todas as opções domiciliares": [
+  "All home delivery options",
+  "Todas las opciones a domicilio"
+ ],
+ "Anúncio": [
+  "Listing",
+  "Anuncio"
+ ],
+ "Ponto": [
+  "Point",
+  "Punto"
+ ],
+ "Hora": [
+  "Time",
+  "Hora"
+ ],
+ "Data grátis": [
+  "Free delivery date",
+  "Fecha sin cargo"
+ ],
+ "Data paga": [
+  "Paid delivery date",
+  "Fecha con cargo"
+ ],
+ "Ganho (dias)": [
+  "Days saved",
+  "Días ahorrados"
+ ],
+ "R$/dia": [
+  "R$/day",
+  "R$/día"
+ ],
+ "Dados da pesquisa · 500 pontos": [
+  "Research data · 500 points",
+  "Datos de investigación · 500 puntos"
+ ],
+ "Pilotos anteriores": [
+  "Earlier pilots",
+  "Pilotos anteriores"
+ ],
+ "Sair da área privada": [
+  "Sign out",
+  "Cerrar sesión"
+ ],
+ "Selecione o período": [
+  "Select period",
+  "Selecciona el período"
+ ],
+ "Infraestrutura": [
+  "Infrastructure",
+  "Infraestructura"
+ ],
+ "Histórico": [
+  "History",
+  "Historial"
+ ],
+ "Administração": [
+  "Administration",
+  "Administración"
+ ],
+ "Baixar modelo XLS": [
+  "Download XLS template",
+  "Descargar plantilla XLS"
+ ],
+ "Use a primeira aba da planilha. Preencha": [
+  "Use the first worksheet. Fill in",
+  "Usa la primera hoja. Completa"
+ ],
+ "Nome": [
+  "Name",
+  "Nombre"
+ ],
+ "Tipo": [
+  "Type",
+  "Tipo"
+ ],
+ "e": [
+  "and",
+  "y"
+ ],
+ ". Para o tipo, use Agência, CD, Depósito ou Outro.": [
+  ". For type, enter Agência, CD, Depósito or Outro.",
+  ". Para el tipo, escribe Agência, CD, Depósito u Outro."
+ ],
+ "Endereço é opcional. Para exibir a unidade no mapa, preencha Latitude e Longitude em graus decimais, com ponto ou vírgula.": [
+  "Address is optional. To display a facility on the map, enter latitude and longitude in decimal degrees using a period or comma.",
+  "La dirección es opcional. Para ver la instalación en el mapa, indica latitud y longitud en grados decimales con punto o coma."
+ ],
+ "Selecionar planilha": [
+  "Select spreadsheet",
+  "Seleccionar hoja de cálculo"
+ ],
+ "· XLS ou XLSX · até 5 MB e 5.000 unidades": [
+  "· XLS or XLSX · up to 5 MB and 5,000 facilities",
+  "· XLS o XLSX · hasta 5 MB y 5.000 instalaciones"
+ ],
+ "Consultando cadastro…": [
+  "Loading records…",
+  "Consultando registros…"
+ ],
+ "Salvar infraestrutura": [
+  "Save infrastructure",
+  "Guardar infraestructura"
+ ],
+ "Cancelar": [
+  "Cancel",
+  "Cancelar"
+ ],
+ "Prévia da importação": [
+  "Import preview",
+  "Vista previa de la importación"
+ ],
+ "Cadastro atual": [
+  "Current records",
+  "Registro actual"
+ ],
+ "Nenhuma unidade cadastrada.": [
+  "No facilities registered.",
+  "No hay instalaciones registradas."
+ ],
+ "Endereço": [
+  "Address",
+  "Dirección"
+ ],
+ "Mapa": [
+  "Map",
+  "Mapa"
+ ],
+ "Sem coordenadas": [
+  "No coordinates",
+  "Sin coordenadas"
+ ],
+ "No recorte": [
+  "Inside area",
+  "Dentro del área"
+ ],
+ "Fora do recorte": [
+  "Outside area",
+  "Fuera del área"
+ ],
+ "Verificando planilha…": [
+  "Checking spreadsheet…",
+  "Verificando hoja de cálculo…"
+ ],
+ "Cadastro salvo.": [
+  "Records saved.",
+  "Registro guardado."
+ ],
+ "Ver infraestrutura no mapa": [
+  "Show infrastructure on map",
+  "Ver infraestructura en el mapa"
+ ],
+ "Mercado Livre · rodadas semanais e extras": [
+  "Mercado Livre · weekly and extra surveys",
+  "Mercado Livre · rondas semanales y adicionales"
+ ],
+ "Horário de Brasília. As datas de entrega são estimativas do Mercado Livre.": [
+  "Brasília time. Delivery dates are Mercado Livre estimates.",
+  "Hora de Brasilia. Las fechas de entrega son estimaciones de Mercado Livre."
+ ],
+ "Carregando…": [
+  "Loading…",
+  "Cargando…"
+ ],
+ "Google Brasil · revisão mensal": [
+  "Google Brazil · monthly review",
+  "Google Brasil · revisión mensual"
+ ],
+ "A matriz de referência é mantida separada da série mensal.": [
+  "The reference matrix is kept separate from the monthly series.",
+  "La matriz de referencia se mantiene separada de la serie mensual."
+ ],
+ "Ver matriz e fontes": [
+  "View matrix and sources",
+  "Ver matriz y fuentes"
+ ],
+ "Rodada": [
+  "Survey",
+  "Ronda"
+ ],
+ "Anúncios": [
+  "Listings",
+  "Anuncios"
+ ],
+ "Consultas": [
+  "Queries",
+  "Consultas"
+ ],
+ "Substituições": [
+  "Replacements",
+  "Sustituciones"
+ ],
+ "Nenhuma": [
+  "None",
+  "Ninguna"
+ ],
+ "Indisponível": [
+  "Unavailable",
+  "No disponible"
+ ],
+ "Termo": [
+  "Term",
+  "Término"
+ ],
+ "Índice": [
+  "Index",
+  "Índice"
+ ],
+ "Tentar novamente": [
+  "Try again",
+  "Volver a intentar"
+ ],
+ "Fechar": [
+  "Close",
+  "Cerrar"
+ ],
+ "Camada histórica": [
+  "Historical layer",
+  "Capa histórica"
+ ],
+ "Atualizar Mercado Livre": [
+  "Update Mercado Livre",
+  "Actualizar Mercado Livre"
+ ],
+ "Atualizar Google": [
+  "Update Google",
+  "Actualizar Google"
+ ],
+ "Publicar mapas": [
+  "Publish maps",
+  "Publicar mapas"
+ ],
+ "Baixar matriz CSV": [
+  "Download matrix CSV",
+  "Descargar matriz CSV"
+ ],
+ "Atualizar status": [
+  "Refresh status",
+  "Actualizar estado"
+ ],
+ "Atlas público": [
+  "Public atlas",
+  "Atlas público"
+ ],
+ "As coletas no GitHub validam os resultados antes de publicar. “Publicar mapas” republica a última versão do repositório. A infraestrutura, as coordenadas exatas e as rodadas privadas ficam fora dessa publicação.": [
+  "GitHub validates survey results before publication. “Publish maps” republishes the latest repository version. Infrastructure, exact coordinates and private surveys are excluded.",
+  "GitHub valida los resultados antes de publicar. «Publicar mapas» vuelve a publicar la última versión del repositorio. Se excluyen la infraestructura, las coordenadas exactas y las rondas privadas."
+ ],
+ "Token granular do GitHub": [
+  "Fine-grained GitHub token",
+  "Token granular de GitHub"
+ ],
+ "Use apenas o repositório antoniobernardes/digiurb, com permissão de leitura e escrita em Actions. O token é usado para este envio e não fica salvo.": [
+  "Use only the antoniobernardes/digiurb repository with read and write access to Actions. The token is used once and is not saved.",
+  "Usa solo el repositorio antoniobernardes/digiurb con permiso de lectura y escritura en Actions. El token se usa una vez y no se guarda."
+ ],
+ "Criar token no GitHub": [
+  "Create token on GitHub",
+  "Crear token en GitHub"
+ ],
+ "Confirmar": [
+  "Confirm",
+  "Confirmar"
+ ],
+ "Executar diretamente no GitHub": [
+  "Run directly on GitHub",
+  "Ejecutar directamente en GitHub"
+ ],
+ "Abrir atlas público": [
+  "Open public atlas",
+  "Abrir atlas público"
+ ],
+ "Próximas atualizações": [
+  "Upcoming updates",
+  "Próximas actualizaciones"
+ ],
+ "Horário de Brasília": [
+  "Brasília time",
+  "Hora de Brasilia"
+ ],
+ "Execuções e erros": [
+  "Runs and errors",
+  "Ejecuciones y errores"
+ ],
+ "Somente erros": [
+  "Errors only",
+  "Solo errores"
+ ],
+ "Todas as execuções": [
+  "All runs",
+  "Todas las ejecuciones"
+ ],
+ "Sem confirmação": [
+  "Unconfirmed",
+  "Sin confirmar"
+ ],
+ "Última leitura": [
+  "Last checked",
+  "Última consulta"
+ ],
+ "Rotina": [
+  "Task",
+  "Rutina"
+ ],
+ "Frequência": [
+  "Frequency",
+  "Frecuencia"
+ ],
+ "Toda segunda-feira": [
+  "Every Monday",
+  "Todos los lunes"
+ ],
+ "Data": [
+  "Date",
+  "Fecha"
+ ],
+ "Operação": [
+  "Operation",
+  "Operación"
+ ],
+ "Situação": [
+  "Status",
+  "Estado"
+ ],
+ "Detalhes": [
+  "Details",
+  "Detalles"
+ ],
+ "Nenhum erro nos registros disponíveis.": [
+  "No errors in available records.",
+  "No hay errores en los registros disponibles."
+ ],
+ "Sem registros disponíveis.": [
+  "No records available.",
+  "Sin registros disponibles."
+ ],
+ "Consultar seis anúncios em 197 CEPs e publicar somente uma rodada completa.": [
+  "Check six listings for 197 postal codes and publish only a complete survey.",
+  "Consultar seis anuncios en 197 códigos postales y publicar solo una ronda completa."
+ ],
+ "Consultar os 30 dias completos anteriores. A cesta de anúncios segue sujeita à revisão.": [
+  "Check the previous 30 full days. The basket of listings remains subject to review.",
+  "Consultar los 30 días completos anteriores. La cesta de anuncios sigue sujeta a revisión."
+ ],
+ "Solicitar uma nova publicação dos mapas validados, sem iniciar coleta.": [
+  "Request republication of validated maps without starting a survey.",
+  "Solicitar otra publicación de los mapas validados sin iniciar una consulta."
+ ],
+ "Enviando solicitação ao GitHub…": [
+  "Sending request to GitHub…",
+  "Enviando solicitud a GitHub…"
+ ],
+ "Solicitação aceita.": [
+  "Request accepted.",
+  "Solicitud aceptada."
+ ],
+ "Acompanhar execução": [
+  "Track run",
+  "Seguir ejecución"
+ ],
+ "Confira o andamento abaixo.": [
+  "Check progress below.",
+  "Consulta el progreso abajo."
+ ],
+ "Entre com sua conta autorizada para acessar a área privada.": [
+  "Sign in with your authorized account to access the private area.",
+  "Inicia sesión con tu cuenta autorizada para acceder al área privada."
+ ],
+ "Acesso alterado em outra janela. Reabra a aba.": [
+  "Access changed in another window. Reopen the tab.",
+  "El acceso cambió en otra ventana. Vuelve a abrir la pestaña."
+ ],
+ "Aguarde alguns minutos antes de tentar novamente.": [
+  "Wait a few minutes before trying again.",
+  "Espera unos minutos antes de volver a intentarlo."
+ ],
+ "Digite sua senha na aba Área privada.": [
+  "Enter your password in the Private area tab.",
+  "Introduce tu contraseña en la pestaña Área privada."
+ ],
+ "Período indisponível.": [
+  "Period unavailable.",
+  "Período no disponible."
+ ],
+ "Tente sair novamente.": [
+  "Try signing out again.",
+  "Intenta cerrar sesión de nuevo."
+ ],
+ "Use de 12 a 128 caracteres.": [
+  "Use 12 to 128 characters.",
+  "Usa entre 12 y 128 caracteres."
+ ],
+ "Área privada indisponível. Tente novamente.": [
+  "Private area unavailable. Try again.",
+  "Área privada no disponible. Inténtalo de nuevo."
+ ],
+ "Não foi possível acessar o serviço de atualização.": [
+  "Could not reach the update service.",
+  "No se pudo acceder al servicio de actualización."
+ ],
+ "Não foi possível conferir as rodadas públicas.": [
+  "Could not check public surveys.",
+  "No se pudieron verificar las rondas públicas."
+ ],
+ "Requer atenção": [
+  "Needs attention",
+  "Requiere atención"
+ ],
+ "A conferir": [
+  "Pending verification",
+  "Por verificar"
+ ],
+ "previsão": [
+  "expected time",
+  "previsión"
+ ],
+ "horário configurado": [
+  "scheduled time",
+  "hora programada"
+ ],
+ "Primeira segunda-feira do mês": [
+  "First Monday of the month",
+  "Primer lunes del mes"
+ ],
+ "Ver execução": [
+  "View run",
+  "Ver ejecución"
+ ],
+ "Última consulta disponível": [
+  "Latest available query",
+  "Última consulta disponible"
+ ],
+ "Interesse relativo no Google Shopping, de 0 a 100.": [
+  "Relative interest on Google Shopping, from 0 to 100.",
+  "Interés relativo en Google Shopping, de 0 a 100."
+ ],
+ "Sem ranking mensal validado. A consulta de 22/12/2026 retornou HTTP 429.": [
+  "No validated monthly ranking. The query on 22/12/2026 returned HTTP 429.",
+  "Sin clasificación mensual validada. La consulta del 22/12/2026 devolvió HTTP 429."
+ ],
+ "Escolha uma planilha XLS ou XLSX de até 5 MB.": [
+  "Choose an XLS or XLSX file up to 5 MB.",
+  "Elige un archivo XLS o XLSX de hasta 5 MB."
+ ],
+ "Não foi possível encerrar a sessão. Reabra a aba e tente sair novamente.": [
+  "Could not sign out. Reopen the tab and try again.",
+  "No se pudo cerrar la sesión. Vuelve a abrir la pestaña e inténtalo de nuevo."
+ ],
  "Air Fryer": [
   "Air fryer",
   "Freidora de aire"
@@ -736,6 +1281,54 @@ const dictionary={
   "Britânia 11 L air fryer",
   "Freidora de aire Britânia 11 L"
  ],
+ "Concluída": [
+  "Completed",
+  "Completada"
+ ],
+ "Falhou": [
+  "Failed",
+  "Falló"
+ ],
+ "Cancelada": [
+  "Canceled",
+  "Cancelada"
+ ],
+ "Tempo esgotado": [
+  "Timed out",
+  "Tiempo agotado"
+ ],
+ "Na fila": [
+  "Queued",
+  "En cola"
+ ],
+ "Solicitada": [
+  "Requested",
+  "Solicitada"
+ ],
+ "Pendente": [
+  "Pending",
+  "Pendiente"
+ ],
+ "Aguardando": [
+  "Waiting",
+  "En espera"
+ ],
+ "Em andamento": [
+  "In progress",
+  "En curso"
+ ],
+ "Ignorada": [
+  "Skipped",
+  "Omitida"
+ ],
+ "Falha ao iniciar": [
+  "Failed to start",
+  "Error al iniciar"
+ ],
+ "Sem acesso ao índice público. Mantidos os períodos disponíveis.": [
+  "Public index unavailable. Available periods retained.",
+  "Sin acceso al índice público. Se mantienen los períodos disponibles."
+ ]
 };
 const uni=document.querySelector('.uni'),identity=document.createElement('div')
 identity.append(...uni.childNodes)
@@ -752,7 +1345,7 @@ try{const pref=localStorage.getItem('digi.language');if(Object.hasOwn(designs,pr
 for(const [code,name] of Object.entries({pt:'Português',en:'English',es:'Español'})){
  const b=document.createElement('button')
  b.type='button';b.lang=code;b.title=name;b.setAttribute('aria-label',name)
- b.innerHTML='<svg aria-hidden="true" viewBox="0 0 30 20">'+designs[code]+'</svg>'
+ b.innerHTML='<img width=22 height=15 alt="" src="intro/'+({pt:'br',en:'gb',es:'es'})[code]+'.png">'
  b.onclick=()=>{lang=code;try{localStorage.setItem('digi.language',lang)}catch{}apply()}
  flags.append(b)
 }
@@ -762,6 +1355,14 @@ function translate(s){
  const exact=k=>Object.hasOwn(dictionary,k)?pick(...dictionary[k]):null
  const v=exact(s)
  if(v)return v
+ if(s.startsWith('Rodada parcial de '))return s
+  .replace('Rodada parcial de ',pick('Partial survey on ','Ronda parcial del '))
+  .replace(' CEPs candidatos',pick(' candidate postal codes',' códigos postales candidatos'))
+  .replace(' validados no ViaCEP',pick(' validated by ViaCEP',' validados en ViaCEP'))
+  .replace(' com divergência ou falha de validação',pick(' with discrepancies or validation failures',' con discrepancias o errores de validación'))
+  .replace(' com seis tentativas registradas e ',pick(' with six recorded attempts and ',' con seis intentos registrados y '))
+  .replace(' com ofertas aplicáveis.',pick(' with applicable offers.',' con ofertas aplicables.'))
+  .replace(' endereços tiveram CEP atualizado por correspondência inequívoca de logradouro e município no ViaCEP, sem alteração da posição ou faixa de distância.',pick(' addresses had their postal code updated using a unique street and municipality match in ViaCEP. Locations and distance bands were unchanged.',' direcciones se actualizaron por coincidencia inequívoca de calle y municipio en ViaCEP, sin cambiar la ubicación ni la franja de distancia.'))
  if(s.endsWith(':'))return translate(s.slice(0,-1))+':'
  if(s===s.toUpperCase()&&s.length>5){
  const key=s[0]+s.slice(1).toLowerCase()
@@ -776,6 +1377,8 @@ function translate(s){
  const status=s.endsWith('inativa.')?pick('inactive','inactiva'):s.endsWith('ativa.')?pick('active','activa'):pick('unconfirmed','sin confirmar')
  return pick('ChatGPT tasks follow the schedule recorded on 22/12/2026. Latest GitHub schedule status: ','Las tareas de ChatGPT siguen la programación registrada el 22/12/2026. Estado de la programación según GitHub: ')+status+'.'
  }
+ if(/^\d+ células$/.test(s))return s.replace('células',pick('cells','celdas'))
+ if(s==='1 CEP distinto')return pick('1 postal code','1 código postal')
  if(s.includes(' · '))return s.split(' · ').map(translate).join(' · ')
  if(s.startsWith('Valhalla e OSRM com dados de ©'))return ['Valhalla e OSRM com dados de','© colaboradores do OpenStreetMap',', amostra de rotas, 2026.'].map(translate).join(' ').replace(' ,',',')
  if(lang==='en'){

@@ -18,7 +18,6 @@ const units=['Prazo (dias corridos)','Prazo (dias corridos)','Frete (R$)','Produ
 const median=a=>{a=a.filter(x=>x!=null).sort((a,b)=>a-b);let i=a.length/2;return a.length?(a[Math.floor(i)]+a[Math.ceil(i)-1])/2:null}
 const opts=(list,index)=>list.map((s,j)=>'<option value="'+j+'" '+(j===index?'selected':'')+'>'+s+'</option>').join('')
 const portal='https://digiurb-observatorio-ab.tony-bern.chatgpt.site/#privada'
-const all=p=>Object.values(p.r)
 const table=(cols,rs)=>'<div class="tablewrap"><table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rs.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const pointKeys=[
  {color:'#292050',label:'CEPs da amostra ou de rua'},
@@ -34,7 +33,7 @@ let streets=false,roadsPromise,infra=false,D,layer=0,map,pointsOn=false,labelsOn
 function render(){
  if(map){map.remove();map=null}
  $('view').onkeydown=$('view').onfullscreenchange=null
- if(location.hash&&location.hash!=='#mapa'){
+ if(location.hash!=='#mapa'){
   $('view').classList.remove('immersive')
   if(document.fullscreenElement===$('view'))document.exitFullscreen()
  }
@@ -44,20 +43,26 @@ function render(){
   location.replace(portal+(['historico','infraestrutura','administracao'].includes(section)?'/'+section:''))
   return
  }
- const t=Math.max(0,routes.indexOf(location.hash.slice(1).split('/')[0]))
+ const t=routes.indexOf(location.hash.slice(1).split('/')[0])
+ if(t===0&&focusCEP){regionId='sp';subregion='';selectedCities.clear()}
+ if(t===0&&latestMap&&live?.id!==latestMap.data.id)activate(latestMap)
  document.body.classList.toggle('atlasView',t===0)
  document.body.classList.toggle('sectionView',t!==0)
- $('nav').innerHTML=tabs.map((s,k)=>'<a href="'+(k===4?portal:'#'+routes[k])+'" '+(t===k?'class="active" aria-current="page"':'')+'>'+icon(routes[k])+s+'</a>').join('')
- $('nav').querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'})
+ navigation(t)
+
+
  $('view').innerHTML=''
- ;[mapPage,productsPage,methods,teamPage][t]()
+ if(t<0){institution();return}
+ if(t===3){teamPage();return}
+ if(!atlasReady){$('view').textContent=atlasFailed?'Não foi possível abrir o atlas. Recarregue a página.':'Carregando cotações…';return}
+ ;[mapPage,productScreen,methods,teamPage][t]()
  if(t===1||t===3){
   const names=t===1?['produtos','clock','dados']:['equipe','stack']
   $('view').querySelectorAll(t===1?'.box h2':'.teamTabs a').forEach((item,i)=>{
    if(names[i])item.insertAdjacentHTML('afterbegin',icon(names[i]))
   })
  }
- if(progressText.startsWith('Não foi possível conferir')&&t!==1&&routes[t]!=='equipe'){const note=document.createElement('p');note.setAttribute('role','status');note.textContent=progressText;$('view').prepend(note)}
+ if(t===0&&!rjActive()&&progressText.startsWith('Não foi possível conferir')){const note=document.createElement('p');note.setAttribute('role','status');note.textContent=progressText;$('view').prepend(note)}
  window.scrollTo(0,0)
 }
 function mapStats(){
@@ -67,7 +72,7 @@ function mapStats(){
   const visible=sample.reduce((s,q)=>s+q.p.filter(p=>samplePointVisible(q,p)).length,0)
   return [br(sample.length*D.products.length)+' consultas de frete',br(sample.length)+' CEPs distintos',br(n)+' pontos cadastrados'+(visible<n?' ('+visible+' no recorte)':'')].join(' · ')
  }
- const total=D.products.reduce((sum,p)=>sum+all(p).length,0)
+ const total=D.products.reduce((sum,p)=>sum+p.count,0)
  return [br(total)+' consultas de frete',br(n)+' pontos',br(D.streetCount)+' logradouros',br(sample.length)+' CEPs distintos'].join(' · ')
 }
 function mapCredits(withRoads,day=shot(),full=false){
@@ -188,6 +193,7 @@ function mapPage(){
  if(!available.includes(layer))layer=0
  if(focusCEP&&!samplePointVisible(D.ceps[focusCEP.cep],D.ceps[focusCEP.cep].p[focusCEP.point]))selectedCities.clear()
  $('view').innerHTML='<div class="shell"><aside id="layerMenu" aria-label="Filtros do mapa"><div class="indicators"><label for="mobileLayer" class="label">Indicadores</label><select id="mobileLayer" class="mobile">'+available.map(i=>'<option value="'+i+'">'+layers[i]+'</option>').join('')+'</select><div id="choices">'+available.map(i=>'<button class="choice" data-layer="'+i+'">'+icon(symbols[i])+layers[i]+'</button>').join('')+'</div></div><div class="toggles overlays"><div class="label">Camadas complementares</div><label class="check">'+icon('streets')+'Arruamento<input type="checkbox" id="streets" '+(streets?'checked':'')+'></label><small id="streetSource" role="status"></small>'+[['dots','Logradouros consultados',pointsOn],['names','Municípios',labelsOn],['infra','Infraestrutura logística',infra]].map(([id,s,v])=>'<label class="check">'+icon(id)+s+'<input id="'+id+'" type="checkbox" '+(v?'checked':'')+'></label>').join('')+'<div id="infraHint" role="status"></div></div></aside><div class="workspace"><div class="mapwrap"><div class="mapCaption"><div id="mapTitle"><h2 id="heading"></h2><small id="mapContext"></small><small id="mapDate"></small></div><div id="north">N</div></div><div id="map" aria-label="Mapa das cotações na Região Metropolitana de Sorocaba"></div><div class="mapTools"></div><div id="scale"></div><details id="mapKey"><summary>Legenda e fontes</summary><div id="legend"></div></details></div></div></div>'
+ if(rjActive())return regionalMap()
  const key=$('mapKey'),frame=key.parentElement
  key.open=frame.clientWidth>=800
  const m=map=L.map('map',{crs:L.CRS.Simple,zoomSnap:.1,minZoom:-2,maxZoom:4,zoomControl:false,attributionControl:false}),bounds=cityBounds()
@@ -206,6 +212,7 @@ function mapPage(){
  territory.className='territory'
  territory.append(menu.firstElementChild,menu.querySelector('.regionField'),menu.querySelector('.municipal'))
  menu.prepend(territory)
+ wireRegions()
  const setMenu=mapButtons(frame,menu,key)
  $('map').setAttribute('aria-label',mapContext())
  home()
@@ -321,34 +328,41 @@ function mapPage(){
  if(focusCEP){const a=markers[focusCEP.cep][focusCEP.point];m.setView(a.getLatLng(),2,{animate:false});a.openPopup();focusCEP=null}
 }
 function productsPage(){
+
  const rows=D.products.map((p,j)=>{
-  const list=all(p), values=k=>list.map(x=>x.v[k]).filter(Number.isFinite), a=[0,1,2,3,4,5].map(k=>median(values(k)))
-  return ['<b>'+brief[j]+'</b><br><small>'+p.id+(p.rank?' · '+p.rank+'º em '+p.type:'')+'</small>',(live?'Piloto · ':'')+p.group,'R$ '+p.price+(p.payment?' '+p.payment:''),days(median(list.map(x=>x.t))),values(0).length,days(a[0]),values(1).length,days(a[1]),money(a[2]),values(5).length,money(a[5])]
+  const a=p.medians
+  return ['<b>'+brief[j]+'</b><br><small>'+p.id+(p.rank?' · '+p.rank+'º em '+p.type:'')+'</small>',(live?'Piloto · ':'')+p.group,'R$ '+p.price+(p.payment?' '+p.payment:''),days(p.fast),p.counts[0],days(a[0]),p.counts[1],days(a[1]),money(a[2]),p.counts[5],money(a[5])]
  })
- $('view').innerHTML='<section class="box"><div class="spread"><h2>Prazo mediano por produto</h2><select aria-label="Modalidade" id="mode" style="max-width:260px">'+opts(['Entrega mais rápida','Frete grátis','Frete pago'],0)+'</select></div><div id="bars"></div><p>Cada anúncio foi consultado nos mesmos 197 CEPs. A mediana considera apenas os CEPs com oferta na modalidade escolhida.</p></section><section class="box"><h2>Preço, prazo e antecipação</h2><p>Consulte as ofertas individuais na <a href="'+portal+'">Área privada</a>. As colunas de CEPs contam destinos distintos. Um mesmo destino pode ter as duas modalidades.</p>'+table(['Produto','Grupo',live?'Preço de referência':'Preço no piloto','Menor prazo¹','CEPs grátis','Prazo grátis¹','CEPs pagos','Prazo pago¹','Frete pago¹','CEPs com ganho','Custo/dia¹'],rows)+'<p>¹ Medianas. O custo por dia considera somente as entregas antecipadas mediante pagamento. O traço indica ausência de observação aplicável.</p></section>'
+ $('view').innerHTML='<section class="box"><div class="spread"><h2>Prazo mediano por produto</h2><select aria-label="Modalidade" id="mode" style="max-width:260px">'+opts(['Entrega mais rápida','Frete grátis','Frete pago'],0)+'</select></div><div id="bars"></div><p>Cada anúncio foi consultado nos mesmos 197 CEPs. A mediana considera apenas os CEPs com oferta na modalidade escolhida.</p></section><section class="box"><h2>Preço, prazo e antecipação</h2><p>Consulte as ofertas individuais na <a href="#privada">Área privada</a>. As colunas de CEPs contam destinos distintos. Um mesmo destino pode ter as duas modalidades.</p>'+table(['Produto','Grupo',live?'Preço de referência':'Preço no piloto','Menor prazo¹','CEPs grátis','Prazo grátis¹','CEPs pagos','Prazo pago¹','Frete pago¹','CEPs com ganho','Custo/dia¹'],rows)+'<p>¹ Medianas. O custo por dia considera somente as entregas antecipadas mediante pagamento. O traço indica ausência de observação aplicável.</p></section>'
  function draw(){
-  let k=+$('mode').value,v=D.products.map(p=>median(all(p).map(x=>k?x.v[k-1]:x.t))),max=Math.max(...v,1)
+  let k=+$('mode').value,v=D.products.map(p=>k?p.medians[k-1]:p.fast),max=Math.max(...v,1)
   $('bars').innerHTML=v.map((x,j)=>'<div class="statline"><span>'+brief[j]+'</span><div class="rail"><div style="width:'+100*x/max+'%"></div></div><b>'+days(x)+'</b></div>').join('')
  }
- controls();$('mode').onchange=draw;draw()
+ $('mode').onchange=draw;draw()
 }
 function methods(){
- $('view').innerHTML='<article class="box notes"><h2>O que foi medido</h2><p>Foram consultados seis anúncios do Mercado Livre em 197 CEPs da Região Metropolitana de Sorocaba. As 1.182 cotações registram promessas de entrega domiciliar naquele momento. A origem dos pacotes, o percurso do transportador e a entrega efetiva permanecem desconhecidos. A consulta semanal usa os mesmos anúncios e destinos. A Administração permite uma rodada adicional.</p><h2>Revisão mensal dos produtos</h2><p>A pesquisa mensal no Google Brasil considera os 30 dias anteriores. As posições do Google indicam interesse de busca. A matriz cruza três portes estimados e três faixas de valor. Os grupos do piloto registram a seleção original e podem divergir dessas faixas. A cesta permanece fixa até a validação de uma nova seleção. As comparações usam o mesmo anúncio e CEP, distinguindo o prazo restante da data prevista.</p><h2>Endereços e CEPs</h2><p>Dos 524 endereços selecionados, 500 tiveram CEP vinculado nos 27 municípios, com faixas de 5 km a partir do centro de Sorocaba e referência à rede viária (Valhalla e OSRM). A meta de 20 endereços por faixa não garante 20 CEPs distintos. Foram usadas referências do CNEFE do IBGE, Ipea e ViaCEP. Há 186 pontos com CEP rural de referência do distrito e 24 endereços sem CEP atribuído, excluídos das cotações. Endereços com o mesmo CEP compartilham a cotação. Nas estatísticas, cada CEP conta uma vez por anúncio.</p><h2>Prazo e preço</h2><p>O prazo em dias corridos é a diferença entre a data prometida pela API e a data da consulta. Em cada modalidade escolhemos a primeira data disponível e, em caso de empate, o menor preço em reais. O indicador de entrega mais rápida considera ambas as modalidades. O ganho é a diferença positiva entre o prazo grátis e o pago, ou zero se pagar não adianta a entrega. Sem as duas ofertas não há comparação. Dividimos o valor do frete pago pelos dias ganhos somente quando há antecipação.</p><h2>Cartografias do comércio digital</h2><p>O mapa reúne os seis anúncios. Antes da interpolação, calculamos a mediana de cada indicador por CEP, com o mesmo peso para cada anúncio com oferta aplicável. Quando há dois valores centrais, usamos a média dos dois. Ofertas ausentes ficam fora da mediana. A disponibilidade conta quantos dos seis anúncios oferecem frete grátis.</p><p>Calculamos o ganho e o custo por dia por anúncio antes de obter as medianas. Em '+support(4,1)+' CEPs somente um anúncio ofereceu ambas as modalidades. O custo por dia pôde ser calculado em '+(197-support(5,0))+' CEPs. Clique nos pontos para ver quantos anúncios contribuíram.</p><h2>Como foram desenhadas as manchas</h2><p>Grade de 200 m em SIRGAS 2000 / UTM 23S (EPSG 31983), recortada pelos limites municipais. A distância de custo mínimo usa o algoritmo de Dijkstra com oito vizinhos. O custo por metro é 1 nas células de referência de vias do IBGE junto aos domicílios, 2 nas demais células domiciliares e 5 no restante. É uma aproximação da acessibilidade viária.</p><p>Na interpolação pelo inverso da distância (IDW), cada CEP contribui uma única vez por célula. Para distância de custo d em metros, o peso é (1 − (d/16000)²)² / (d² + 200²), limitado a d inferior a 16.000 e a 1.400 m da rede de apoio. A disponibilidade segue o CEP com maior peso. Se esse CEP não possui o indicador, a célula fica sem estimativa. Tons claros indicam suporte de um único CEP.</p><h2>Limites de comparação</h2><p>Os seis anúncios representam faixas de porte e preço. Diferenças entre vendedores e condições comerciais também podem influenciar os resultados.</p><div class="row"><a class="btn" href="'+portal+'">Dados e exportações na Área privada</a></div>'+bibliography()+'</article>'
- const article=$('view').querySelector('.notes')
+ if(rjActive())return regionalMethods().then(()=>{if(location.hash==='#metodologia')foldMethods()})
+ $('view').innerHTML='<article class="box notes"><h2>O que foi medido</h2><p>Foram consultados seis anúncios do Mercado Livre em 197 CEPs da Região Metropolitana de Sorocaba. As 1.182 cotações registram promessas de entrega domiciliar naquele momento. A origem dos pacotes, o percurso do transportador e a entrega efetiva permanecem desconhecidos. A consulta semanal usa os mesmos anúncios e destinos. A Administração permite uma rodada adicional.</p><h2>Revisão mensal dos produtos</h2><p>A pesquisa mensal no Google Brasil considera os 30 dias anteriores. As posições do Google indicam interesse de busca. A matriz cruza três portes estimados e três faixas de valor. Os grupos do piloto registram a seleção original e podem divergir dessas faixas. A cesta permanece fixa até a validação de uma nova seleção. As comparações usam o mesmo anúncio e CEP, distinguindo o prazo restante da data prevista.</p><h2>Endereços e CEPs</h2><p>Dos 524 endereços selecionados, 500 tiveram CEP vinculado nos 27 municípios, com faixas de 5 km a partir do centro de Sorocaba e referência à rede viária (Valhalla e OSRM). A meta de 20 endereços por faixa não garante 20 CEPs distintos. Foram usadas referências do CNEFE do IBGE, Ipea e ViaCEP. Há 186 pontos com CEP rural de referência do distrito e 24 endereços sem CEP atribuído, excluídos das cotações. Endereços com o mesmo CEP compartilham a cotação. Nas estatísticas, cada CEP conta uma vez por anúncio.</p><h2>Prazo e preço</h2><p>O prazo em dias corridos é a diferença entre a data prometida pela API e a data da consulta. Em cada modalidade escolhemos a primeira data disponível e, em caso de empate, o menor preço em reais. O indicador de entrega mais rápida considera ambas as modalidades. O ganho é a diferença positiva entre o prazo grátis e o pago, ou zero se pagar não adianta a entrega. Sem as duas ofertas não há comparação. Dividimos o valor do frete pago pelos dias ganhos somente quando há antecipação.</p><h2>Cartografias do comércio digital</h2><p>O mapa reúne os seis anúncios. Antes da interpolação, calculamos a mediana de cada indicador por CEP, com o mesmo peso para cada anúncio com oferta aplicável. Quando há dois valores centrais, usamos a média dos dois. Ofertas ausentes ficam fora da mediana. A disponibilidade conta quantos dos seis anúncios oferecem frete grátis.</p><p>Calculamos o ganho e o custo por dia por anúncio antes de obter as medianas. Em '+support(4,1)+' CEPs somente um anúncio ofereceu ambas as modalidades. O custo por dia pôde ser calculado em '+(197-support(5,0))+' CEPs. Clique nos pontos para ver quantos anúncios contribuíram.</p><h2>Como foram desenhadas as manchas</h2><p>Grade de 200 m em SIRGAS 2000 / UTM 23S (EPSG 31983), recortada pelos limites municipais. A distância de custo mínimo usa o algoritmo de Dijkstra com oito vizinhos. O custo por metro é 1 nas células de referência de vias do IBGE junto aos domicílios, 2 nas demais células domiciliares e 5 no restante. É uma aproximação da acessibilidade viária.</p><p>Na interpolação pelo inverso da distância (IDW), cada CEP contribui uma única vez por célula. Para distância de custo d em metros, o peso é (1 − (d/16000)²)² / (d² + 200²), limitado a d inferior a 16.000 e a 1.400 m da rede de apoio. A disponibilidade segue o CEP com maior peso. Se esse CEP não possui o indicador, a célula fica sem estimativa. Tons claros indicam suporte de um único CEP.</p><h2>Limites de comparação</h2><p>Os seis anúncios representam faixas de porte e preço. Diferenças entre vendedores e condições comerciais também podem influenciar os resultados.</p><div class="row"><a class="btn" href="#privada">Dados e exportações na Área privada</a></div>'+bibliography()+'</article>'
+ foldMethods()
+}
+function foldMethods(){
+ const article=$('view').querySelector('.notes');if(!article||article.querySelector('details'))return
  const marks=['adjust','refresh','dots','clock','mapa','stack','keyList','metodologia']
  article.querySelectorAll('h2').forEach((heading,i)=>{
   const section=document.createElement('details')
-  section.open=true
+  section.open=i===0
   const summary=document.createElement('summary')
-  summary.innerHTML=icon(marks[i]||'metodologia')
+  summary.innerHTML='<span class="number">'+String(i+1).padStart(2,'0')+'</span>'
   summary.append(heading.textContent)
   heading.replaceWith(section)
   section.append(summary)
-  while(section.nextElementSibling?.matches('p,.row'))section.append(section.nextElementSibling)
+  while(section.nextElementSibling?.matches('p,.row,.tablewrap,ul,ol'))section.append(section.nextElementSibling)
  })
-
+ samplingFigure(article)
 }
-boot().catch(e=>{console.error(e);$('view').textContent='Não foi possível abrir o atlas. Recarregue a página.'})
+window.addEventListener('hashchange',()=>{render();if(atlasReady&&onMaps())refreshVisibleMap()})
+render()
+boot().catch(e=>{console.error(e);atlasFailed=true;if(isScientific())render()})
 
 async function saveMap(m,img,labels,dots,k){
  const surveyDay=shot(),place=selectionName(),brand=document.querySelector('.brand img')

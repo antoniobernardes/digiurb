@@ -1,7 +1,7 @@
 'use strict'
 const digiTeam = [
  ['Coordenador', [
-  ['Antonio Henrique Bernardes','UFSCar','6785212671844982',
+  ['Antonio Bernardes','UFSCar','6785212671844982',
    'Docente da graduação e da pós-graduação em Geografia da UFSCar, com doutorado e pós-doutorado em Geografia pela Unesp de Presidente Prudente. Pesquisa relações virtuais, plataformas digitais e culturas periféricas, com atuação em epistemologia e métodos qualitativos.']
  ]],
  ['Pesquisadores internos associados', [
@@ -33,7 +33,7 @@ const digiTeam = [
    'Doutor em Geografia pela Unesp, estuda a distribuição espacial do comércio e dos serviços e suas relações com a reestruturação urbana. Trabalha com análise espacial e representação cartográfica de dados econômicos.']
  ]],
  ['Apoio técnico', [
-  ['Paulo Lopes Rodrigues','UFSCar',null,
+  ['Paulo Lopes Rodrigues','UFSCar','3446647050025097',
    'Técnico de laboratório de Geografia no Departamento de Geografia, Turismo e Humanidades da UFSCar, no campus de Sorocaba.'],
   ['Renato Stefani Silveira','UFSCar','7111725133183584',
    'Geógrafo formado pela Unesp e técnico de laboratório da UFSCar. Tem experiência em geotecnologias e sensoriamento remoto e interesse em geoprocessamento, climatologia e meio ambiente.']
@@ -41,17 +41,19 @@ const digiTeam = [
 ]
 function teamProfiles(){
  return `
-  ${digiTeam.map(([role,members])=>`<section class="teamSection"><h2>${role}</h2>
+  ${digiTeam.map(([role,members])=>`<section class="teamSection">
   ${members.map(([name,org,id,bio])=>`<article>
-   <div><h3>${name}</h3><p class="affiliation">${org}</p>
+   <div><span class="initials" aria-hidden="true">${name.split(' ')[0][0]+name.split(' ').at(-1)[0]}${id?`<img class="portrait" src="https://busca-cv-lattes-api.cnpq.br/busca-textual-api/v1/foto-perfil/${id}" alt="" referrerpolicy="no-referrer" decoding="async">`:''}</span><span class="roleTitle">${role}</span><h3>${name}</h3><p class="affiliation">${org}</p>
    ${id ? `<a href="https://lattes.cnpq.br/${id}" target="_blank" rel="noopener noreferrer" aria-label="Currículo Lattes de ${name}">Currículo Lattes</a>`
    : `<a href="https://www.dgth.ufscar.br/pt-br/equipe/tecnicos-administrativos" target="_blank" rel="noopener noreferrer">Equipe da UFSCar</a>`}</div>
-   <div><p>${bio}</p></div>
+   <details><summary>Ver perfil</summary><p>${bio}</p></details>
   </article>`).join('')}</section>`).join('')}
-  <p class="teamSource">Perfis elaborados com base em currículos Lattes, súmulas curriculares e informações institucionais da UFSCar.</p>`
+  <p class="teamSource"><span>Fotos disponíveis na Plataforma Lattes do CNPq.</span> <span>Perfis elaborados com base em currículos Lattes, súmulas curriculares e informações institucionais da UFSCar.</span></p>`
 }
 function researchGroups(){
- return `<section class="teamSection">
+ return `<svg class="networkArt" aria-hidden="true" viewBox="0 0 620 510" preserveAspectRatio="none">
+ <path d="M28 264L124 123 280 210 454 92 564 251 371 355 183 418 28 264 280 210 371 355 454 92M124 123L183 418 280 210 564 251" stroke="white" stroke-width="1.1" opacity=".8" fill="none"/>
+ <g fill="#fa5400" stroke="white" stroke-width=".8">${[[28,264],[124,123],[280,210],[454,92],[564,251],[371,355],[183,418]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.7"/>`).join('')}</g></svg><section class="teamSection">
   <h2>ReCiMe</h2>
   <article>
    <div><h3>Rede de Pesquisadores sobre Cidades Médias</h3>
@@ -62,11 +64,16 @@ function researchGroups(){
 }
 function teamPage(){
  const groups=location.hash==='#equipe/grupos'
- $('view').innerHTML=`<div class="teamPage">
+ $('view').innerHTML=`<div class="teamPage ${groups?'groupView':'profiles'}">
   <div role="navigation" aria-label="Quem somos" class="teamTabs">
    <a href="#equipe" ${groups?'':'aria-current="page"'}>Equipe</a>
    <a href="#equipe/grupos" ${groups?'aria-current="page"':''}>Grupos de pesquisa</a>
   </div>
-  ${groups?researchGroups():teamProfiles()}
+  ${groups?researchGroups():`<div class="people">${teamProfiles()}</div>`}
  </div>`
+ for(const photo of $('view').querySelectorAll('.portrait')){
+  const show=()=>{if(photo.naturalWidth>24&&photo.naturalHeight>24)photo.classList.add('loaded')}
+  if(photo.complete)show()
+  else photo.addEventListener('load',show,{once:true})
+ }
 }
