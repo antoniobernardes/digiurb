@@ -150,9 +150,7 @@ body.sectionView #view .unitTabs .btn svg{stroke-width:1.5}
 body.sectionView[data-page=privada] #view :is(.privateBar,.box){box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:0}
 body.sectionView[data-page=privada] #view th{background:#f1f3f1;font-weight:500}
 body.sectionView[data-page=privada] #view :is(input,select){border:1px solid #d8ddd9;border-radius:9px}
-.atlasView .mapwrap,.atlasView #map{background-color:#f8f9f8;background-image:linear-gradient(90deg,#e9ebe9 1px,transparent 1px),linear-gradient(#e9ebe9 1px,transparent 1px)}
-.atlasView .mapTools button{border-color:#dce0dc;box-shadow:0 2px 6px #15281812}
-.atlasView #mapKey[open]{border:1px solid #daddda;box-shadow:0 2px 10px #17201a0d;background:#fffffff0;padding:12px 14px}
+.atlasView #mapKey[open]{padding:12px 14px}
 .atlasView #mapKey[open] summary{font-size:16px;font-weight:550}
 .atlasView #mapKey #legend{row-gap:5px;font-size:14px}
 .atlasView #mapKey #legend span{gap:8px}
@@ -194,3 +192,76 @@ body.sectionView[data-page=privada] #view :is(input,select){border:1px solid #d8
 @media(max-width:760px){#nav .homeLink{padding:0 2px;min-height:34px}#nav .homeLink img{width:28px;height:28px}}
 .people .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 29%;filter:grayscale(1);visibility:hidden}
 .people .portrait.loaded{visibility:visible;background:#f1f3f1}
+
+@media(min-width:761px){
+ body[data-page="sobre"] .story>div{width:57%;max-width:70ch}
+ body[data-page="sobre"] .story p{max-width:64ch}
+ body[data-page="sobre"] .story:before{left:54%}
+}
+.contactPage{display:grid;grid-template-columns:56% 44%;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:white}
+.contactText{padding:clamp(28px,3.6vw,64px) clamp(16px,2vw,38px) clamp(20px,2.5vw,40px) clamp(26px,4vw,76px);color:#171916}
+.contactScene{background:url("intro/entregas.webp") 60% 50%/cover;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+.contactText h1{margin:0 0 22px;font-size:clamp(34px,3.55vw,60px);line-height:1.08;letter-spacing:-.045em;font-weight:500}
+.contactText p{max-width:60ch;font-size:clamp(16px,1.2vw,20px);line-height:1.52;margin:0 0 13px}
+.contactActions,.contactLine{display:flex;align-items:center;gap:10px}
+.contactActions{flex-wrap:wrap}
+.contactActions{margin-top:24px}
+.contactActions button{display:inline-flex;gap:7px;align-items:center;justify-content:center;text-decoration:none}
+.contactActions button{cursor:pointer;background:var(--accent);border:1px solid var(--accent);border-radius:28px;padding:11px 18px;min-height:46px;font-size:16px;color:white}
+.contactActions button+button{background:white;color:#ad3900}
+.contactActions button:is(:hover,:focus-visible){background:#c94100;color:white}
+
+.contactChoice{width:min(400px,92vw);box-sizing:border-box;border:1px solid var(--line);border-radius:22px;padding:24px;color:#191b19;background:white;box-shadow:0 18px 70px #0002}
+.contactChoice::backdrop{background:#1117}
+.contactChoice form{float:right}
+.contactChoice form button{background:none;border:0;cursor:pointer;font-size:24px;line-height:1;color:#333}
+.contactChoice strong{font-size:20px;font-weight:500}
+.contactChoice p{font-size:15px;color:#555;margin:14px 0}
+.contactChoice>a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);color:#222;text-decoration:none}
+.contactChoice>a:hover,.contactChoice svg{color:#b33c00}
+.contactChoice .contactLine{margin-top:10px;justify-content:space-between;font-size:15px;overflow-wrap:anywhere}
+#copyEmail{width:44px;height:44px;color:#555b55;background:transparent;display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer}
+#copyEmail:hover{background:#fff2e9;color:#b33900}
+#copyResult:not(:empty){font-size:14px;margin:6px 0 0 29px;color:#22643f}
+.contactPage :focus-visible{outline:2px solid #9c3700;outline-offset:3px}
+@media(min-width:761px) and (max-width:1060px){
+ .contactPage{grid-template-columns:62% 38%}
+ .contactActions button{font-size:14px;padding:10px 12px}
+}
+@media(max-width:760px){
+ .contactPage{display:flex;flex-direction:column-reverse;border-radius:16px}
+ .contactText{padding:26px 18px 28px}
+ .contactScene{height:clamp(150px,48vw,255px);background-position:60% 52%;mask-image:linear-gradient(#000 78%,transparent)}
+ .contactActions{flex-direction:column;align-items:stretch}
+ .contactActions button{font-size:15px}
+ .contactLine{gap:7px;font-size:14px}
+ #copyEmail{flex:none}
+}
+
+body[data-page="sobre"] .story :is(small,h1,p,strong),
+body[data-page="contato"] .contactPage :is(h1,p,strong,button,a){font-weight:400}
+body[data-page="sobre"] .story p,
+body[data-page="contato"] .contactText p{
+ text-align:justify;text-align-last:start;hyphens:auto;
+ margin:0;line-height:1.75
+}
+body[data-page="sobre"] .story p+p,
+body[data-page="contato"] .contactText p+p{margin-block-start:1.3em}
+.groupView .recimeLogo{display:block;width:clamp(158px,17vw,240px);max-width:100%;height:auto}
+
+#view .unitTabs{flex-wrap:wrap}
+.technicalPanel{max-width:78ch;margin:0 auto;padding-block:12px}
+.technicalPanel details{border-bottom:1px solid var(--line)}
+.technicalPanel summary{display:flex;gap:14px;justify-content:space-between;align-items:center;font-size:clamp(17px,1.45vw,22px);font-weight:400;padding:18px 0;cursor:pointer;list-style:none}
+.technicalPanel summary::-webkit-details-marker{display:none}
+.technicalPanel summary:after{content:'+';color:var(--accent);font-size:24px}
+.technicalPanel details[open] summary:after{content:'−'}
+.technicalPanel p{font-size:16px;line-height:1.7;margin:0 0 1.2em;text-align:justify;hyphens:auto}
+.technicalPanel span[lang]{display:none}
+html:lang(pt) .technicalPanel span[lang=pt],html:lang(en) .technicalPanel span[lang=en],html:lang(es) .technicalPanel span[lang=es]{display:inline}
+.jointOptions{display:grid;gap:7px;margin:12px 0 8px;font-size:14px}
+.jointOptions select{width:100%;min-height:40px;background:#fff;color:inherit;border:1px solid #ccd3d2;border-radius:9px;padding:6px 10px;font:inherit}
+.jointOptions small:empty{display:none}
+.jointLegend{padding:10px 0;border-block:1px solid #d9ddda;font-size:13px;line-height:1.55}
+.jointLegend i{display:inline-block;width:11px;height:11px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin-right:6px}
+.jointLegend small{display:block;font-size:12px;line-height:1.35;margin-top:4px}

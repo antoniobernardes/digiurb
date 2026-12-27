@@ -32,7 +32,7 @@ function monthlyPanel(){
  const sizes=['Pequeno','Médio','Grande'],price=x=>x.price<=250?0:x.price<=2500?1:2
  const cells=sizes.map((s,i)=>[s,...sizes.map((_,j)=>matrix.items.filter(x=>x.size===i&&price(x)===j).map(x=>'<div class="item"><img src="intro/prod'+matrix.items.indexOf(x)+'.jpg" alt=""><div><a target="_blank" rel="noopener" href="'+safe(x.source)+'">'+safe(x.name)+' · #'+x.rank+'</a><br>'+money(x.price)+'</div></div>').join('')||'Sem candidato verificado')])
  const checked=googleData?.checked?.slice(0,10)
- const dates='<div class="matrixDates"><span>'+(checked?'Google':'Google (tentativa)')+' · <strong>'+date(checked||'2026-12-22')+'</strong></span><span>Mercado Livre · <strong>'+date(shot())+'</strong></span></div>'
+ const dates='<div class="matrixDates"><span>'+(checked?'Google':'Google (tentativa)')+' · <strong>'+date(checked||'2026-12-22')+'</strong></span><span>Plataforma A · <strong>'+date(shot())+'</strong></span></div>'
  $('updatePanel').insertAdjacentHTML('afterend','<section class="box catalog">'+table(['Porte','Até R$ 250','Acima de R$ 250 até R$ 2.500','Acima de R$ 2.500'],cells)+dates+'<small>Imagens ilustrativas.</small></section>')
  const grid=document.querySelector('.catalog table')
  for(const row of grid.tBodies[0].rows){

@@ -80,7 +80,7 @@ function mapCredits(withRoads,day=shot(),full=false){
  const year=new Intl.DateTimeFormat('pt-BR',{year:'numeric',timeZone:'America/Sao_Paulo'}).format(new Date())
  // The original route sample remains fixed across weekly freight surveys.
  return [
-  ['Dados','Mercado Livre, '+surveyYear+'. Ipea e ViaCEP. IBGE, CNEFE, 2022.'],
+  ['Dados','Plataforma A, '+surveyYear+' (fonte identificada na Área privada). Ipea e ViaCEP. IBGE, CNEFE, 2022.'],
   ['Cartografia',(withRoads?'Faces de logradouros do IBGE e rodovias do DER-SP. ':'')+'IBGE, malha municipal, 2025.'],
   ['Rotas','Valhalla e OSRM com dados de © colaboradores do OpenStreetMap, amostra de rotas, 2026.'],
   [full?'Síntese dos dados, geração dos mapas e estruturação do site':'Síntese, mapas e site','ChatGPT, '+year+'.'],
@@ -92,7 +92,7 @@ const references=[
  ['IBGE.','Cadastro Nacional de Endereços para Fins Estatísticos','Censo Demográfico. Rio de Janeiro','https://www.ibge.gov.br/estatisticas/sociais/populacao/38734-censo-demografico-2022.html'],
  ['IBGE.','Malha municipal','São Paulo. Rio de Janeiro','https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/15774-malhas'],
  ['IPEA.','geocodebr','Geolocalização de endereços brasileiros','https://github.com/ipea/geocodebr'],
- ['MERCADO LIVRE.','Mercado Envios','Custos e cotações. API de opções de entrega','https://developers.mercadolivre.com.br/pt_br/mercadolideres-lojas-oficiais/mercado-envios-custos-e-cotacoes'],
+ ['PLATAFORMA A.','Cotações de entrega','Identificação e proveniência na Área privada',portal],
  ['OPENSTREETMAP.','Copyright and license','Base cartográfica colaborativa','https://www.openstreetmap.org/copyright'],
  ['PROJECT OSRM.','Open Source Routing Machine','Serviço de roteamento','https://project-osrm.org/'],
  ['SÃO PAULO (Estado). Departamento de Estradas de Rodagem.','Mapas','São Paulo, DER-SP','https://www.der.sp.gov.br/website/Documentos/mapas.aspx'],
@@ -108,7 +108,7 @@ function bibliography(){
  return '<section class="bibliography"><h2>Referências</h2>'+references.map(([name,title,info,url])=>'<p>'+name+' <b>'+title+'</b>. '+info+'. <a href="'+url+'" target="_blank" rel="noopener">Consultar fonte</a>.</p>').join('')+'</section>'
 }
 function mapHeading(k,day=shot()){return layers[k].toLocaleUpperCase('pt-BR')+' · '+date(day)}
-function mapContext(){return selectionName()+' · Mercado Livre'}
+function mapContext(){return selectionName()+' · Plataforma A'}
 Object.assign(icons,{
  adjust:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M12 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  stack:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5',
@@ -145,7 +145,7 @@ function mapButtons(frame,menu,key){
   })
   menu.hidden=!active
   if(active){
-   if(frame.clientWidth<800)key.open=false
+   if(!wideMap(frame))key.open=false
    menu.scrollTop=0
    $('closeFilters').focus({preventScroll:true})
   }else if(returnFocus&&previous)$('open-'+previous).focus({preventScroll:true})
@@ -196,7 +196,7 @@ function mapPage(){
  if(regionId==='br')return nationalAtlas()
  if(rjActive())return regionalMap()
  const key=$('mapKey'),frame=key.parentElement
- key.open=frame.clientWidth>=800
+ key.open=wideMap(frame)
  const m=map=L.map('map',{crs:L.CRS.Simple,zoomSnap:.1,minZoom:-2,maxZoom:4,zoomControl:false,attributionControl:false}),bounds=cityBounds()
  // Reserve space for overlays only when framing the region, never by clipping the canvas.
  function home(){
@@ -204,6 +204,8 @@ function mapPage(){
   const right=key.open&&w>=800 ? key.offsetWidth+76 : 0
   const left=right&&w>=1000 ? Math.min(230,w*.36-315) : 0
   const top=w<1000 ? Math.min(frame.clientHeight*.32,$('mapTitle').offsetHeight+17) : 0
+  const mobilePadding=phoneMapPadding(frame)
+  if(mobilePadding)return m.fitBounds(bounds,mobilePadding)
   m.fitBounds(bounds,{paddingTopLeft:[Math.max(60,14+left),16+top],paddingBottomRight:[Math.max(60,14+right),w<=550?62:16],animate:false})
  }
  cityPicker();cityClip()
@@ -287,10 +289,10 @@ function mapPage(){
   const km=[2,4,10,20,40,80].find(n=>5*n*2**z>=70);$('scale').dataset.km=km;$('scale').style.width=5*km*2**z+'px';$('scale').innerHTML='<span>0</span><span>'+km/2+'</span><span>'+km+' km</span>'
  }
  m.on('zoomend',refresh);refresh()
- let wide=frame.clientWidth>=800
+ let wide=wideMap(frame)
  const obs=new ResizeObserver(()=>{
   if(map!==m){obs.disconnect();return}
-  if(wide!==(frame.clientWidth>=800)){wide=!wide;key.open=wide}
+  if(wide!==wideMap(frame)){wide=!wide;key.open=wide}
   m.invalidateSize({animate:false})
   if(!focusCEP&&(selectedCities.size||m.getZoom()<.8))home()
  })
@@ -310,7 +312,7 @@ function mapPage(){
  function show(){
   m.closePopup();pics.clearLayers()
   $('mapContext').textContent=selectionName()
-  $('mapDate').textContent='Mercado Livre · '+date(shot())
+  $('mapDate').textContent='Plataforma A · '+date(shot())
   $('heading').textContent=layers[layer].toLocaleUpperCase('pt-BR')
   $('mobileLayer').value=layer
   document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.layer)===layer))
@@ -330,7 +332,7 @@ function productsPage(){
 
  const rows=D.products.map((p,j)=>{
   const a=p.medians
-  return ['<b>'+brief[j]+'</b><br><small>'+p.id+(p.rank?' · '+p.rank+'º em '+p.type:'')+'</small>',(live?'Piloto · ':'')+p.group,'R$ '+p.price+(p.payment?' '+p.payment:''),days(p.fast),p.counts[0],days(a[0]),p.counts[1],days(a[1]),money(a[2]),p.counts[5],money(a[5])]
+  return ['<b>'+brief[j]+'</b><br><small>'+('Produto '+(j+1))+(p.rank?' · '+p.rank+'º em '+p.type:'')+'</small>',(live?'Piloto · ':'')+p.group,'R$ '+p.price+(p.payment?' '+p.payment:''),days(p.fast),p.counts[0],days(a[0]),p.counts[1],days(a[1]),money(a[2]),p.counts[5],money(a[5])]
  })
  $('view').innerHTML='<section class="box"><div class="spread"><h2>Prazo mediano por produto</h2><select aria-label="Modalidade" id="mode" style="max-width:260px">'+opts(['Entrega mais rápida','Frete grátis','Frete pago'],0)+'</select></div><div id="bars"></div><p>Cada anúncio foi consultado nos mesmos 197 CEPs. A mediana considera apenas os CEPs com oferta na modalidade escolhida.</p></section><section class="box"><h2>Preço, prazo e antecipação</h2><p>Consulte as ofertas individuais na <a href="#privada">Área privada</a>. As colunas de CEPs contam destinos distintos. Um mesmo destino pode ter as duas modalidades.</p>'+table(['Produto','Grupo',live?'Preço de referência':'Preço no piloto','Menor prazo¹','CEPs grátis','Prazo grátis¹','CEPs pagos','Prazo pago¹','Frete pago¹','CEPs com ganho','Custo/dia¹'],rows)+'<p>¹ Medianas. O custo por dia considera somente as entregas antecipadas mediante pagamento. O traço indica ausência de observação aplicável.</p></section>'
  function draw(){
@@ -340,23 +342,81 @@ function productsPage(){
  $('mode').onchange=draw;draw()
 }
 function methods(){
- if(rjActive())return regionalMethods().then(()=>{if(location.hash==='#metodologia')foldMethods()})
- $('view').innerHTML='<article class="box notes"><h2>O que foi medido</h2><p>Foram consultados seis anúncios do Mercado Livre em 197 CEPs da Região Metropolitana de Sorocaba. As 1.182 cotações registram promessas de entrega domiciliar naquele momento. A origem dos pacotes, o percurso do transportador e a entrega efetiva permanecem desconhecidos. A consulta semanal usa os mesmos anúncios e destinos. A Administração permite uma rodada adicional.</p><h2>Revisão mensal dos produtos</h2><p>A pesquisa mensal no Google Brasil considera os 30 dias anteriores. As posições do Google indicam interesse de busca. A matriz cruza três portes estimados e três faixas de valor. Os grupos do piloto registram a seleção original e podem divergir dessas faixas. A cesta permanece fixa até a validação de uma nova seleção. As comparações usam o mesmo anúncio e CEP, distinguindo o prazo restante da data prevista.</p><h2>Endereços e CEPs</h2><p>Dos 524 endereços selecionados, 500 tiveram CEP vinculado nos 27 municípios, com faixas de 5 km a partir do centro de Sorocaba e referência à rede viária (Valhalla e OSRM). A meta de 20 endereços por faixa não garante 20 CEPs distintos. Foram usadas referências do CNEFE do IBGE, Ipea e ViaCEP. Há 186 pontos com CEP rural de referência do distrito e 24 endereços sem CEP atribuído, excluídos das cotações. Endereços com o mesmo CEP compartilham a cotação. Nas estatísticas, cada CEP conta uma vez por anúncio.</p><h2>Prazo e preço</h2><p>O prazo em dias corridos é a diferença entre a data prometida pela API e a data da consulta. Em cada modalidade escolhemos a primeira data disponível e, em caso de empate, o menor preço em reais. O indicador de entrega mais rápida considera ambas as modalidades. O ganho é a diferença positiva entre o prazo grátis e o pago, ou zero se pagar não adianta a entrega. Sem as duas ofertas não há comparação. Dividimos o valor do frete pago pelos dias ganhos somente quando há antecipação.</p><h2>Cartografias do comércio digital</h2><p>O mapa reúne os seis anúncios. Antes da interpolação, calculamos a mediana de cada indicador por CEP, com o mesmo peso para cada anúncio com oferta aplicável. Quando há dois valores centrais, usamos a média dos dois. Ofertas ausentes ficam fora da mediana. A disponibilidade conta quantos dos seis anúncios oferecem frete grátis.</p><p>Calculamos o ganho e o custo por dia por anúncio antes de obter as medianas. Em '+support(4,1)+' CEPs somente um anúncio ofereceu ambas as modalidades. O custo por dia pôde ser calculado em '+(197-support(5,0))+' CEPs. Clique nos pontos para ver quantos anúncios contribuíram.</p><h2>Como foram desenhadas as manchas</h2><p>Grade de 200 m em SIRGAS 2000 / UTM 23S (EPSG 31983), recortada pelos limites municipais. A distância de custo mínimo usa o algoritmo de Dijkstra com oito vizinhos. O custo por metro é 1 nas células de referência de vias do IBGE junto aos domicílios, 2 nas demais células domiciliares e 5 no restante. É uma aproximação da acessibilidade viária.</p><p>Na interpolação pelo inverso da distância (IDW), cada CEP contribui uma única vez por célula. Para distância de custo d em metros, o peso é (1 − (d/16000)²)² / (d² + 200²), limitado a d inferior a 16.000 e a 1.400 m da rede de apoio. A disponibilidade segue o CEP com maior peso. Se esse CEP não possui o indicador, a célula fica sem estimativa. Tons claros indicam suporte de um único CEP.</p><h2>Limites de comparação</h2><p>Os seis anúncios representam faixas de porte e preço. Diferenças entre vendedores e condições comerciais também podem influenciar os resultados.</p><div class="row"><a class="btn" href="#privada">Dados e exportações na Área privada</a></div>'+bibliography()+'</article>'
- foldMethods()
-}
-function foldMethods(){
- const article=$('view').querySelector('.notes');if(!article||article.querySelector('details'))return
- const marks=['adjust','refresh','dots','clock','mapa','stack','keyList','metodologia']
- article.querySelectorAll('h2').forEach((heading,i)=>{
-  const section=document.createElement('details')
-  section.open=i===0
+ const sections=[
+ [
+  "O que investigamos",
+  "Buscamos entender como o comércio digital transforma as cidades e por que o prazo e o preço de uma entrega variam de um bairro para outro. Nosso interesse está na última milha, o trecho final do percurso da mercadoria até quem a recebe."
+ ],
+ [
+  "Seleção dos produtos",
+  "Consideramos o interesse de busca no Google, o porte e o preço dos produtos. Essa seleção permite investigar como as características das mercadorias influenciam as condições de entrega."
+ ],
+ [
+  "Seleção dos endereços",
+  "O desenho amostral em validação combina a amostra radial, organizada por faixas de distância ao centro urbano, com uma grade hexagonal de 1 km entre centros. Em cada célula habitada, selecionamos o domicílio elegível mais próximo do centro da célula. Os CEPs compartilhados entram apenas uma vez na lista de consultas por anúncio. A seleção de um endereço não comprova a oferta de entrega."
+ ],
+ [
+  "Coleta dos dados",
+  "Simulamos compras na plataforma digital monitorada e registramos os prazos e os valores dos fretes oferecidos para cada CEP. A série histórica utilizou a amostra radial; a nova amostra conjunta não representa novas cotações já realizadas. Ao repetir as consultas para os mesmos anúncios e destinos, acompanhamos as mudanças ao longo do tempo."
+ ],
+ [
+  "Temporalidades e custos",
+  "Comparamos o frete grátis com o pago para saber se pagar pelo frete antecipa a entrega e quanto custa cada dia ganho. Assim, investigamos como as plataformas atribuem preço ao tempo e como essa relação varia pela cidade."
+ ],
+ [
+  "Representação cartográfica",
+  "Os mapas sintetizam as ofertas válidas pela mediana de cada indicador por CEP. Para estimar os valores entre os pontos consultados, usamos a interpolação espacial, considerando a acessibilidade pelas vias e a distribuição dos domicílios."
+ ],
+ [
+  "Infraestrutura logística",
+  "Investigamos como centros de distribuição, depósitos, agências e pontos de apoio se articulam à circulação das mercadorias. A proximidade de uma instalação ao destino não permite determinar de onde saiu a encomenda."
+ ],
+ [
+  "A última milha e os entregadores",
+  "Queremos conhecer a cidade pelo olhar de quem faz as entregas. Que caminhos os entregadores escolhem? Onde precisam esperar? Como lidam com os obstáculos e os prazos das plataformas?",
+  "O projeto Last Miles prevê entrevistas, diários de percurso, acompanhamento de jornadas e registro de trajetos. Essas atividades dependem do consentimento dos participantes e da aprovação ética aplicável, com proteção de suas identidades."
+ ],
+ [
+  "Interpretação e limites dos dados",
+  "Os prazos são previsões da plataforma e podem diferir do tempo real de entrega. As manchas mostram estimativas que dependem da distribuição da amostra. Uma área sem estimativa pode ter atendimento, mesmo que faltem dados para representá-lo."
+ ],
+ [
+  "Fontes de dados e ferramentas"
+ ]
+]
+ const article=document.createElement('article')
+ article.className='box notes'
+ for(const [title,...paragraphs] of sections){
+  const item=document.createElement('details')
+  item.open=!article.childElementCount
   const summary=document.createElement('summary')
-  summary.innerHTML='<span class="number">'+String(i+1).padStart(2,'0')+'</span>'
-  summary.append(heading.textContent)
-  heading.replaceWith(section)
-  section.append(summary)
-  while(section.nextElementSibling?.matches('p,.row,.tablewrap,ul,ol'))section.append(section.nextElementSibling)
- })
+  summary.textContent=title
+  item.append(summary)
+  for(const text of paragraphs){
+   const p=document.createElement('p')
+   p.textContent=text
+   item.append(p)
+  }
+  article.append(item)
+ }
+ const sources=article.lastElementChild
+ for(const [label,links] of [
+  ['Produtos e fretes',[['Google','https://www.google.com/'],['Plataforma A · fonte na Área privada',portal]]],
+  ['Endereços e cartografia',[['IBGE',references[0][3]],['CNEFE',references[1][3]],['Malhas municipais',references[2][3]],['Ipea',references[3][3]],['ViaCEP',references[9][3]],['OpenStreetMap',references[5][3]],['Geofabrik','https://download.geofabrik.de/']]],
+  ['Rotas e visualização',[['Valhalla',references[8][3]],['OSRM',references[6][3]],['Leaflet','https://leafletjs.com/']]]
+ ]){
+  const p=document.createElement('p'),heading=document.createElement('span')
+  heading.textContent=label
+  p.append(heading,document.createElement('br'))
+  links.forEach(([name,url],i)=>{
+   const a=document.createElement('a')
+   a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name
+   if(i)p.append(' · ')
+   p.append(a)
+  })
+  sources.append(p)
+ }
+ $('view').replaceChildren(article)
  samplingFigure(article)
 }
 window.addEventListener('hashchange',()=>{render();if(atlasReady&&onMaps())refreshVisibleMap()})
@@ -365,7 +425,7 @@ boot().catch(e=>{console.error(e);atlasFailed=true;if(isScientific())render()})
 
 async function saveMap(m,img,labels,dots,k){
  const surveyDay=shot(),place=selectionName(),brand=document.querySelector('.brand img')
- const {x:w,y:h}=m.getSize(),mapWidth=Math.max(w,500),width=mapWidth+318,credits=mapCredits(streets,surveyDay,true),height=Math.max(h,m.joint.visible||pointsOn?950:830)+98
+ const {x:w,y:h}=m.getSize(),mapWidth=Math.max(w,500),width=mapWidth+318,credits=mapCredits(streets,surveyDay,true),height=Math.max(h,(pointsOn?920:830)+(m.joint.visible?133:0))+98
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  canvas.width=width*2;canvas.height=height*2;ctx.scale(2,2)
  const family=getComputedStyle(document.body).fontFamily
@@ -384,7 +444,7 @@ async function saveMap(m,img,labels,dots,k){
  ctx.fillText(digiText(layers[k]).toUpperCase(),24,38,width-48)
  ctx.fillStyle='#404c60';ctx.font='16px '+family
  ctx.fillText(digiText(place),24,61,width-48)
- ctx.fillText('Mercado Livre · '+date(surveyDay),24,81)
+ ctx.fillText('Plataforma A · '+date(surveyDay),24,81)
  ctx.save()
  ctx.beginPath();ctx.rect(0,98,mapWidth,height-98);ctx.clip()
  ctx.fillStyle='#f6f6f6';ctx.fillRect(0,98,mapWidth,height-98)

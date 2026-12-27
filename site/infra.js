@@ -11,9 +11,12 @@ function locateUnit(row){
  }
  return inside?[y,x]:null
 }
+// Public platform registry: add future platforms here without changing site identity.
+const platformRegistry=Object.freeze({a:Object.freeze({name:'Plataforma A',agency:'#e6b800',distribution:'#174d86',storage:'#3981c0'})})
+const currentPlatform=platformRegistry.a
 const logisticsColors={
- 'Agência do Mercado Livre':'#c74909','Agência':'#c74909',
- 'Centro de distribuição':'#174d86','Armazenagem / depósito':'#773992','Depósito':'#773992',
+ 'Agência':currentPlatform.agency,
+ 'Centro de distribuição':currentPlatform.distribution,'Armazenagem / depósito':currentPlatform.storage,'Depósito':currentPlatform.storage,
  'Transporte rodoviário de carga':'#146c55','Apoio ao transporte terrestre':'#87600b',
  'Agenciamento de cargas':'#9d2a58','Organização logística de cargas':'#364c9e',
  'Intermediação de serviços':'#007480','Escritório / apoio administrativo':'#654e45',
@@ -21,8 +24,7 @@ const logisticsColors={
  'Matriz empresarial':'#20283b','Outro':'#59636e'
 }
 const logisticsMeaning={
- 'Agência do Mercado Livre':'Comércio parceiro listado pelo Mercado Livre. Os serviços consultados aparecem ao abrir o ponto.',
- 'Agência':'Ponto parceiro registrado no cadastro privado.',
+ 'Agência':'Ponto parceiro da Plataforma A. Proveniência na Área privada.',
  'Centro de distribuição':'Unidade identificada como centro de distribuição no cadastro privado.',
  'Armazenagem / depósito':'Unidade com CNAE de depósito. A função de centro de distribuição requer confirmação.',
  'Depósito':'Unidade de armazenagem registrada no cadastro privado.',
@@ -38,16 +40,17 @@ const logisticsMeaning={
  'Outro':'Unidade sem especialidade detalhada no cadastro privado.'
 }
 const distributionTypes=new Set(['Centro de distribuição','Armazenagem / depósito','Depósito'])
-const agencyTypes=new Set(['Agência','Agência do Mercado Livre'])
+const agencyTypes=new Set(['Agência'])
+const neutralPlatform=value=>typeof value==='string'?value.replace(/Agência do Mercado Livre/gi,'Agência').replace(/Mercado Livre|MercadoLibre|Mercado Libre/gi,'Plataforma A'):value
 let nationalOtherUnits=false
 function unitMarker(point,row,group){
  const popup=document.createElement('div')
  const name=document.createElement('strong')
- name.textContent=row[0]
+ name.textContent=neutralPlatform(row[0])
  popup.append(name)
  for(const value of row.slice(1,4).concat(row.slice(6)).filter(Boolean)){
   const line=document.createElement('div')
-  line.textContent=value
+  line.textContent=neutralPlatform(value)
   popup.append(line)
  }
  L.circleMarker(point,{radius:6,fillColor:logisticsColors[row[1]]||logisticsColors.Outro,fillOpacity:0.95,color:'#fff',weight:1.5})
@@ -112,7 +115,8 @@ function infrastructureLayer(m,pointFor=r=>{
    if(id!==revision||map!==m)return
    const counts=new Map()
    let total=0
-   for(const r of rows){
+   for(const raw of rows){
+    const r=raw.map(neutralPlatform)
     if(r[4]==null||r[5]==null)continue
     const point=pointFor(r)
     if(!point)continue
@@ -144,11 +148,11 @@ function nationalAtlas(){
  wireRegions()
  $('heading').textContent='DISTRIBUIÇÃO E ARMAZENAGEM'
  $('mapContext').textContent='Brasil'
- $('mapDate').textContent='Mercado Livre'
- $('map').setAttribute('aria-label','Distribuição e armazenagem do Mercado Livre no Brasil')
+ $('mapDate').textContent='Plataforma A'
+ $('map').setAttribute('aria-label','Distribuição e armazenagem da Plataforma A no Brasil')
  $('scale').hidden=true
  key.querySelector('summary').textContent='Legenda e fontes'
- key.open=frame.clientWidth>=800
+ key.open=wideMap(frame)
  const m=map=L.map('map',{minZoom:3,maxZoom:18,zoomControl:false})
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:18}).addTo(m)
  const home=()=>m.fitBounds([[-34,-74],[6,-34]],{padding:[20,20],animate:false})
@@ -163,7 +167,7 @@ function nationalAtlas(){
   $('zoomPlus').disabled=m.getZoom()>=m.getMaxZoom()
   $('zoomMinus').disabled=m.getZoom()<=m.getMinZoom()
  })
- $('legend').textContent='Cadastro nacional do Mercado Livre. A função das unidades classificadas como depósitos segue em verificação.'
+ $('legend').textContent='Cadastro nacional da Plataforma A. A função das unidades classificadas como depósitos segue em verificação.'
  infrastructureLayer(m,r=>{
   if(agencyTypes.has(r[1]))return null
   return (distributionTypes.has(r[1])?infra:nationalOtherUnits)?[r[4],r[5]]:null

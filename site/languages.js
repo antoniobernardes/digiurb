@@ -1,9 +1,35 @@
 const digiText=(()=>{
 const dictionary={
+
+"Vamos conversar?":["Let’s talk", "¿Hablamos?"],
+"Você tem interesse nas transformações das cidades, no comércio digital ou nas experiências de quem trabalha com entregas?":["Are you interested in how cities change, online shopping or the experiences of delivery workers?", "¿Te interesan los cambios en las ciudades, el comercio digital o las experiencias de quienes trabajan en el reparto?"],
+"Queremos ouvir você. Se é pesquisador, estudante, entregador ou simplesmente tem interesse pelo tema, entre em contato conosco. Compartilhe suas experiências, dúvidas ou propostas de colaboração.":["We’d love to hear from you. Whether you’re a researcher, a student, a delivery worker or simply curious, get in touch. Share your experiences, questions or ideas for working together.", "Queremos escucharte. Si investigas, estudias, haces entregas o simplemente te interesa el tema, escríbenos. Comparte tus experiencias, dudas o propuestas de colaboración."],
+"Entrar em contato":["Get in touch", "Contáctanos"],
+"Escolha onde escrever sua mensagem.":["Choose where to write your message.", "Elige dónde escribir tu mensaje."],
+"Aplicativo de e-mail":["Email app", "Aplicación de correo"],
+"Compartilhe sua experiência":["Share your experience", "Comparte tu experiencia"],
+"Os botões abrem seu aplicativo de e-mail. Revise a mensagem e toque em Enviar.":["These buttons open your email app. Review your message and tap Send.", "Estos botones abren tu aplicación de correo. Revisa el mensaje y pulsa Enviar."],
+"Coordenador do Observatório Digi.Urb":["Digi.Urb Observatory coordinator", "Coordinador del Observatorio Digi.Urb"],
+"Copiar e-mail":["Copy email address", "Copiar correo electrónico"],
+"E-mail copiado.":["Email address copied.", "Correo copiado."],
+"Endereço selecionado. Use a opção Copiar.":["Address selected. Choose Copy.", "Dirección seleccionada. Elige Copiar."],
+"O que acontece entre o clique e a entrega?":["What happens between the click and the delivery?", "¿Qué pasa entre el clic y la entrega?"],
+"Quando compramos pela internet, estamos acostumados a consultar o preço do frete e o prazo de entrega. Mas você já se perguntou por que uma mesma mercadoria pode chegar mais rápido ou custar menos para quem mora em outro bairro?":["When we shop online, we usually check how much shipping costs and when our order will arrive. But have you ever wondered why someone in another neighborhood might get the same item sooner or pay less for delivery?", "Cuando compramos por internet, solemos consultar el costo del envío y el plazo de entrega. Pero ¿alguna vez te has preguntado por qué alguien que vive en otro barrio puede recibir el mismo producto antes o pagar menos por el envío?"],
+"É a partir de questões como essa que nasce o":["Questions like these inspired", "De preguntas como esta nace el"],
+". Nosso interesse é entender como as plataformas digitais transformam as cidades, as relações entre elas e o cotidiano das pessoas.":[". We want to understand how digital platforms change cities, the connections between them and people’s everyday lives.", ". Nos interesa entender cómo las plataformas digitales transforman las ciudades, las relaciones entre ellas y la vida cotidiana de las personas."],
+"Uma das nossas principais preocupações é a chamada":["One of our main interests is the", "Uno de los temas que más nos interesan es la llamada"],
+"última milha":["last mile", "última milla"],
+", o trecho final do percurso de uma mercadoria até chegar às mãos de quem a comprou.":[", the final stretch of a product’s journey into the hands of the person who bought it.", ", el último tramo del recorrido de un producto hasta llegar a manos de quien lo compró."],
+"É nesse percurso que encontramos os entregadores, suas vivências, os caminhos que escolhem, as dificuldades que enfrentam e as estratégias que desenvolvem para realizar seu trabalho. Interessa-nos conhecer a cidade também pelo olhar de quem a percorre diariamente.":["Along the way, we meet delivery workers and learn about their experiences, the routes they choose, the difficulties they face and the strategies they develop to get the job done. We want to see the city through the eyes of the people who travel its streets every day.", "En ese recorrido conocemos a quienes hacen las entregas, sus vivencias, los caminos que eligen, las dificultades que enfrentan y las estrategias que desarrollan para realizar su trabajo. Nos interesa conocer la ciudad también a través de la mirada de quienes la recorren a diario."],
+"Afinal, entregar uma mercadoria envolve muito mais do que vencer distâncias. Envolve lidar com o trânsito, as condições das ruas, a segurança, os prazos estabelecidos pelas plataformas e as particularidades de cada bairro.":["After all, making a delivery involves much more than covering a distance. It means navigating traffic, dealing with road conditions and safety concerns, meeting deadlines set by platforms and getting to know the quirks of each neighborhood.", "Al fin y al cabo, entregar un producto implica mucho más que recorrer una distancia. Supone lidiar con el tráfico, el estado de las calles, la seguridad, los plazos que fijan las plataformas y las particularidades de cada barrio."],
+"Por meio de mapas, dados, entrevistas e acompanhamento dos trajetos dos entregadores, buscamos entender como o comércio digital participa das transformações das cidades e como essas transformações são vivenciadas de diferentes maneiras pelas pessoas.":["Through maps, data, interviews and time spent accompanying delivery workers on their routes, we explore how online shopping helps shape cities and how people experience those changes in different ways.", "A través de mapas, datos, entrevistas y recorridos junto a quienes hacen las entregas, buscamos entender cómo el comercio digital contribuye a transformar las ciudades y cómo las personas viven esos cambios de distintas maneras."],
+"O Digi.Urb é desenvolvido na Universidade Federal de São Carlos (UFSCar), campus Sorocaba, em diálogo com a Rede de Pesquisadores sobre Cidades Médias (ReCiMe).":["Digi.Urb is based at the Sorocaba campus of the Federal University of São Carlos (UFSCar) and works in dialogue with the Network of Researchers on Intermediate Cities (ReCiMe).", "Digi.Urb se desarrolla en el campus de Sorocaba de la Universidad Federal de São Carlos (UFSCar), en diálogo con la Red de Investigadores sobre Ciudades Medias (ReCiMe)."],
+'Carregando arruamento…':['Loading streets…','Cargando calles…'],
+'Vias vetoriais indisponíveis. Exibindo a imagem de reserva.':['Vector roads unavailable. Showing the backup image.','Red vial vectorial no disponible. Se muestra la imagen de respaldo.'],
 'Fotos disponíveis na Plataforma Lattes do CNPq.':['Available photos from the CNPq Lattes Platform.','Fotos disponibles en la Plataforma Lattes del CNPq.'],
 'Esquema de amostragem · anéis de 5 km':['Sampling diagram · 5 km rings','Esquema de muestreo · anillos de 5 km'],
 'Ver perfil':['View profile','Ver perfil'],
-'Início':['Home','Inicio'],'Sobre':['About','Acerca de'],'Contato':['Contact','Contacto'],'Acessar observatório':['Open observatory','Acceder al observatorio'],'Matriz de produtos':['Product matrix','Matriz de productos'],'Produtos monitorados':['Monitored products','Productos monitoreados'],'Imagens ilustrativas.':['Illustrative images.','Imágenes ilustrativas.'],'Voltar ao início':['Back to home','Volver al inicio'],'Coordenação':['Coordination','Coordinación'],'Departamento de Geografia, Turismo e Humanidades':['Department of Geography, Tourism and Humanities','Departamento de Geografía, Turismo y Humanidades'],'Observatório do consumo digital':['Digital Consumption Observatory','Observatorio del consumo digital'],'Como o endereço muda o prazo e o preço de uma entrega?':['How does your address affect delivery times and costs?','¿Cómo influye la dirección en los plazos y precios de entrega?'],'O Digi.Urb investiga a geografia do consumo digital. Comparamos as opções de frete oferecidas pelo Mercado Livre para diferentes produtos e localidades.':['Digi.Urb explores the geography of digital consumption. We compare Mercado Livre shipping options across products and places.','Digi.Urb estudia la geografía del consumo digital. Comparamos las opciones de envío de Mercado Livre para distintos productos y lugares.'],'Os mapas mostram as condições oferecidas no momento da consulta. Os prazos são estimativas da plataforma.':['Maps show the offers available at the time of collection. Delivery times are platform estimates.','Los mapas muestran las ofertas disponibles en el momento de la consulta. Los plazos son estimaciones de la plataforma.'],
+'Início':['Home','Inicio'],'Sobre':['About','Acerca de'],'Contato':['Contact','Contacto'],'Acessar':['Open','Acceder'],'Acessar observatório':['Open observatory','Acceder al observatorio'],'Matriz de produtos':['Product matrix','Matriz de productos'],'Produtos monitorados':['Monitored products','Productos monitoreados'],'Imagens ilustrativas.':['Illustrative images.','Imágenes ilustrativas.'],'Voltar ao início':['Back to home','Volver al inicio'],'Coordenação':['Coordination','Coordinación'],'Departamento de Geografia, Turismo e Humanidades':['Department of Geography, Tourism and Humanities','Departamento de Geografía, Turismo y Humanidades'],'Observatório do consumo digital':['Digital Consumption Observatory','Observatorio del consumo digital'],'Como o endereço muda o prazo e o preço de uma entrega?':['How does your address affect delivery times and costs?','¿Cómo influye la dirección en los plazos y precios de entrega?'],'O Digi.Urb investiga a geografia do consumo digital. Comparamos as opções de frete oferecidas pelo Plataforma A para diferentes produtos e localidades.':['Digi.Urb explores the geography of digital consumption. We compare Plataforma A shipping options across products and places.','Digi.Urb estudia la geografía del consumo digital. Comparamos las opciones de envío de Plataforma A para distintos productos y lugares.'],'Os mapas mostram as condições oferecidas no momento da consulta. Os prazos são estimativas da plataforma.':['Maps show the offers available at the time of collection. Delivery times are platform estimates.','Los mapas muestran las ofertas disponibles en el momento de la consulta. Los plazos son estimaciones de la plataforma.'],
 "Com oferta": ["With offers", "Con oferta"], "Localidade a conferir": ["Location to verify", "Localidad por verificar"], "Teste de 24/12/2026 · um CEP por município da região. A coluna de localidades inclui ofertas em que o nome retornado difere do município cadastrado. Os erros ficam fora das ofertas.": ["Test on 24/12/2026 · one postal code per municipality in the region. Locations to verify are offers with a different place name. Errors are excluded from offers.", "Prueba del 24/12/2026 · un código postal por municipio de la región. Las localidades por verificar incluyen ofertas con un nombre diferente al municipio registrado. Los errores se excluyen de las ofertas."],"AMOSTRA DE ENDEREÇOS": ["ADDRESS SAMPLE", "MUESTRA DE DIRECCIONES"], "Amostra preliminar · fretes em validação": ["Preview · no shipping quotes shown", "Vista previa · sin cotizaciones de envío"], "Sub-região": ["Subregion", "Subregión"], "Todas": ["All", "Todas"], "Distância viária": ["Road distance", "Distancia vial"], "Pontos da amostra": ["Sample points", "Puntos de la muestra"], "Todas as faixas": ["All distance bands", "Todas las franjas"], "Baixar cobertura CSV": ["Download coverage CSV", "Descargar cobertura CSV"], "Centro de referência": ["Reference center", "Centro de referencia"], "Grade de 1 km · cor pela faixa central da célula.": ["1 km grid · color shows the middle distance band in each cell.", "Cuadrícula de 1 km · color según la franja central de cada celda."], "Cesta de referência · sem cotações regionais validadas.": ["Reference basket · no validated regional survey yet.", "Cesta de referencia · sin ronda regional validada."], "Ver amostra": ["View sample", "Ver muestra"], "Amostras do Rio de Janeiro": ["Rio de Janeiro samples", "Muestras de Río de Janeiro"], "Endereços": ["Addresses", "Direcciones"], "Origem": ["Origin", "Origen"], "Teste de frete · CSV": ["Shipping test · CSV", "Prueba de envío · CSV"], "Selecionamos 20 endereços residenciais por faixa viária de 5 km, com prioridade para municípios ainda sem pontos, diversidade de CEPs e dispersão espacial. Cada CEP contará uma vez por anúncio na consulta de frete.": ["We selected 20 residential addresses per 5 km road distance band, prioritizing municipalities without points, postal code diversity and spatial dispersion. Each postal code counts once per listing.", "Seleccionamos 20 direcciones residenciales por franja vial de 5 km, priorizando municipios sin puntos, diversidad de códigos postales y dispersión espacial. Cada código contará una vez por anuncio."], "O cálculo parte do centro de Volta Redonda ou de Angra dos Reis. Usamos a menor distância em uma rede viária dirigida do OpenStreetMap, com acesso ao nó mais próximo em até 120 m. São aproximações, sem travessias marítimas ou validação de todas as restrições de conversão. Localidades insulares ficam fora desta etapa.": ["Distances start in central Volta Redonda or Angra dos Reis. We calculate shortest paths on a directed OpenStreetMap road network with a maximum distance of 120 m to the nearest node. Estimates exclude sea crossings and do not account for every turn restriction. Islands are excluded at this stage.", "El cálculo parte del centro de Volta Redonda o Angra dos Reis. Usamos la distancia mínima en una red vial dirigida de OpenStreetMap, con hasta 120 m al nodo más cercano. Las estimaciones excluyen cruces marítimos y no validan todas las restricciones de giro. Esta etapa excluye las islas."], "O mapa agrupa os pontos em células de 1 km. CEPs do CNEFE 2022 ainda precisam de validação postal. A seleção de uma sub-região ou município filtra a amostra original.": ["The map groups points in 1 km cells. Postal codes from CNEFE 2022 still need validation. Selecting a subregion or municipality filters the original sample.", "El mapa agrupa los puntos en celdas de 1 km. Los códigos del CNEFE 2022 requieren validación postal. La selección de una subregión o municipio filtra la muestra original."],
  "Mapas": [
   "Maps",
@@ -529,9 +555,9 @@ const dictionary={
   "Explore ReCiMe ↗",
   "Conoce la ReCiMe ↗"
  ],
- "Foram consultados seis anúncios do Mercado Livre em 197 CEPs da Região Metropolitana de Sorocaba. As 1.182 cotações registram promessas de entrega domiciliar naquele momento. A origem dos pacotes, o percurso do transportador e a entrega efetiva permanecem desconhecidos. A consulta semanal usa os mesmos anúncios e destinos. A Administração permite uma rodada adicional.": [
-  "We checked six Mercado Livre listings for 197 postal codes (CEPs) in the Sorocaba Metropolitan Area. The 1,182 quotes record home delivery promises at the time of the survey. Package origins, carrier routes and actual delivery dates are unknown. Weekly checks use the same listings and destinations. Administrators can run an additional survey.",
-  "Consultamos seis anuncios de Mercado Livre en 197 códigos postales (CEP) de la Región Metropolitana de Sorocaba. Las 1.182 cotizaciones registran las promesas de entrega a domicilio de ese momento. Se desconocen el origen de los paquetes, el recorrido del transportista y la entrega efectiva. La consulta semanal utiliza los mismos anuncios y destinos. Administración permite una ronda adicional."
+ "Foram consultados seis anúncios do Plataforma A em 197 CEPs da Região Metropolitana de Sorocaba. As 1.182 cotações registram promessas de entrega domiciliar naquele momento. A origem dos pacotes, o percurso do transportador e a entrega efetiva permanecem desconhecidos. A consulta semanal usa os mesmos anúncios e destinos. A Administração permite uma rodada adicional.": [
+  "We checked six Plataforma A listings for 197 postal codes (CEPs) in the Sorocaba Metropolitan Area. The 1,182 quotes record home delivery promises at the time of the survey. Package origins, carrier routes and actual delivery dates are unknown. Weekly checks use the same listings and destinations. Administrators can run an additional survey.",
+  "Consultamos seis anuncios de Plataforma A en 197 códigos postales (CEP) de la Región Metropolitana de Sorocaba. Las 1.182 cotizaciones registran las promesas de entrega a domicilio de ese momento. Se desconocen el origen de los paquetes, el recorrido del transportista y la entrega efectiva. La consulta semanal utiliza los mismos anuncios y destinos. Administración permite una ronda adicional."
  ],
  "A pesquisa mensal no Google Brasil considera os 30 dias anteriores. As posições do Google indicam interesse de busca. A matriz cruza três portes estimados e três faixas de valor. Os grupos do piloto registram a seleção original e podem divergir dessas faixas. A cesta permanece fixa até a validação de uma nova seleção. As comparações usam o mesmo anúncio e CEP, distinguindo o prazo restante da data prevista.": [
   "The monthly Google Brazil survey covers the previous 30 days. Google rankings reflect search interest. The matrix combines three estimated sizes with three price ranges. Pilot groups reflect the original selection and may differ from those ranges. The basket stays fixed until a new selection is validated. We compare the same listing and postal code, distinguishing the time remaining from the expected delivery date.",
@@ -805,9 +831,9 @@ const dictionary={
   "Export selection",
   "Exportar selección"
  ],
- "O código abre o anúncio no Mercado Livre. Latitude e longitude indicam o ponto da amostra em graus decimais (WGS 84). Selecione o ponto para consultar suas coordenadas. O mapa geral mostra apenas a célula de 1 km. A cotação vale para todo o CEP.": [
-  "The code opens the Mercado Livre listing. Latitude and longitude locate the sample point in decimal degrees (WGS 84). Select a point to view its coordinates. The overview map shows only the 1 km cell. The quote applies to the entire postal code.",
-  "El código abre el anuncio en Mercado Livre. La latitud y longitud indican el punto de muestra en grados decimales (WGS 84). Selecciona un punto para ver sus coordenadas. El mapa general muestra solo la celda de 1 km. La cotización se aplica a todo el código postal."
+ "O código abre o anúncio no Plataforma A. Latitude e longitude indicam o ponto da amostra em graus decimais (WGS 84). Selecione o ponto para consultar suas coordenadas. O mapa geral mostra apenas a célula de 1 km. A cotação vale para todo o CEP.": [
+  "The code opens the Plataforma A listing. Latitude and longitude locate the sample point in decimal degrees (WGS 84). Select a point to view its coordinates. The overview map shows only the 1 km cell. The quote applies to the entire postal code.",
+  "El código abre el anuncio en Plataforma A. La latitud y longitud indican el punto de muestra en grados decimales (WGS 84). Selecciona un punto para ver sus coordenadas. El mapa general muestra solo la celda de 1 km. La cotización se aplica a todo el código postal."
  ],
  "O traço indica ausência de oferta ou de comparação aplicável.": [
   "A dash indicates no applicable offer or comparison.",
@@ -973,13 +999,13 @@ const dictionary={
   "Show infrastructure on map",
   "Ver infraestructura en el mapa"
  ],
- "Mercado Livre · rodadas semanais e extras": [
-  "Mercado Livre · weekly and extra surveys",
-  "Mercado Livre · rondas semanales y adicionales"
+ "Plataforma A · rodadas semanais e extras": [
+  "Plataforma A · weekly and extra surveys",
+  "Plataforma A · rondas semanales y adicionales"
  ],
- "Horário de Brasília. As datas de entrega são estimativas do Mercado Livre.": [
-  "Brasília time. Delivery dates are Mercado Livre estimates.",
-  "Hora de Brasilia. Las fechas de entrega son estimaciones de Mercado Livre."
+ "Horário de Brasília. As datas de entrega são estimativas do Plataforma A.": [
+  "Brasília time. Delivery dates are Plataforma A estimates.",
+  "Hora de Brasilia. Las fechas de entrega son estimaciones de Plataforma A."
  ],
  "Carregando…": [
   "Loading…",
@@ -1041,9 +1067,9 @@ const dictionary={
   "Historical layer",
   "Capa histórica"
  ],
- "Atualizar Mercado Livre": [
-  "Update Mercado Livre",
-  "Actualizar Mercado Livre"
+ "Atualizar Plataforma A": [
+  "Update Plataforma A",
+  "Actualizar Plataforma A"
  ],
  "Atualizar Google": [
   "Update Google",
@@ -1349,6 +1375,113 @@ for(const [code,name] of Object.entries({pt:'Português',en:'English',es:'Españ
  b.onclick=()=>{lang=code;try{localStorage.setItem('digi.language',lang)}catch{}apply()}
  flags.append(b)
 }
+Object.assign(dictionary,{
+ "Só hexagonal":["Hexagonal only","Solo hexagonal"],
+ "Só radial":["Radial only","Solo radial"],
+ "células selecionadas":["selected cells","celdas seleccionadas"],
+ "Malhas municipais":["Municipal boundaries","Límites municipales"],
+ "O que investigamos": [
+  "What we study",
+  "Qué investigamos"
+ ],
+ "Buscamos entender como o comércio digital transforma as cidades e por que o prazo e o preço de uma entrega variam de um bairro para outro. Nosso interesse está na última milha, o trecho final do percurso da mercadoria até quem a recebe.": [
+  "We study how online shopping changes cities and why delivery times and costs vary across neighborhoods. We focus on the last mile, the final stage of a parcel’s journey to its recipient.",
+  "Buscamos entender cómo el comercio digital transforma las ciudades y por qué los plazos y los costos de entrega varían entre barrios. Nos interesa la última milla, el tramo final del recorrido de la mercancía hasta quien la recibe."
+ ],
+ "Seleção dos produtos": [
+  "Product selection",
+  "Selección de productos"
+ ],
+ "Consideramos o interesse de busca no Google, o porte e o preço dos produtos. Essa seleção permite investigar como as características das mercadorias influenciam as condições de entrega.": [
+  "We consider Google search interest, product size and price to study how product characteristics affect delivery options.",
+  "Consideramos el interés de búsqueda en Google, el tamaño y el precio de los productos para estudiar cómo sus características influyen en las condiciones de entrega."
+ ],
+ "Seleção dos endereços": [
+  "Address selection",
+  "Selección de direcciones"
+ ],
+"Combinamos a amostra radial, organizada por faixas de distância ao centro urbano, com uma grade hexagonal de 1 km entre centros. Em cada célula habitada, selecionamos o domicílio elegível mais próximo do centro da célula. Os CEPs compartilhados entram apenas uma vez na lista de consultas por anúncio. A seleção de um endereço não comprova a oferta de entrega.": ["We combine radial sampling by distance from the urban center with a hexagonal grid at 1 km center spacing. We select the eligible household closest to the center of each inhabited cell. Shared postal codes enter the query list once per listing. Selection does not establish delivery availability.", "Combinamos el muestreo radial por franjas de distancia al centro urbano con una malla hexagonal de 1 km entre centros. En cada celda habitada elegimos la vivienda elegible más cercana al centro de la celda. Cada código postal compartido se consulta una vez por anuncio. La selección no confirma que haya entregas."], "Amostragem · 500 m": ["Sampling · 500 m", "Muestreo · 500 m"], "Ocultar amostra": ["Hide sample", "Ocultar muestra"], "Conjunta": ["Combined", "Conjunta"], "Ambas na mesma célula": ["Both in the same cell", "Ambas en la misma celda"], "Células selecionadas. O frete reflete apenas as cotações disponíveis.": ["Selected cells. Shipping estimates use available quotes only.", "Celdas seleccionadas. Los envíos reflejan solo las cotizaciones disponibles."], "Não foi possível carregar a amostra.": ["Could not load the sample.", "No se pudo cargar la muestra."], "Seleção amostral · CNEFE e Digi.Urb": ["Sample · CNEFE and Digi.Urb", "Muestra · CNEFE y Digi.Urb"], "Amostragem conjunta": ["Combined sampling", "Muestreo conjunto"], "Grade de 500 m e série radial. Os novos CEPs aguardam validação postal e viária.": ["500 m grid and radial series. New postal codes await postal and road access checks.", "Malla de 500 m y serie radial. Los nuevos códigos requieren validación postal y vial."], "Todas as regiões": ["All regions", "Todas las regiones"], "Endereços · CSV": ["Addresses · CSV", "Direcciones · CSV"], "Fila por CEP e anúncio · CSV": ["Queue by postal code and listing · CSV", "Cola por código postal y anuncio · CSV"], "Radial e hexagonal": ["Radial and hexagonal", "Radial y hexagonal"], "Células em comum": ["Shared cells", "Celdas en común"],
+ "Coleta dos dados": [
+  "Data collection",
+  "Recopilación de datos"
+ ],
+ "Simulamos compras no Plataforma A e registramos os prazos e os valores dos fretes oferecidos para cada CEP. Ao repetir as consultas para os mesmos anúncios e destinos, acompanhamos as mudanças ao longo do tempo.": [
+  "We simulate purchases on Plataforma A and record delivery times and shipping costs for each postal code. Repeating queries for the same listings and destinations lets us track changes over time.",
+  "Simulamos compras en Plataforma A y registramos los plazos y costos de envío para cada código postal. Al repetir las consultas para los mismos anuncios y destinos, observamos los cambios a lo largo del tiempo."
+ ],
+ "Temporalidades e custos": [
+  "Delivery times and costs",
+  "Tiempos y costos"
+ ],
+ "Comparamos o frete grátis com o pago para saber se pagar pelo frete antecipa a entrega e quanto custa cada dia ganho. Assim, investigamos como as plataformas atribuem preço ao tempo e como essa relação varia pela cidade.": [
+  "We compare free and paid shipping to see whether paying brings delivery forward and how much each day saved costs. This helps us study how platforms price time and how that varies across the city.",
+  "Comparamos el envío gratuito con el de pago para saber si pagar adelanta la entrega y cuánto cuesta cada día ganado. Así estudiamos cómo las plataformas ponen precio al tiempo y cómo varía esa relación en la ciudad."
+ ],
+ "Representação cartográfica": [
+  "Mapping",
+  "Representación cartográfica"
+ ],
+ "Os mapas sintetizam as ofertas válidas pela mediana de cada indicador por CEP. Para estimar os valores entre os pontos consultados, usamos a interpolação espacial, considerando a acessibilidade pelas vias e a distribuição dos domicílios.": [
+  "Maps summarize valid offers using the median of each indicator by postal code. We estimate values between sampled points through spatial interpolation that accounts for road access and household distribution.",
+  "Los mapas resumen las ofertas válidas mediante la mediana de cada indicador por código postal. Estimamos los valores entre los puntos consultados mediante interpolación espacial, considerando la accesibilidad vial y la distribución de las viviendas."
+ ],
+ "Infraestrutura logística": [
+  "Logistics infrastructure",
+  "Infraestructura logística"
+ ],
+ "Investigamos como centros de distribuição, depósitos, agências e pontos de apoio se articulam à circulação das mercadorias. A proximidade de uma instalação ao destino não permite determinar de onde saiu a encomenda.": [
+  "We study how distribution centers, warehouses, agencies and support facilities contribute to the movement of goods. Proximity to a facility does not establish where a parcel came from.",
+  "Estudiamos cómo los centros de distribución, depósitos, agencias y puntos de apoyo intervienen en la circulación de mercancías. La proximidad de una instalación al destino no permite identificar el origen del paquete."
+ ],
+ "A última milha e os entregadores": [
+  "The last mile and delivery workers",
+  "La última milla y los repartidores"
+ ],
+ "Queremos conhecer a cidade pelo olhar de quem faz as entregas. Que caminhos os entregadores escolhem? Onde precisam esperar? Como lidam com os obstáculos e os prazos das plataformas?": [
+  "We want to understand the city through the eyes of delivery workers. Which routes do they choose? Where do they have to wait? How do they deal with obstacles and platform deadlines?",
+  "Queremos conocer la ciudad desde la perspectiva de quienes hacen las entregas. ¿Qué rutas eligen? ¿Dónde tienen que esperar? ¿Cómo afrontan los obstáculos y los plazos de las plataformas?"
+ ],
+ "O projeto Last Miles prevê entrevistas, diários de percurso, acompanhamento de jornadas e registro de trajetos. Essas atividades dependem do consentimento dos participantes e da aprovação ética aplicável, com proteção de suas identidades.": [
+  "Last Miles plans to use interviews, travel diaries, observation of work shifts and route tracking. These activities require participant consent, applicable ethics approval and safeguards for participants’ identities.",
+  "El proyecto Last Miles prevé entrevistas, diarios de recorrido, acompañamiento de jornadas y registro de trayectos. Estas actividades requieren el consentimiento de los participantes, la aprobación ética correspondiente y la protección de sus identidades."
+ ],
+ "Interpretação e limites dos dados": [
+  "Interpreting the data and its limits",
+  "Interpretación y límites de los datos"
+ ],
+ "Os prazos são previsões da plataforma e podem diferir do tempo real de entrega. As manchas mostram estimativas que dependem da distribuição da amostra. Uma área sem estimativa pode ter atendimento, mesmo que faltem dados para representá-lo.": [
+  "Platform estimates may differ from actual delivery times. Shaded areas show estimates that depend on the distribution of the sample. Delivery may be available even where data are insufficient to map it.",
+  "Los plazos previstos por la plataforma pueden diferir del tiempo real de entrega. Las manchas representan estimaciones que dependen de la distribución de la muestra. Puede haber servicio incluso donde faltan datos para representarlo."
+ ],
+ "Protocolo técnico": [
+  "Technical protocol",
+  "Protocolo técnico"
+ ],
+ "Fontes de dados e ferramentas": [
+  "Data sources and tools",
+  "Fuentes de datos y herramientas"
+ ],
+ "Produtos e fretes": [
+  "Products and shipping",
+  "Productos y envíos"
+ ],
+ "Endereços e cartografia": [
+  "Addresses and mapping",
+  "Direcciones y cartografía"
+ ],
+ "Rotas e visualização": [
+  "Routing and visualization",
+  "Rutas y visualización"
+ ],
+ "Esquema de amostragem": [
+  "Sampling diagram",
+  "Esquema de muestreo"
+ ],
+ "Faixas de distância e pontos consultados": [
+  "Distance bands and sampled points",
+  "Franjas de distancia y puntos consultados"
+ ]
+})
 function translate(s){
  if(lang==='pt'||!s)return s
  const pick=(a,b)=>lang==='en'?a:b

@@ -54,7 +54,7 @@ function researchGroups(){
  return `<svg class="networkArt" aria-hidden="true" viewBox="0 0 620 510" preserveAspectRatio="none">
  <path d="M28 264L124 123 280 210 454 92 564 251 371 355 183 418 28 264 280 210 371 355 454 92M124 123L183 418 280 210 564 251" stroke="white" stroke-width="1.1" opacity=".8" fill="none"/>
  <g fill="#fa5400" stroke="white" stroke-width=".8">${[[28,264],[124,123],[280,210],[454,92],[564,251],[371,355],[183,418]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.7"/>`).join('')}</g></svg><section class="teamSection">
-  <h2>ReCiMe</h2>
+  <h2><img class="recimeLogo" src="intro/recime.png" width="544" height="304" alt="ReCiMe"></h2>
   <article>
    <div><h3>Rede de Pesquisadores sobre Cidades Médias</h3>
     <a class="networkLink" href="https://recime.com.br/" target="_blank" rel="noopener noreferrer">Conheça a ReCiMe ↗</a></div>

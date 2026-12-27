@@ -1,0 +1,81 @@
+#nav .shortAccess{display:none}
+@media (max-width:760px), (pointer:coarse) and (max-width:960px) and (max-height:500px) {
+ body.sectionView,body.atlasView{--wide:96vw;--head:106px;--edge:max(10px,env(safe-area-inset-bottom))}
+ body.sectionView{display:flow-root}
+ .mast .uni{z-index:2}
+ .mast{margin:46px auto 10px}
+ #nav{display:flex;align-items:center;gap:3px;padding:4px 5px;min-height:54px;border-radius:30px;background:#fffffffa;box-shadow:0 3px 12px #1820190c}
+ #nav .mainLinks{flex:1;align-self:stretch;justify-content:space-evenly;gap:0}
+ #nav .mainLinks a,#nav .pill,#nav .homeLink{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:clamp(12px,3.48vw,16px);touch-action:manipulation}
+ #nav .mainLinks a{padding:2px 2px 0;flex:auto}
+ #nav .pill{flex:none;padding:0 clamp(8px,2.5vw,16px);font-size:clamp(12px,3.35vw,15px);gap:4px}
+ #nav .fullAccess{display:none}
+ #nav .shortAccess{display:inline}
+ #nav .homeLink{flex:none;width:clamp(30px,9vw,44px);padding:0}
+ #nav .homeLink img{width:clamp(24px,7vw,32px);height:auto}
+ .mast .uni{inset:auto 6px 100% auto}
+
+ .mast #languages{display:flex;gap:0}
+ .mast #languages button{padding:0;width:clamp(38px,10.8vw,44px);height:44px;display:grid;place-items:center}
+ .mast #languages img{width:23px;height:16px}
+ .opening video{width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:cover;background:#f9fbf8}
+ .marks{margin-top:8px}
+ .marks button,.sectionView .teamTabs a,.sectionView .unitTabs .btn,.sectionView summary,.sectionView .btn{min-height:44px}
+ .sectionView .teamTabs a{display:inline-flex;align-items:center;justify-content:center}
+ body.sectionView #view{overflow-wrap:anywhere}
+ .sectionView :is(input,select,textarea),#layerMenu select{font-size:16px;min-height:44px}
+ .sectionView :is(input[type=checkbox],input[type=radio]){min-height:0}
+ body.atlasView{display:block}
+ body.atlasView .mast{position:absolute;inset:46px 0 auto;z-index:1010;margin:auto}
+ body.atlasView main.wrap{height:100dvh;width:100%;padding:0}
+ body.atlasView .shell{border:0;border-radius:0}
+ .atlasView #view:is(:fullscreen,.immersive){--head:8px}
+ .atlasView #view>[role=status]:not(:empty){position:absolute;top:var(--head);z-index:920;font-size:12px;line-height:15px;background:#fff7ed;border-radius:8px;padding:5px 8px;margin:0 8px;max-height:55px;overflow:auto}
+ .atlasView #view:has(>[role=status]:not(:empty)) .mapwrap{--warning:56px}
+ .atlasView .mapCaption{top:calc(var(--head) + var(--warning,0px));left:9px;max-width:calc(100% - 18px);display:flex;align-items:center;gap:6px}
+ .mapCaption #north{margin:0;flex:none}
+ #mapTitle{padding:9px 12px;background:#fffffff2}
+ #mapTitle #heading{font-size:16px}
+ #mapTitle small{font-size:13px;line-height:1.25}
+ .atlasView .mapTools,.atlasView .mapTools.filterTools{inset:auto auto var(--edge) 50%;transform:translateX(-50%);flex-direction:row;gap:clamp(6px,3vw,16px);width:auto}
+ .atlasView .mapTools:not(.filterTools){bottom:calc(var(--edge) + 54px)}
+ .atlasView .mapTools button,#closeFilters{width:44px;height:44px;background:#ffffffee;border-radius:13px;touch-action:manipulation}
+ .atlasView #scale{bottom:calc(var(--edge) + 111px);left:14px}
+ .atlasView #layerMenu,.atlasView #layerMenu:has(#cityPicker[open]),.atlasView #mapKey[open]{inset:auto 8px calc(var(--edge) + 51px) 8px;width:auto;max-height:calc(100% - var(--head) - var(--edge) - 60px);overflow:auto;transform:none;z-index:960;overscroll-behavior:contain;background:#fffffff7;border-radius:18px;padding:16px}
+ #layerMenu .choice,#layerMenu .check,#layerMenu summary,#layerMenu .btn,#mapKey summary{min-height:44px;font-size:15px}
+ #layerMenu .label:first-child{padding-right:42px}
+ #closeFilters{right:5px;top:5px}
+ .atlasView #mapKey #legend{font-size:15px;row-gap:8px}
+ .atlasView #mapKey #mapCredits{font-size:13px}
+}
+@media(max-width:400px){#nav .pill svg{display:none}}
+@media(max-width:359px){
+ #nav .pill{font-size:12px;padding:0 6px}
+ #nav{gap:1px;padding-inline:4px}
+ .mast #languages button{width:35px}
+ #nav .mainLinks a{font-size:12px;padding-inline:1px}
+}
+@media(max-width:760px) and (orientation:landscape), (pointer:coarse) and (max-width:960px) and (max-height:500px) and (orientation:landscape){
+ body.atlasView .mast{width:calc(100% - 112px)}
+ body.atlasView #nav .mainLinks a,body.atlasView #nav .pill{font-size:14px}
+ .atlasView #view>[role=status]:not(:empty){margin:0 56px;font-size:11px;line-height:13px;max-height:36px}
+ .atlasView #view:has(>[role=status]:not(:empty)) .mapwrap{--warning:38px}
+ #mapTitle #heading{font-size:14px}
+ #mapTitle small{font-size:12px}
+ .atlasView .mapCaption{max-width:34%;left:55px}
+ .atlasView .mapTools,.atlasView .mapTools.filterTools{inset:auto 5px 4px auto;transform:none;flex-direction:column;gap:3px}
+ .atlasView .mapTools.filterTools{left:5px;right:auto}
+ .atlasView #scale{bottom:6px;left:60px}
+ .atlasView #layerMenu,.atlasView #layerMenu:has(#cityPicker[open]),.atlasView #mapKey[open]{inset:auto 55px 5px 55px;max-height:calc(100% - var(--head) - 10px)}
+}
+
+@media (max-width:760px) and (orientation:portrait){
+ .opening video{aspect-ratio:3/5;max-height:max(124vw,calc(100svh - 181px))}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:620px){
+ .atlasView #view>[role=status]:not(:empty){font-size:11px;line-height:13px;padding:3px 6px;max-height:45px}
+ .atlasView #view:has(>[role=status]:not(:empty)) .mapwrap{--warning:45px}
+ #mapTitle{padding:6px 9px}
+ #mapTitle #heading{font-size:14px}
+ #mapTitle small{font-size:12px}
+}

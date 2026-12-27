@@ -81,14 +81,14 @@ async function regionalMap(){
  const total=entries.reduce((a,[,t])=>a+t.total,0)
  const title=selectedCities.size?Array.from(selectedCities).join(' · '):subregion||regionNames[reg]
  const frame=$('mapKey').parentElement,key=$('mapKey'),menu=$('layerMenu')
- const m=map=L.map('map',{crs:L.CRS.Simple,zoomControl:false,attributionControl:false,zoomSnap:.1,minZoom:-2,maxZoom:4})
- key.open=frame.clientWidth>=800
+ const m=map=L.map('map',{crs:L.CRS.Simple,zoomControl:false,attributionControl:false,zoomSnap:.1,minZoom:-2,maxZoom:6})
+ key.open=wideMap(frame)
  const bounds=[[0,0],[g.height,g.width]],shapes=entries.map(([k])=>g.towns[k].rings)
  const rings=shapes.flat()
  const coords=rings.flat(2)
  const visibleBounds=entries.length===Object.keys(towns).length?bounds:L.latLngBounds(coords)
  $('map').setAttribute('aria-label',title+' · Cartografias do comércio digital')
- menu.innerHTML='<div class="territory"><div class="label">Recorte territorial</div><div class="regionField"><label class="label" for="regionSelect">Região</label><select id="regionSelect"></select></div></div><div class="indicators"><label for="mobileLayer" class="label">Indicadores</label><select id="mobileLayer" class="mobile">'+regionalLayers.map(i=>'<option value="'+i+'">'+layers[i]+'</option>').join('')+'</select><div id="choices">'+regionalLayers.map(i=>'<button class="choice" data-layer="'+i+'">'+icon(symbols[i])+layers[i]+'</button>').join('')+'</div><button type="button" class="btn" id="rjCSV">Baixar síntese municipal</button></div><div class="toggles overlays"><div class="label">Camadas complementares</div><label class="check">'+icon('streets')+'Arruamento<input type="checkbox" id="rjStreets"></label>'+samplingToggle()+'<label class="check">'+icon('names')+'Municípios<input type="checkbox" id="rjNames"></label><button type="button" class="btn" id="rjCoverage">Baixar cobertura CSV</button>'+infrastructureToggle()+'</div>'
+ menu.innerHTML='<div class="territory"><div class="label">Recorte territorial</div><div class="regionField"><label class="label" for="regionSelect">Região</label><select id="regionSelect"></select></div></div><div class="indicators"><label for="mobileLayer" class="label">Indicadores</label><select id="mobileLayer" class="mobile">'+regionalLayers.map(i=>'<option value="'+i+'">'+layers[i]+'</option>').join('')+'</select><div id="choices">'+regionalLayers.map(i=>'<button class="choice" data-layer="'+i+'">'+icon(symbols[i])+layers[i]+'</button>').join('')+'</div><button type="button" class="btn" id="rjCSV">Baixar síntese municipal</button></div><div class="toggles overlays"><div class="label">Camadas complementares</div><label class="check">'+icon('streets')+'Arruamento<input type="checkbox" id="rjStreets"></label><small id="rjRoadStatus" role="status"></small>'+samplingToggle()+'<label class="check">'+icon('names')+'Municípios<input type="checkbox" id="rjNames"></label><button type="button" class="btn" id="rjCoverage">Baixar cobertura CSV</button>'+infrastructureToggle()+'</div>'
  cityPicker(options.map(([k,t])=>[t.name]))
  menu.querySelector('.territory').append(menu.querySelector('.municipal'))
  wireRegions()
@@ -108,6 +108,8 @@ async function regionalMap(){
   const w=frame.clientWidth
   const right=key.open&&w>=800?key.offsetWidth+76:0
   const top=w<1000?Math.min(frame.clientHeight*.32,$('mapTitle').offsetHeight+17):0
+  const mobilePadding=phoneMapPadding(frame)
+  if(mobilePadding)return m.fitBounds(visibleBounds,mobilePadding)
   m.fitBounds(visibleBounds,{paddingTopLeft:[60,16+top],paddingBottomRight:[Math.max(60,14+right),w<=550?62:16],animate:false})
  }
  home()
@@ -121,7 +123,7 @@ async function regionalMap(){
   const clip=()=>{if($('rjMask')&&r.getElement())r.getElement().style.clipPath='url(#rjMask)'}
   r.on('add load',clip);return r
  }
- const land=raster('land','rjLand').addTo(m),road=raster('roads','rjRoads'),pics=L.layerGroup().addTo(m)
+ const land=raster('land','rjLand').addTo(m),road=rjRoadOverlay(m,g,entries,raster('roads','rjRoads')),pics=L.layerGroup().addTo(m)
  const zone=L.featureGroup().addTo(m),labels=L.layerGroup().addTo(m)
  for(const [k,t] of entries)L.polygon(g.towns[k].rings,{color:'#264c52',weight:1,opacity:.75,fill:false,interactive:false}).addTo(zone)
  function names(){
@@ -149,18 +151,18 @@ async function regionalMap(){
  $('rjCSV').onclick=()=>saveRows('sintese-municipal-'+reg+'.csv',[['municipio','sub_regiao','enderecos','ceps_candidatos','ceps_validados','nao_validados','ceps_com_oferta','repeticao'],...entries.map(([,t])=>townSummary(t))])
  $('rjNames').checked=rjNames;$('rjStreets').checked=rjStreets
  $('rjNames').onchange=e=>{rjNames=e.target.checked;names()}
- $('rjStreets').onchange=e=>{rjStreets=e.target.checked;rjStreets?road.addTo(m):road.remove();legend()}
- if(rjStreets)road.addTo(m)
+ $('rjStreets').onchange=e=>{rjStreets=e.target.checked;road.set(rjStreets);legend()}
+ road.set(rjStreets)
  function legend(){
 
   key.querySelector('summary').textContent=units[layer]
-  $('legend').innerHTML=legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span><small>Tons claros: suporte de um único CEP.</small>'+'<small class="sampleStats">'+br(total)+' endereços na amostra · '+entries.length+' municípios</small><small id="mapCredits"><div>Rodada parcial · Mercado Livre, '+date(survey.date)+'</div><div>Grade 200 m · IDW condicionada à acessibilidade viária · mar e ilhas excluídos.</div><div>IBGE, CNEFE 2022, malha 2025; ViaCEP; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Geofabrik 2026.</div><div>Antonio Bernardes · Digi.Urb, 2026.</div></small>'
+  $('legend').innerHTML=legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span><small>Tons claros: suporte de um único CEP.</small>'+'<small class="sampleStats">'+br(total)+' endereços na amostra · '+entries.length+' municípios</small><small id="mapCredits"><div>Rodada parcial · Plataforma A, '+date(survey.date)+'</div><div>Grade 200 m · IDW condicionada à acessibilidade viária · mar e ilhas excluídos.</div><div>IBGE, CNEFE 2022, malha 2025; ViaCEP; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Geofabrik 2026.</div>'+(rjStreets?'<div><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a></div>':'')+'<div>Antonio Bernardes · Digi.Urb, 2026.</div></small>'
  }
  function show(){
   m.closePopup();pics.clearLayers();raster(String(layer),'rjColors').addTo(pics)
   $('heading').textContent=layers[layer].toLocaleUpperCase('pt-BR')
   $('mapContext').textContent=title.length>52?regionNames[reg]+' · '+entries.length+' municípios':title
-  $('mapDate').textContent='Mercado Livre · '+date(survey.date)+' · Rodada parcial'
+  $('mapDate').textContent='Plataforma A · '+date(survey.date)+' · Rodada parcial'
   $('mobileLayer').value=layer;document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.layer)===layer))
   legend()
  }
@@ -168,7 +170,7 @@ async function regionalMap(){
  $('mobileLayer').onchange=e=>{layer=+e.target.value;show();setMenu('',true)}
  show();home()
  const obs=new ResizeObserver(()=>{if(map===m){m.invalidateSize({animate:false});home()}});obs.observe(frame);m.on('unload',()=>obs.disconnect())
- $('exportMap').onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;try{await regionalPNG(m,g,entries,title,survey,land,pics.getLayers()[0],road,labels)}catch(e){console.error(e);alert(digiText('Não foi possível salvar o mapa. Tente novamente.'))}finally{btn.disabled=false}}
+ $('exportMap').onclick=async e=>{const btn=e.currentTarget;btn.disabled=true;try{await road.ready();await regionalPNG(m,g,entries,title,survey,land,pics.getLayers()[0],road,labels)}catch(e){console.error(e);alert(digiText('Não foi possível salvar o mapa. Tente novamente.'))}finally{btn.disabled=false}}
 }
 async function regionalProducts(){
  const reg=regionId,view=$('view');view.innerHTML='<section class="box"><h2>'+regionNames[reg]+'</h2><p>Carregando a rodada regional…</p></section>'
@@ -176,8 +178,8 @@ async function regionalProducts(){
  try{
   const [,survey]=await loadRJ(reg);if(view.firstChild!==initial||reg!==regionId)return
   const d=survey.regions[reg],stats=d.stats
-  const rows=survey.products.map(p=>{const q=d.products[p.id];return [safe(p.name),safe(p.id),q.attempts,q.valid,q.invalid,days(q.v[0]),days(q.v[1]),money(q.v[2]),days(q.v[4]),money(q.v[5])]})
-  view.innerHTML='<section class="box"><h2>'+regionNames[reg]+' · Rodada parcial</h2><p>Mercado Livre · '+date(survey.date)+' · '+stats.quoteAttempts+' de '+stats.verifiedCEPs*6+' tentativas para CEPs validados. Medianas por anúncio incluem apenas cotações domiciliares válidas; falhas não são interpretadas como ausência de frete.</p>'+table(['Produto','Anúncio','Tentativas','Ofertas válidas','Falhas/sem oferta','Prazo grátis','Prazo pago','Frete pago','Ganho','Custo/dia'],rows)+'<p>Para as manchas, somente CEPs com seis tentativas registradas entram na síntese. A amostra ainda não constitui uma rodada semanal completa.</p><p><a href="#mapa">Ver cartografias</a></p></section>'
+  const rows=survey.products.map((p,i)=>{const q=d.products[p.id];return [safe(p.name),'Produto '+(i+1),q.attempts,q.valid,q.invalid,days(q.v[0]),days(q.v[1]),money(q.v[2]),days(q.v[4]),money(q.v[5])]})
+  view.innerHTML='<section class="box"><h2>'+regionNames[reg]+' · Rodada parcial</h2><p>Plataforma A · '+date(survey.date)+' · '+stats.quoteAttempts+' de '+stats.verifiedCEPs*6+' tentativas para CEPs validados. Medianas por anúncio incluem apenas cotações domiciliares válidas; falhas não são interpretadas como ausência de frete.</p>'+table(['Produto','Anúncio','Tentativas','Ofertas válidas','Falhas/sem oferta','Prazo grátis','Prazo pago','Frete pago','Ganho','Custo/dia'],rows)+'<p>Para as manchas, somente CEPs com seis tentativas registradas entram na síntese. A amostra ainda não constitui uma rodada semanal completa.</p><p><a href="#mapa">Ver cartografias</a></p></section>'
  }catch(e){if(view.firstChild===initial)initial.querySelector('p').textContent='Base regional indisponível.'}
 }
 async function regionalMethods(){
@@ -198,12 +200,13 @@ async function regionalPNG(m,g,entries,title,survey,land,surface,road,labels){
  const {x:w,y:h}=m.getSize(),width=Math.max(w,480)+318,height=Math.max(h,m.joint.visible?950:740)+98,canvas=document.createElement('canvas')
  const ctx=canvas.getContext('2d'),mapWidth=width-318, k=layer
  canvas.width=2*width;canvas.height=2*height;ctx.scale(2,2)
- const brand=document.querySelector('.brand img'),rasters=[land,surface,...(rjStreets?[road]:[])]
+ const brand=document.querySelector('.brand img'),rasters=[land,surface,...(road.raster?[road.raster]:[])]
  await Promise.all([brand.decode(),...rasters.map(x=>x.getElement().decode())])
  ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height)
- ctx.drawImage(brand,mapWidth+50,10,198,66)
+ const logoHeight=198*brand.naturalHeight/brand.naturalWidth
+ ctx.drawImage(brand,mapWidth+60,(98-logoHeight)/2,198,logoHeight)
  ctx.fillStyle='#1b2127';ctx.font='bold 24px system-ui';ctx.fillText(layers[k].toUpperCase(),18,32,mapWidth-24)
- ctx.font='15px system-ui';ctx.fillText(title,18,58,mapWidth-24);ctx.fillText('Mercado Livre · '+date(survey.date)+' · Rodada parcial',18,79,mapWidth-24)
+ ctx.font='15px system-ui';ctx.fillText(title,18,58,mapWidth-24);ctx.fillText('Plataforma A · '+date(survey.date)+' · Rodada parcial',18,79,mapWidth-24)
  ctx.save();ctx.translate((mapWidth-w)/2,98+(height-98-h)/2);ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip()
  ctx.fillStyle='#f5f5f5';ctx.fillRect(0,0,w,h)
  ctx.strokeStyle='#ddd';ctx.beginPath();for(let x=0;x<w;x+=36){ctx.moveTo(x,0);ctx.lineTo(x,h)}for(let y=0;y<h;y+=36){ctx.moveTo(0,y);ctx.lineTo(w,y)}ctx.stroke()
@@ -211,6 +214,7 @@ async function regionalPNG(m,g,entries,title,survey,land,surface,road,labels){
  function path(rings){ctx.beginPath();for(const ring of rings){ring.forEach((p,i)=>{const q=m.latLngToContainerPoint(p);ctx[i?'lineTo':'moveTo'](q.x,q.y)});ctx.closePath()}}
  ctx.save();path(entries.flatMap(([id])=>g.towns[id].rings.flat()));ctx.clip('evenodd')
  for(const r of rasters)ctx.drawImage(r.getElement(),origin.x,origin.y,g.width*zoom,g.height*zoom)
+ if(rjStreets&&!road.raster)road.paint(ctx,origin,zoom)
  ctx.restore()
  for(const [id] of entries){path(g.towns[id].rings.flat());ctx.strokeStyle='#264c5299';ctx.lineWidth=1;ctx.stroke()}
  m.joint.paint(ctx)
@@ -224,7 +228,7 @@ async function regionalPNG(m,g,entries,title,survey,land,surface,road,labels){
  for(const [i,t] of [...legends[k],'Sem estimativa'].entries()){ctx.fillStyle=D.colors[k][i]||'#d7dfdf';ctx.fillRect(left,y-11,19,13);ctx.fillStyle='#23292d';ctx.fillText(t,left+29,y);y+=22}
  function paragraph(s){ctx.font='13px system-ui';ctx.fillStyle='#465566';let line='';for(const word of s.split(' ')){if(line&&ctx.measureText(line+' '+word).width>282){ctx.fillText(line,left,y);y+=17;line=''}line+=(line?' ':'')+word}if(line){ctx.fillText(line,left,y);y+=25}}
  y+=16;paragraph('Tons claros: suporte de um único CEP.');paragraph('Rodada parcial: cotações não concluídas e falhas não entram nas medianas.');paragraph('Grade de 200 m · IDW condicionada à acessibilidade viária. Sem travessias marítimas.')
- if(rjStreets)paragraph('Arruamento: OpenStreetMap, Geofabrik, 2026.')
- paragraph('Fontes: Mercado Livre, ViaCEP, IBGE (CNEFE 2022, malha municipal 2025) e © OpenStreetMap.');paragraph('Antonio Bernardes · Digi.Urb, 2026.')
+ if(rjStreets)paragraph(road.raster?'Arruamento: OpenStreetMap, Geofabrik, 2026.':'Vias: © OpenStreetMap, OpenFreeMap, OpenMapTiles.')
+ paragraph('Fontes: Plataforma A, ViaCEP, IBGE (CNEFE 2022, malha municipal 2025) e © OpenStreetMap.');paragraph('Antonio Bernardes · Digi.Urb, 2026.')
  canvas.toBlob(blob=>{if(!blob)return;const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='DigiUrb-'+regionId+'-'+k+'-'+survey.date+'.png';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)},'image/png')
 }
