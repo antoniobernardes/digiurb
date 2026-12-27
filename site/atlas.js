@@ -133,7 +133,7 @@ function mapButtons(frame,menu,key){
  function setMenu(name,returnFocus=false){
   const previous=active
   active=name||''
-  if(previous&&previous!==active)$('cityPicker').open=false
+  if(previous&&previous!==active&&$('cityPicker'))$('cityPicker').open=false
   panels.forEach((p,i)=>{
    const group=menu.querySelector('.'+p)
    group.id='options-'+p
@@ -192,7 +192,8 @@ function mapPage(){
  const available=[0,1,2,4,5]
  if(!available.includes(layer))layer=0
  if(focusCEP&&!samplePointVisible(D.ceps[focusCEP.cep],D.ceps[focusCEP.cep].p[focusCEP.point]))selectedCities.clear()
- $('view').innerHTML='<div class="shell"><aside id="layerMenu" aria-label="Filtros do mapa"><div class="indicators"><label for="mobileLayer" class="label">Indicadores</label><select id="mobileLayer" class="mobile">'+available.map(i=>'<option value="'+i+'">'+layers[i]+'</option>').join('')+'</select><div id="choices">'+available.map(i=>'<button class="choice" data-layer="'+i+'">'+icon(symbols[i])+layers[i]+'</button>').join('')+'</div></div><div class="toggles overlays"><div class="label">Camadas complementares</div><label class="check">'+icon('streets')+'Arruamento<input type="checkbox" id="streets" '+(streets?'checked':'')+'></label><small id="streetSource" role="status"></small>'+[['dots','Logradouros consultados',pointsOn],['names','Municípios',labelsOn],['infra','Infraestrutura logística',infra]].map(([id,s,v])=>'<label class="check">'+icon(id)+s+'<input id="'+id+'" type="checkbox" '+(v?'checked':'')+'></label>').join('')+'<div id="infraHint" role="status"></div></div></aside><div class="workspace"><div class="mapwrap"><div class="mapCaption"><div id="mapTitle"><h2 id="heading"></h2><small id="mapContext"></small><small id="mapDate"></small></div><div id="north">N</div></div><div id="map" aria-label="Mapa das cotações na Região Metropolitana de Sorocaba"></div><div class="mapTools"></div><div id="scale"></div><details id="mapKey"><summary>Legenda e fontes</summary><div id="legend"></div></details></div></div></div>'
+ $('view').innerHTML='<div class="shell"><aside id="layerMenu" aria-label="Filtros do mapa"><div class="indicators"><label for="mobileLayer" class="label">Indicadores</label><select id="mobileLayer" class="mobile">'+available.map(i=>'<option value="'+i+'">'+layers[i]+'</option>').join('')+'</select><div id="choices">'+available.map(i=>'<button class="choice" data-layer="'+i+'">'+icon(symbols[i])+layers[i]+'</button>').join('')+'</div></div><div class="toggles overlays"><div class="label">Camadas complementares</div><label class="check">'+icon('streets')+'Arruamento<input type="checkbox" id="streets" '+(streets?'checked':'')+'></label><small id="streetSource" role="status"></small>'+samplingToggle()+[['names','Municípios',labelsOn]].map(([id,s,v])=>'<label class="check">'+icon(id)+s+'<input id="'+id+'" type="checkbox" '+(v?'checked':'')+'></label>').join('')+infrastructureToggle()+'</div></aside><div class="workspace"><div class="mapwrap"><div class="mapCaption"><div id="mapTitle"><h2 id="heading"></h2><small id="mapContext"></small><small id="mapDate"></small></div><div id="north">N</div></div><div id="map" aria-label="Mapa das cotações na Região Metropolitana de Sorocaba"></div><div class="mapTools"></div><div id="scale"></div><details id="mapKey"><summary>Legenda e fontes</summary><div id="legend"></div></details></div></div></div>'
+ if(regionId==='br')return nationalAtlas()
  if(rjActive())return regionalMap()
  const key=$('mapKey'),frame=key.parentElement
  key.open=frame.clientWidth>=800
@@ -262,9 +263,8 @@ function mapPage(){
  }
  $('streets').onchange=toggleRoads
  toggleRoads()
- $('infra').onchange=e=>{
-  $('infraHint').innerHTML=e.target.checked?'<a href="'+portal+'/infraestrutura">Acesse a Área privada</a> para visualizar as unidades.':''
- }
+ jointLayer(m,{x0:152486,y0:7327960,step:200},(_,name)=>!selectedCities.size||selectedCities.has(name))
+ infrastructureLayer(m)
  $('exportMap').onclick=async e=>{
   const btn=e.currentTarget
   btn.disabled=true
@@ -322,7 +322,6 @@ function mapPage(){
  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{layer=Number(b.dataset.layer);show();setMenu('',true)})
  $('mobileLayer').onchange=e=>{layer=+e.target.value;show();setMenu('',true)}
  $('names').onchange=e=>{labelsOn=e.target.checked;refresh()}
- $('dots').onchange=e=>{pointsOn=e.target.checked;pointsOn?dots.addTo(m):dots.remove();show();if(pointsOn){if(frame.clientWidth<800)setMenu(false);key.open=true;key.scrollTop=0}}
  if(pointsOn)dots.addTo(m)
  show()
  if(focusCEP){const a=markers[focusCEP.cep][focusCEP.point];m.setView(a.getLatLng(),2,{animate:false});a.openPopup();focusCEP=null}
@@ -366,7 +365,7 @@ boot().catch(e=>{console.error(e);atlasFailed=true;if(isScientific())render()})
 
 async function saveMap(m,img,labels,dots,k){
  const surveyDay=shot(),place=selectionName(),brand=document.querySelector('.brand img')
- const {x:w,y:h}=m.getSize(),mapWidth=Math.max(w,500),width=mapWidth+318,credits=mapCredits(streets,surveyDay,true),height=Math.max(h,pointsOn?920:830)+98
+ const {x:w,y:h}=m.getSize(),mapWidth=Math.max(w,500),width=mapWidth+318,credits=mapCredits(streets,surveyDay,true),height=Math.max(h,m.joint.visible||pointsOn?950:830)+98
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  canvas.width=width*2;canvas.height=height*2;ctx.scale(2,2)
  const family=getComputedStyle(document.body).fontFamily
@@ -409,6 +408,7 @@ async function saveMap(m,img,labels,dots,k){
  ctx.strokeStyle='#264c5299';ctx.lineWidth=.9
  for(const [,co] of citiesInView()){path(co);ctx.stroke()}
  path(visibleRings());ctx.strokeStyle='#15464b';ctx.lineWidth=1.7;ctx.stroke()
+ m.joint.paint(ctx)
  for(const [color,p] of pts){
   ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()
   ctx.lineWidth=1.2;ctx.strokeStyle='white';ctx.stroke()
@@ -429,7 +429,7 @@ async function saveMap(m,img,labels,dots,k){
  ctx.beginPath();ctx.moveTo(1,98);ctx.lineTo(width-1,98)
  ctx.moveTo(mapWidth,98);ctx.lineTo(mapWidth,height-1);ctx.stroke()
  text(units[k],left,128,16,'#141923',700)
- let y=155
+ let y=m.joint.print(ctx,left,155)
  for(const [i,label] of [...legends[k],'Sem estimativa'].entries()){
   ctx.fillStyle=D.colors[k][i]||'#d7dfdf';ctx.fillRect(left,y-11,19,13)
   text(label,left+29,y,14);y+=22
