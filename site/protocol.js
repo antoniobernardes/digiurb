@@ -46,9 +46,6 @@ function monthlyPanel(){
   }
  }
 }
-function saveRows(name,rows){
- const a=document.createElement('a');a.href=csvUrl(rows);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
-}
 
 let latestMap=null,checkingMap=false
 const onMaps=()=>location.hash==='#mapa'

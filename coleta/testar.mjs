@@ -54,9 +54,8 @@ for(let i=0;i<6;i++){
 }
 for(const f of ['site/atlas.js','site/protocol.js','site/update.js'])assert(!fs.readFileSync(f,'utf8').includes('/api/'))
 console.log('OK • seis mapas e 1.182 cotações da última rodada publicada')
-for(const f of ['site/atlas/rodada.csv','site/atlas/sintese.csv','site/atlas/domicilio.csv']){
- assert(!/latitude|longitude|numero_imovel|logradouro|access_token|client_secret/i.test(fs.readFileSync(f,'utf8').split('\n')[0]))
-}
+for(const f of ['site/atlas/rodada.csv','site/atlas/sintese.csv','site/atlas/domicilio.csv'])assert(!fs.existsSync(f),'CSV não deve estar no atlas público: '+f)
+for(const f of ['site/atlas.js','site/regional.js','legado.html'])assert(!/\.download\s*=|id="(?:exportMap|rjCSV|rjCoverage|saveCSV|saveGeo)"/.test(fs.readFileSync(f,'utf8')),'Exportação pública: '+f)
 assert(!fs.readFileSync('site/locations.js','utf8').includes('locationsByCep'))
 const all=order.flatMap(c=>base.ceps[c].p)
 for(const p of all)for(let k=0;k<2;k++){

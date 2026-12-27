@@ -102,13 +102,13 @@ main p{margin:6px 0}#tools label{font-size:14px}
 <aside id="sampling"><h3>CEPs por faixa viária</h3><div id="summary">Aguarde…</div>
 <small>Meta de 20 CEPs distintos por faixa. Selecione uma faixa para ver seus pontos.</small>
 <div id="stats"></div><button id="allSamples">Exibir todas as faixas</button><small id="sampleMsg" role="status"></small></aside></aside>
-<aside id="sampleActions"><h3 id="sampleTitle">Destinos candidatos</h3><button id="saveCSV" disabled>Baixar CSV</button><button id="saveGeo" disabled>Baixar GeoJSON</button><label><input id="showPoints" type="checkbox" checked> Pontos no mapa</label></aside>
+<aside id="sampleActions"><h3 id="sampleTitle">Destinos candidatos</h3><label><input id="showPoints" type="checkbox" checked> Pontos no mapa</label></aside>
 <div id="sampleTable"><table><thead><tr><th>Faixa viária</th><th>CEP</th><th>Município / UF</th><th>Latitude</th><th>Longitude</th><th>Desvio (m)</th><th>Mapa</th></tr></thead><tbody id="sampleBody"></tbody></table></div>
 <details><summary>Método, fontes e limites da amostra</summary>
 <p>Fonte original dos CEPs: IBGE, CNEFE 2022. Processamento do Ipea, <a href="https://github.com/ipea/padronizacao_cnefe/releases/tag/v0.5.0">padronizacao_cnefe 0.5.0</a>, tabela municipio_cep, projeto <a href="https://github.com/ipea/geocodebr">geocodebr</a>. O recorte reúne 802.496 CEPs únicos no país. Exclui códigos repetidos, sufixos de 900 a 999, registros com menos de dois casos e desvio superior a 500 m. Coordenadas arredondadas para cinco casas decimais.</p>
 <p>Cada CEP entra na primeira mancha que contém sua coordenada representativa. A primeira faixa vai de zero até 5 km. A seguinte abrange o que excede 5 até 10 km, e assim sucessivamente. A posição é aproximada e a faixa não substitui o cálculo individual da rota. O mapa mostra áreas acumuladas em tons mais escuros perto da origem. A seleção de uma faixa destaca seus CEPs.</p>
 <p>Em cada faixa, começa-se pelo CEP de menor desvio e escolhem-se sucessivamente os que ficam mais distantes dos já selecionados, até 20. A amostra privilegia dispersão espacial. Faixas incompletas não recebem CEPs de outras faixas. A verificação de vigência postal e de oferta de entrega pelo Mercado Livre continua pendente.</p>
-<p>As bases e agências iniciais são referências aproximadas para pesquisa, sem confirmação de credenciamento, operação ou área atendida. As localizações cadastradas ficam no navegador. Os arquivos exportados incluem as coordenadas da origem escolhida.</p>
+<p>As bases e agências iniciais são referências aproximadas para pesquisa, sem confirmação de credenciamento, operação ou área atendida. As localizações cadastradas ficam no navegador. </p>
 <p>Os polígonos são estimativas de alcance por carro produzidas pelo <a href="https://valhalla.github.io/valhalla/api/isochrone/api-reference/">Valhalla</a> com dados do OpenStreetMap e serviço da FOSSGIS. Alterar a origem envia suas coordenadas ao serviço. A comparação rodoviária opcional utiliza OSRM e envia os dois pontos. “Abrir trajeto” abre o Google Maps. A disponibilidade depende dos serviços públicos.</p>
 <a href="LICENSE-CEPS.txt">Licença dos dados processados</a></details>
 <h2>Simulação de fretes · dados fictícios</h2><p>Este exemplo usa códigos DEMO e valores fictícios, independentes da seleção de CEPs acima. Nenhuma consulta é enviada ao Mercado Livre.</p><nav></nav><aside id="side"><h3>Comparar municípios</h3>
@@ -234,7 +234,7 @@ chosen.push(left.splice(best,1)[0])}
 return chosen}
 const faixa=i=>(i*5)+'–'+bands[i]+' km';
 function resetSample(){
-run++;selected=-1;groups=[];sample=[];stats.replaceChildren();points?.clearLayers();q('#sampleBody').replaceChildren();q('#summary').textContent='Calculando…';msg.textContent='Aguardando as dez manchas.';q('#sampleTitle').textContent='Destinos candidatos';q('#saveCSV').disabled=q('#saveGeo').disabled=true;
+run++;selected=-1;groups=[];sample=[];stats.replaceChildren();points?.clearLayers();q('#sampleBody').replaceChildren();q('#summary').textContent='Calculando…';msg.textContent='Aguardando as dez manchas.';q('#sampleTitle').textContent='Destinos candidatos';
 }
 async function computeSample(){
 const token=++run,city=from.value;
@@ -254,7 +254,7 @@ const records=activeRows();
 Array.from(stats.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(selected===i)));
 q('#sampleTitle').textContent='Destinos candidatos · '+(selected<0?'todas as faixas':faixa(selected))+' ('+records.length+')';
 msg.textContent=(selected<0?groups.flat().length:groups[selected].length).toLocaleString('pt-BR')+' elegíveis · '+((selected<0?200:20)-records.length)+' faltantes. Entrega a verificar.';
-q('#saveCSV').disabled=q('#saveGeo').disabled=!records.length;
+
 for(const r of records){
 const ll=[r.y,r.x],tr=add(body,'tr','');
 for(const a of [faixa(r.i),r.cep,r.city,r.y.toFixed(5),r.x.toFixed(5),r.dev])add(tr,'td',a);
@@ -265,12 +265,6 @@ add(add(tr,'td',''),'button','Ver').onclick=()=>{if(!points.hasLayer(point))poin
 if(zoom){if(selected<0||!records.length)paintAreas(true);else zoomPts(records.map(r=>[r.y,r.x]))}}
 q('#allSamples').onclick=()=>{selected=-1;renderSample(true)};
 q('#showPoints').onchange=()=>renderSample(false);
-function download(type){
-const list=activeRows().map(r=>({origem:from.value,lat_origem:coord(from.value)[0],lon_origem:coord(from.value)[1],faixa_km:faixa(r.i),cep:r.cep,municipio_uf:r.city,latitude:r.y,longitude:r.x,desvio_m:r.dev,entrega:'A verificar',fonte:'IBGE CNEFE 2022 / Ipea 0.5.0',metodo:'Mancha viária Valhalla auto',data_exportacao:new Date().toISOString().slice(0,10)}));
-if(!list.length)return;
-const str=type==='csv'?'\uFEFF'+[Object.keys(list[0]),...list.map(Object.values)].map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n'):JSON.stringify({type:'FeatureCollection',features:list.map(r=>({type:'Feature',geometry:{type:'Point',coordinates:[r.longitude,r.latitude]},properties:r}))});
-const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([str],{type:type==='csv'?'text/csv;charset=utf-8':'application/geo+json'}));link.download='DigiUrb_'+from.value.replace(/[^a-z0-9]+/gi,'_')+'_'+(selected<0?'0-50':selected*5+'-'+bands[selected])+'km.'+type;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
-q('#saveCSV').onclick=()=>download('csv');q('#saveGeo').onclick=()=>download('geojson');
 function paintAreas(focus){
 if(!map)return;
 areaLayer.clearLayers();const shapes=memory.get(from.value)||[],bounds=L.latLngBounds([]);

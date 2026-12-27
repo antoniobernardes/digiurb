@@ -159,7 +159,6 @@ function nationalAtlas(){
  home()
  mapButtons(frame,menu,key)
  $('open-indicators').hidden=true
- $('exportMap').hidden=true
  $('zoomPlus').onclick=()=>m.zoomIn()
  $('zoomMinus').onclick=()=>m.zoomOut()
  $('home').onclick=home

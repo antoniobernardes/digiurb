@@ -125,7 +125,7 @@ function mapButtons(frame,menu,key){
  const titles=['Recorte territorial','Indicadores','Camadas complementares']
  const button=(id,name,symbol)=>'<button type="button" id="'+id+'" aria-label="'+name+'" title="'+name+'">'+icon(symbol)+'</button>'
  const tools=frame.querySelector('.mapTools')
- tools.innerHTML=button('zoomPlus','Aproximar','addZoom')+button('zoomMinus','Afastar','reduceZoom')+button('home','Enquadrar região','centerMap')+button('fullMap','Tela cheia','full')+button('exportMap','Baixar mapa','exportPng')
+ tools.innerHTML=button('zoomPlus','Aproximar','addZoom')+button('zoomMinus','Afastar','reduceZoom')+button('home','Enquadrar região','centerMap')+button('fullMap','Tela cheia','full')
  frame.insertAdjacentHTML('beforeend','<div class="mapTools filterTools">'+panels.map((p,i)=>button('open-'+p,titles[i],['mapa','adjust','stack'][i])).join('')+button('keyToggle','Legenda e fontes','keyList')+'</div>')
  frame.append(menu)
  menu.insertAdjacentHTML('afterbegin',button('closeFilters','Fechar painel','closePanel'))
@@ -267,13 +267,6 @@ function mapPage(){
  toggleRoads()
  jointLayer(m,{x0:152486,y0:7327960,step:200},(_,name)=>!selectedCities.size||selectedCities.has(name))
  infrastructureLayer(m)
- $('exportMap').onclick=async e=>{
-  const btn=e.currentTarget
-  btn.disabled=true
-  try{await saveMap(m,pics.getLayers()[0].getElement(),labels,dots,layer)}
-  catch(err){console.error(err);alert(digiText('Não foi possível salvar o mapa. Tente novamente.'))}
-  finally{btn.disabled=false}
- }
  m.createPane('land').style.zIndex=180
  L.polygon(selectedCities.size?citiesInView().map(c=>c[1]):D.border,{pane:'land',stroke:false,fillColor:'#d7dfdf',fillOpacity:1,interactive:false}).addTo(m)
  const labels=L.layerGroup().addTo(m),dots=L.layerGroup(),markers={},pics=L.layerGroup().addTo(m)
@@ -422,107 +415,6 @@ function methods(){
 window.addEventListener('hashchange',()=>{render();if(atlasReady&&onMaps())refreshVisibleMap()})
 render()
 boot().catch(e=>{console.error(e);atlasFailed=true;if(isScientific())render()})
-
-async function saveMap(m,img,labels,dots,k){
- const surveyDay=shot(),place=selectionName(),brand=document.querySelector('.brand img')
- const {x:w,y:h}=m.getSize(),mapWidth=Math.max(w,500),width=mapWidth+318,credits=mapCredits(streets,surveyDay,true),height=Math.max(h,(pointsOn?920:830)+(m.joint.visible?133:0))+98
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
- canvas.width=width*2;canvas.height=height*2;ctx.scale(2,2)
- const family=getComputedStyle(document.body).fontFamily
- const text=(s,x,y,size=15,color='#12383e',weight=400)=>{
-  ctx.font=weight+' '+size+'px '+family;ctx.fillStyle=color;ctx.fillText(digiText(s),x,y,x===mapWidth+18?284:256)
- }
- const roads=streets?roadsPromise:null,overlay=pointsOn
- const origin=m.latLngToContainerPoint([D.H,0]),zoom=2**m.getZoom()
- const xy=([y,x])=>[origin.x+x*zoom,origin.y+(D.H-y)*zoom]
- const names=labels.getLayers().filter(l=>l.getElement()).map(l=>[l.getElement().textContent,m.latLngToContainerPoint(l.getLatLng())])
- const pts=overlay?dots.getLayers().map(l=>[l.options.fillColor,m.latLngToContainerPoint(l.getLatLng())]):[]
- const km=Number($('scale').dataset.km)
- await Promise.all([img.decode(),brand.decode()])
- ctx.fillStyle='white';ctx.fillRect(0,0,width,height)
- ctx.font='650 30px '+family;ctx.fillStyle='#232323'
- ctx.fillText(digiText(layers[k]).toUpperCase(),24,38,width-48)
- ctx.fillStyle='#404c60';ctx.font='16px '+family
- ctx.fillText(digiText(place),24,61,width-48)
- ctx.fillText('Plataforma A · '+date(surveyDay),24,81)
- ctx.save()
- ctx.beginPath();ctx.rect(0,98,mapWidth,height-98);ctx.clip()
- ctx.fillStyle='#f6f6f6';ctx.fillRect(0,98,mapWidth,height-98)
- ctx.beginPath()
- for(let x=36;x<mapWidth;x+=36){ctx.moveTo(x,98);ctx.lineTo(x,height)}
- for(let y=134;y<height;y+=36){ctx.moveTo(0,y);ctx.lineTo(mapWidth,y)}
- ctx.lineWidth=.75;ctx.strokeStyle='#cbcbcb';ctx.stroke()
- ctx.restore()
- ctx.save();ctx.translate((mapWidth-w)/2,98+(height-98-h)/2)
- ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip()
-
- const path=lines=>{
-  ctx.beginPath()
-  for(const ring of lines){ctx.moveTo(...xy(ring[0]));for(const p of ring)ctx.lineTo(...xy(p));ctx.closePath()}
- }
- path(visibleRings());ctx.fillStyle='#d7dfdf';ctx.fill()
- ctx.save();ctx.clip()
- ctx.drawImage(img,origin.x,origin.y,D.W*zoom,D.H*zoom)
- if(roads)drawRoads(ctx,await roads,origin,zoom)
- ctx.restore()
- ctx.strokeStyle='#264c5299';ctx.lineWidth=.9
- for(const [,co] of citiesInView()){path(co);ctx.stroke()}
- path(visibleRings());ctx.strokeStyle='#15464b';ctx.lineWidth=1.7;ctx.stroke()
- m.joint.paint(ctx)
- for(const [color,p] of pts){
-  ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()
-  ctx.lineWidth=1.2;ctx.strokeStyle='white';ctx.stroke()
- }
- ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle='white';ctx.lineWidth=3
- for(const [name,p] of names){
-  ctx.font='bold '+(name==='Sorocaba'?15:13)+'px '+family
-  ctx.strokeText(name,p.x,p.y+4);ctx.fillStyle='#203f42';ctx.fillText(name,p.x,p.y+4)
- }
- text('N',26,23,14);text('▲',26,39,13)
- const len=5*km*zoom
- ctx.fillStyle='#ffffffcc';ctx.fillRect(10,h-43,len+20,35)
- text(km+' km',20+len/2,h-23,14);ctx.fillStyle='#345458';ctx.fillRect(20,h-18,len,2)
- ctx.restore()
- const left=mapWidth+18
- ctx.strokeStyle='#30363a';ctx.lineWidth=1
- ctx.strokeRect(1,1,width-2,height-2)
- ctx.beginPath();ctx.moveTo(1,98);ctx.lineTo(width-1,98)
- ctx.moveTo(mapWidth,98);ctx.lineTo(mapWidth,height-1);ctx.stroke()
- text(units[k],left,128,16,'#141923',700)
- let y=m.joint.print(ctx,left,155)
- for(const [i,label] of [...legends[k],'Sem estimativa'].entries()){
-  ctx.fillStyle=D.colors[k][i]||'#d7dfdf';ctx.fillRect(left,y-11,19,13)
-  text(label,left+29,y,14);y+=22
- }
- if(roads){ctx.fillStyle='#777';ctx.fillRect(left,y-6,19,4);text('Rodovias',left+29,y,14);y+=22}
- function paragraph(s,bold=false){
-  ctx.font=(bold?'700 ':'400 ')+'13px '+family
-  ctx.fillStyle=bold?'#333b47':'#465566'
-  let line=''
-  for(const word of digiText(s).split(' ')){
-   if(line&&ctx.measureText(line+' '+word).width>282){ctx.fillText(line,left,y);y+=17;line=''}
-   line+=(line?' ':'')+word
-  }
-  ctx.fillText(line,left,y);y+=17
- }
- if(overlay){
-  y+=5;paragraph('Logradouros consultados',true)
-  for(const {color,label} of pointKeys){
-   ctx.beginPath();ctx.arc(left+9.5,y-5,5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()
-   text(label,left+29,y,14);y+=22
-  }
-  paragraph('Pontos aproximados em grade de 1 km.')
- }
- y+=5;paragraph(mapStats())
- ctx.fillStyle='#d4e0df';ctx.fillRect(left,y,282,1);y+=20
- for(const [label,value] of credits){paragraph(label,true);paragraph(value);y+=6}
- const ratioLogo=brand.naturalHeight/brand.naturalWidth,logoWidth=Math.min(248,(height-y-24)/ratioLogo)
- ctx.drawImage(brand,mapWidth+(318-logoWidth)/2,height-20-logoWidth*ratioLogo,logoWidth,logoWidth*ratioLogo)
- const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
- const link=document.createElement('a')
- link.href=URL.createObjectURL(blob);link.download='DigiUrb_'+(selectedCities.size?(selectedCities.size<4?[...selectedCities].join('_').replaceAll(' ','_'):selectedCities.size+'-municipios'):'RMS')+'_'+layers[k].replaceAll(' ','_')+'_'+surveyDay.replaceAll('-','')+'.png'
- document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
-}
 
 // Coordenadas UTM relativas ao canto sudoeste em passos de 2,5 m.
 async function loadRoads(){
