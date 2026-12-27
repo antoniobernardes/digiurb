@@ -72,7 +72,7 @@ function mapStats(){
   const visible=sample.reduce((s,q)=>s+q.p.filter(p=>samplePointVisible(q,p)).length,0)
   return [br(sample.length*D.products.length)+' consultas de frete',br(sample.length)+' CEPs distintos',br(n)+' pontos cadastrados'+(visible<n?' ('+visible+' no recorte)':'')].join(' · ')
  }
- const total=D.products.reduce((sum,p)=>sum+p.count,0)
+ const total=D.products.reduce((sum,p)=>sum+(Number.isFinite(p.count)?p.count:Object.keys(p.r||{}).length),0)
  return [br(total)+' consultas de frete',br(n)+' pontos',br(D.streetCount)+' logradouros',br(sample.length)+' CEPs distintos'].join(' · ')
 }
 function mapCredits(withRoads,day=shot(),full=false){
