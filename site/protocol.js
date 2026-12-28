@@ -24,7 +24,7 @@ async function loadRun(id){
  return r
 }
 function paintDates(pics,bounds){
- const raster=L.imageOverlay(rasters[layer]||'atlas/sintese-'+layer+'.png?v=55',bounds,{pane:'colors'}).addTo(pics)
+ const raster=L.imageOverlay(rasters[layer]||'atlas/sintese-'+layer+'.png?v=96',bounds,{pane:'colors'}).addTo(pics)
  if(selectedCities.size)raster.getElement().style.clipPath='url(#cityMask)'
 }
 function monthlyPanel(){

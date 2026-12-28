@@ -47,7 +47,8 @@ function activate({data,urls,colors,s}){
  temporal=1
 }
 async function boot(){
- initial=await fetch('atlas/base.json?v=55').then(r=>r.json())
+ initial=await fetch('atlas/base.json?v=96').then(r=>r.json())
+ initial.colors=[["#FFF1E4","#FAD9B9","#F6BA86","#EF964D","#D97220","#AD4B09","#743005"],["#FFF1E4","#FAD9B9","#F6BA86","#EF964D","#D97220","#AD4B09","#743005"],["#FFF1E4","#F6BA86","#EF964D","#AD4B09","#743005"],["#AD4B09","#743005"],["#FFF1E4","#F6BA86","#EF964D","#AD4B09","#743005"],["#FFF1E4","#F6BA86","#EF964D","#AD4B09","#743005"]]
  D=initial
  await startProtocol()
  atlasReady=true

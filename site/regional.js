@@ -56,7 +56,7 @@ function projectRJ(g,lat,lng){
  const [x,y]=proj4('+proj=utm +zone=23 +south +ellps=GRS80 +units=m',[lng,lat])
  return [(y-g.y0)/g.step,(x-g.x0)/g.step]
 }
-const rjURL=(reg,file)=>'rj-atlas/'+reg+'-'+file+'.png?v=55'
+const rjURL=(reg,file)=>'rj-atlas/'+reg+'-'+file+'.png?v=96'
 const rjMetrics=['Prazo grátis','Prazo pago','Frete pago','Com frete grátis','Ganho de tempo','Custo por dia']
 function townSummary(t){
  return [t.name,t.group,t.total,t.candidates,t.validated,t.rejected,t.usable,(t.total?Math.round(100*(1-t.candidates/t.total)):0)+'%']
