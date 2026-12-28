@@ -40,7 +40,7 @@ function render(){
  const route=location.hash.split('/')[0]
  if(['#historico','#dados','#privada','#infraestrutura','#administracao'].includes(route)){
   const section=location.hash.split('/')[1]||route.slice(1)
-  location.replace(portal+(['historico','infraestrutura','administracao'].includes(section)?'/'+section:''))
+  location.replace(portal+(['historico','infraestrutura','administracao','mapas'].includes(section)?'/'+section:''))
   return
  }
  const t=routes.indexOf(location.hash.slice(1).split('/')[0])
