@@ -56,12 +56,7 @@ function render(){
  if(t===3){teamPage();return}
  if(!atlasReady){$('view').textContent=atlasFailed?'Não foi possível abrir o atlas. Recarregue a página.':'Carregando cotações…';return}
  ;[mapPage,productScreen,methods,teamPage][t]()
- if(t===1||t===3){
-  const names=t===1?['produtos','clock','dados']:['equipe','stack']
-  $('view').querySelectorAll(t===1?'.box h2':'.teamTabs a').forEach((item,i)=>{
-   if(names[i])item.insertAdjacentHTML('afterbegin',icon(names[i]))
-  })
- }
+
  if(t===0&&!rjActive()&&progressText.startsWith('Não foi possível conferir')){const note=document.createElement('p');note.setAttribute('role','status');note.textContent=progressText;$('view').prepend(note)}
  window.scrollTo(0,0)
 }
@@ -117,51 +112,64 @@ Object.assign(icons,{
  shrink:'M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6',
  centerMap:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v5m0 12v5M1 12h5m12 0h5M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  exportPng:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
- closePanel:'M6 6l12 12M6 18 18 6',addZoom:'M5 12h14M12 5v14',reduceZoom:'M5 12h14'
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',moon:'M20.5 14A8.6 8.6 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14z',closePanel:'M6 6l12 12M6 18 18 6',addZoom:'M5 12h14M12 5v14',reduceZoom:'M5 12h14'
 })
+
+let mapAppearance='light'
+try{if(localStorage.getItem('digiurb-map-appearance')==='dark')mapAppearance='dark'}catch{}
 function mapButtons(frame,menu,key){
- const shell=frame.closest('.shell'), view=$('view')
- const panels=['territory','indicators','overlays']
- const titles=['Recorte territorial','Indicadores','Camadas complementares']
+ const view=$('view')
  const button=(id,name,symbol)=>'<button type="button" id="'+id+'" aria-label="'+name+'" title="'+name+'">'+icon(symbol)+'</button>'
  const tools=frame.querySelector('.mapTools')
  tools.innerHTML=button('zoomPlus','Aproximar','addZoom')+button('zoomMinus','Afastar','reduceZoom')+button('home','Enquadrar região','centerMap')+button('fullMap','Tela cheia','full')
- frame.insertAdjacentHTML('beforeend','<div class="mapTools filterTools">'+panels.map((p,i)=>button('open-'+p,titles[i],['mapa','adjust','stack'][i])).join('')+button('keyToggle','Legenda e fontes','keyList')+'</div>')
+ frame.insertAdjacentHTML('beforeend','<div class="mapTools filterTools">'+button('open-all','Camadas e filtros','adjust').replace('</button>','<span class="filterText">Filtros</span></button>')+button('keyToggle','Legenda e fontes','keyList')+'</div>')
  frame.append(menu)
- menu.insertAdjacentHTML('afterbegin',button('closeFilters','Fechar painel','closePanel'))
+ // A paleta dos indicadores não muda. Somente a base e a interface alternam.
+ const theme=document.createElement('div')
+ theme.className='mapTheme'
+ theme.setAttribute('role','group')
+ theme.setAttribute('aria-label',digiText('Tema do mapa'))
+ theme.innerHTML=button('mapLight','Mapa claro','sun')+button('mapDark','Mapa escuro','moon')
+ frame.append(theme)
+ function applyAppearance(value){
+  mapAppearance=value
+  frame.dataset.mapAppearance=value
+  frame.dispatchEvent(new Event('mapthemechange'))
+  $('mapLight').setAttribute('aria-pressed',String(value==='light'))
+  $('mapDark').setAttribute('aria-pressed',String(value==='dark'))
+  try{localStorage.setItem('digiurb-map-appearance',value)}catch{}
+ }
+ $('mapLight').onclick=()=>applyAppearance('light')
+ $('mapDark').onclick=()=>applyAppearance('dark')
+ applyAppearance(mapAppearance)
+ if(regionId!=='br')key.open=false
+ menu.insertAdjacentHTML('afterbegin','<div class="panelHeading"><h2 id="filterHeading">Camadas e filtros</h2>'+button('closeFilters','Fechar painel','closePanel')+'</div>')
+ menu.setAttribute('aria-labelledby','filterHeading')
+ for(const group of menu.querySelectorAll('.territory,.indicators,.overlays'))group.hidden=!group.children.length
  let active=''
  function setMenu(name,returnFocus=false){
   const previous=active
   active=name||''
   if(previous&&previous!==active&&$('cityPicker'))$('cityPicker').open=false
-  panels.forEach((p,i)=>{
-   const group=menu.querySelector('.'+p)
-   group.id='options-'+p
-   group.hidden=p!==active
-   const btn=$('open-'+p)
-   btn.setAttribute('aria-controls',group.id)
-   btn.setAttribute('aria-expanded',String(active===p))
-   if(p===active)menu.setAttribute('aria-label',titles[i])
-  })
   menu.hidden=!active
+  menu.dataset.mode=active
+  $('open-all').setAttribute('aria-controls','layerMenu')
+  $('open-all').setAttribute('aria-expanded',String(active==='all'))
   if(active){
    if(!wideMap(frame))key.open=false
    menu.scrollTop=0
-   $('closeFilters').focus({preventScroll:true})
-  }else if(returnFocus&&previous)$('open-'+previous).focus({preventScroll:true})
+   if(returnFocus)$('closeFilters').focus({preventScroll:true})
+  }else if(returnFocus&&previous)$('open-all').focus({preventScroll:true})
  }
- panels.forEach(p=>$('open-'+p).onclick=()=>setMenu(active===p?'':p))
+ $('open-all').onclick=()=>setMenu(active==='all'?'':'all',true)
  $('closeFilters').onclick=()=>setMenu('',true)
- setMenu('')
+ setMenu(wideMap(frame)&&frame.clientHeight>500?'all':'')
  const keyButton=$('keyToggle')
  keyButton.setAttribute('aria-controls','mapKey')
- const syncKey=()=>keyButton.setAttribute('aria-expanded',String(key.open))
+ const syncKey=()=>{keyButton.setAttribute('aria-expanded',String(key.open))}
  key.ontoggle=syncKey
  keyButton.onclick=()=>{setMenu('');key.open=!key.open;key.scrollTop=0;syncKey()}
  syncKey()
- shell.addEventListener('pointerdown',e=>{
-  if(active&&!menu.contains(e.target)&&!e.target.closest('.filterTools'))setMenu('')
- })
  function syncFull(){
   const full=document.fullscreenElement===view||view.classList.contains('immersive')
   const b=$('fullMap')
@@ -314,8 +322,8 @@ function mapPage(){
   $('legend').innerHTML=legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span>'+pointLegend()+'<small class="sampleStats" title="Logradouros agrupados por nome e município">'+mapStats()+'</small>'+'<small id="mapCredits"></small>'
   updateCredits()
  }
- document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{layer=Number(b.dataset.layer);show();setMenu('',true)})
- $('mobileLayer').onchange=e=>{layer=+e.target.value;show();setMenu('',true)}
+ document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{layer=Number(b.dataset.layer);show()})
+ $('mobileLayer').onchange=e=>{layer=+e.target.value;show()}
  $('names').onchange=e=>{labelsOn=e.target.checked;refresh()}
  if(pointsOn)dots.addTo(m)
  show()
@@ -381,7 +389,7 @@ function methods(){
  article.className='box notes'
  for(const [title,...paragraphs] of sections){
   const item=document.createElement('details')
-  item.open=!article.childElementCount
+  if(title==='Seleção dos endereços')item.dataset.sampling=''
   const summary=document.createElement('summary')
   summary.textContent=title
   item.append(summary)
@@ -409,7 +417,7 @@ function methods(){
   })
   sources.append(p)
  }
- $('view').replaceChildren(article)
+ $('view').innerHTML='<h1 class="editorialTitle">Metodologia</h1>'; $('view').append(article)
  samplingFigure(article)
 }
 window.addEventListener('hashchange',()=>{render();if(atlasReady&&onMaps())refreshVisibleMap()})
@@ -502,3 +510,4 @@ function drawRoads(ctx,paths,origin,zoom){
  }
  ctx.restore()
 }
+

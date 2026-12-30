@@ -1482,6 +1482,888 @@ Object.assign(dictionary,{
   "Franjas de distancia y puntos consultados"
  ]
 })
+Object.assign(dictionary,{
+ "Assistir ao vídeo de apresentação": [
+  "Watch the introduction",
+  "Ver el vídeo de presentación"
+ ],
+ "Acessar Mapas": [
+  "Explore maps",
+  "Acceder a mapas"
+ ],
+ "Fechar vídeo": [
+  "Close video",
+  "Cerrar vídeo"
+ ],
+ "Vídeo de apresentação": [
+  "Introductory video",
+  "Vídeo de presentación"
+ ],
+ "Voltar aos mapas": [
+  "Back to maps",
+  "Volver a mapas"
+ ],
+ "Grade pública · 1 km": [
+  "Public grid · 1 km",
+  "Cuadrícula pública · 1 km"
+ ],
+ "Camadas e filtros": [
+  "Layers and filters",
+  "Capas y filtros"
+ ],
+ "Filtros": [
+  "Filters",
+  "Filtros"
+ ],
+ "Tema do mapa": [
+  "Map theme",
+  "Tema del mapa"
+ ],
+ "Mapa claro": [
+  "Light map",
+  "Mapa claro"
+ ],
+ "Mapa escuro": [
+  "Dark map",
+  "Mapa oscuro"
+ ],
+ "Exportar mapas": [
+  "Export maps",
+  "Exportar mapas"
+ ],
+ "Baixar síntese CSV": [
+  "Download summary CSV",
+  "Descargar resumen CSV"
+ ],
+ "Baixar síntese municipal": [
+  "Download municipal summary",
+  "Descargar resumen municipal"
+ ],
+ "Brasil": [
+  "Brazil",
+  "Brasil"
+ ],
+ "Sem indicador": [
+  "No indicator",
+  "Sin indicador"
+ ],
+ "Amostragem hexagonal": [
+  "Hexagonal sampling",
+  "Muestreo hexagonal"
+ ],
+ "Amostragem hexagonal e radial": [
+  "Hexagonal and radial sampling",
+  "Muestreo hexagonal y radial"
+ ],
+ "Amostragem radial": [
+  "Radial sampling",
+  "Muestreo radial"
+ ],
+ "O desenho amostral em validação combina a amostra radial, organizada por faixas de distância ao centro urbano, com uma grade hexagonal de 1 km entre centros. Em cada célula habitada, selecionamos o domicílio elegível mais próximo do centro da célula. Os CEPs compartilhados entram apenas uma vez na lista de consultas por anúncio. A seleção de um endereço não comprova a oferta de entrega.": [
+  "The sampling design under validation combines radial sampling in distance bands from the urban centre with a hexagonal grid spaced 1 km between centres. In each inhabited cell, we select the eligible household nearest its centre. Shared postal codes are queried only once per listing. Selecting an address does not prove delivery availability.",
+  "El diseño muestral en validación combina la muestra radial por franjas de distancia al centro urbano con una cuadrícula hexagonal de 1 km entre centros. En cada celda habitada se selecciona el hogar elegible más cercano a su centro. Los códigos postales compartidos se consultan una sola vez por anuncio. Seleccionar una dirección no demuestra la disponibilidad de entrega."
+ ],
+ "Digi.Urb — celular, entregador e vista aérea da cidade": [
+  "Digi.Urb — phone, courier and aerial view of the city",
+  "Digi.Urb — teléfono, repartidor y vista aérea de la ciudad"
+ ],
+ "Contato com o Observatório": [
+  "Contact the Observatory",
+  "Contacto con el Observatorio"
+ ],
+ "Relato de experiência na última milha": [
+  "Last-mile experience",
+  "Experiencia en la última milla"
+ ],
+ "Pontos de amostragem": [
+  "Sampling points",
+  "Puntos de muestreo"
+ ],
+ "Células candidatas do CNEFE na grade de 1 km. O frete reflete as cotações históricas disponíveis.": [
+  "Candidate CNEFE cells on the 1 km grid. Shipping estimates reflect available historical quotes.",
+  "Celdas candidatas del CNEFE en la cuadrícula de 1 km. El envío refleja las cotizaciones históricas disponibles."
+ ],
+ "Os pontos de amostragem estão temporariamente indisponíveis.": [
+  "Sampling points are temporarily unavailable.",
+  "Los puntos de muestreo no están disponibles temporalmente."
+ ],
+ "Selecione uma região": [
+  "Select a region",
+  "Seleccione una región"
+ ],
+ "Região alterada": [
+  "Region changed",
+  "Región modificada"
+ ],
+ "Arruamento RJ": [
+  "RJ street network",
+  "Red vial de Río de Janeiro"
+ ],
+ "Base regional indisponível": [
+  "Regional data unavailable",
+  "Datos regionales no disponibles"
+ ],
+ "Base regional indisponível.": [
+  "Regional data unavailable.",
+  "Datos regionales no disponibles."
+ ],
+ "Base regional indisponível. Recarregue a página.": [
+  "Regional data unavailable. Reload the page.",
+  "Datos regionales no disponibles. Recargue la página."
+ ],
+ "Carregando cartografias…": [
+  "Loading maps…",
+  "Cargando mapas…"
+ ],
+ "Rodada parcial": [
+  "Partial survey",
+  "Ronda parcial"
+ ],
+ "Grade 200 m · IDW condicionada à acessibilidade viária · mar e ilhas excluídos.": [
+  "200 m grid · IDW adjusted for road access · sea and islands excluded.",
+  "Cuadrícula de 200 m · IDW según la accesibilidad vial · se excluyen el mar y las islas."
+ ],
+ "IBGE, CNEFE 2022, malha 2025; ViaCEP; ©": [
+  "IBGE, CNEFE 2022, 2025 boundaries, ViaCEP, ©",
+  "IBGE, CNEFE 2022, límites de 2025, ViaCEP, ©"
+ ],
+ "Carregando a rodada regional…": [
+  "Loading regional survey…",
+  "Cargando la ronda regional…"
+ ],
+ "Tentativas": [
+  "Attempts",
+  "Intentos"
+ ],
+ "Ofertas válidas": [
+  "Valid offers",
+  "Ofertas válidas"
+ ],
+ "Falhas/sem oferta": [
+  "Errors/no offer",
+  "Errores/sin oferta"
+ ],
+ "Ganho": [
+  "Time saved",
+  "Tiempo ahorrado"
+ ],
+ "Custo/dia": [
+  "Cost/day",
+  "Costo/día"
+ ],
+ "Para as manchas, somente CEPs com seis tentativas registradas entram na síntese. A amostra ainda não constitui uma rodada semanal completa.": [
+  "Only postal codes with six recorded attempts contribute to the mapped estimates. The sample does not yet cover a full weekly survey.",
+  "Solo los códigos postales con seis intentos registrados se incluyen en las estimaciones del mapa. La muestra aún no constituye una ronda semanal completa."
+ ],
+ "Ver cartografias": [
+  "View maps",
+  "Ver mapas"
+ ],
+ "Rodada regional · cotações CSV": [
+  "Regional survey · quotes CSV",
+  "Ronda regional · cotizaciones CSV"
+ ],
+ "Correções postais · CSV": [
+  "Postal corrections · CSV",
+  "Correcciones postales · CSV"
+ ],
+ "Validação postal · CSV": [
+  "Postal validation · CSV",
+  "Validación postal · CSV"
+ ],
+ "Rodada parcial · cotações verificadas e amostra de endereços protegida.": [
+  "Partial survey · verified quotes and protected address sample.",
+  "Ronda parcial · cotizaciones verificadas y muestra de direcciones protegida."
+ ],
+ "Rodada parcial: cotações não concluídas e falhas não entram nas medianas.": [
+  "Partial survey. Medians exclude errors and incomplete quotes.",
+  "Ronda parcial. Las medianas excluyen errores y cotizaciones incompletas."
+ ],
+ "Grade de 200 m · IDW condicionada à acessibilidade viária. Sem travessias marítimas.": [
+  "200 m grid · IDW adjusted for road access. No sea crossings.",
+  "Cuadrícula de 200 m · IDW según la accesibilidad vial. Sin cruces marítimos."
+ ],
+ "Arruamento: OpenStreetMap, Geofabrik, 2026.": [
+  "Streets: OpenStreetMap, Geofabrik, 2026.",
+  "Calles: OpenStreetMap, Geofabrik, 2026."
+ ],
+ "Vias: © OpenStreetMap, OpenFreeMap, OpenMapTiles.": [
+  "Roads: © OpenStreetMap, OpenFreeMap, OpenMapTiles.",
+  "Vías: © OpenStreetMap, OpenFreeMap, OpenMapTiles."
+ ],
+ "Especialidades logísticas": [
+  "Logistics activities",
+  "Especialidades logísticas"
+ ],
+ "Cada círculo representa uma unidade. A cor indica a especialidade; o número indica quantas unidades desse tipo aparecem no recorte.": [
+  "Each circle represents a facility. Color indicates the activity and the number shows how many facilities of this type are in view.",
+  "Cada círculo representa una unidad. El color indica la especialidad y el número indica cuántas unidades de ese tipo aparecen en el área."
+ ],
+ "Distribuição e armazenagem": [
+  "Distribution and storage",
+  "Distribución y almacenamiento"
+ ],
+ "Mapa nacional da infraestrutura logística": [
+  "National logistics infrastructure map",
+  "Mapa nacional de infraestructura logística"
+ ],
+ "Não foi possível carregar as unidades. Ative a camada novamente.": [
+  "Failed to load facilities. Turn the layer on again.",
+  "No se pudieron cargar las unidades. Vuelva a activar la capa."
+ ],
+ "Outras especialidades logísticas": [
+  "Other logistics activities",
+  "Otras especialidades logísticas"
+ ],
+ "Mapa nacional": [
+  "National map",
+  "Mapa nacional"
+ ],
+ "Anterior": [
+  "Previous",
+  "Anterior"
+ ],
+ "Página": [
+  "Page",
+  "Página"
+ ],
+ "Próxima": [
+  "Next",
+  "Siguiente"
+ ],
+ "Substituir todo o cadastro atual pelas unidades desta planilha?": [
+  "Replace the current registry with the facilities in this spreadsheet?",
+  "¿Reemplazar todo el registro actual por las unidades de esta hoja de cálculo?"
+ ],
+ "A leitura demorou demais. Confira a planilha.": [
+  "Reading timed out. Check the spreadsheet.",
+  "La lectura tardó demasiado. Revise la hoja de cálculo."
+ ],
+ "Falha ao ler a planilha. Confira o formato.": [
+  "Could not read the spreadsheet. Check the format.",
+  "No se pudo leer la hoja de cálculo. Revise el formato."
+ ],
+ "Exportar mapas (PNG)": [
+  "Export maps (PNG)",
+  "Exportar mapas (PNG)"
+ ],
+ "Piloto Magalu": [
+  "Magalu pilot",
+  "Piloto de Magalu"
+ ],
+ "Carregando fila protegida…": [
+  "Loading protected queue…",
+  "Cargando cola protegida…"
+ ],
+ "Ambas": [
+  "Both",
+  "Ambas"
+ ],
+ "Método": [
+  "Method",
+  "Método"
+ ],
+ "Vendedor": [
+  "Seller",
+  "Vendedor"
+ ],
+ "Entrega prevista": [
+  "Estimated delivery",
+  "Entrega prevista"
+ ],
+ "Retirada prevista": [
+  "Estimated pickup",
+  "Recogida prevista"
+ ],
+ "Abrir anúncio": [
+  "Open listing",
+  "Ver anuncio"
+ ],
+ "Baixar cotações CSV": [
+  "Download quotes CSV",
+  "Descargar cotizaciones CSV"
+ ],
+ "Baixar fila CSV": [
+  "Download queue CSV",
+  "Descargar cola CSV"
+ ],
+ "Exibir": [
+  "Show",
+  "Mostrar"
+ ],
+ "Cotados": [
+  "Quoted",
+  "Cotizados"
+ ],
+ "Cotado": [
+  "Quoted",
+  "Cotizado"
+ ],
+ "Pendentes": [
+  "Pending",
+  "Pendientes"
+ ],
+ "Todos": [
+  "All",
+  "Todos"
+ ],
+ "Consultas de controle (fora da fila)": [
+  "Control queries (outside the queue)",
+  "Consultas de control (fuera de la cola)"
+ ],
+ "Frete domiciliar": [
+  "Home delivery fee",
+  "Costo de envío a domicilio"
+ ],
+ "Prazo": [
+  "Delivery time",
+  "Plazo"
+ ],
+ "Retirada": [
+  "Pickup",
+  "Recogida"
+ ],
+ "Retirada gratuita não é frete domiciliar grátis. A ausência de informação de retirada não equivale à indisponibilidade do serviço.": [
+  "Free pickup differs from free home delivery. Missing pickup information does not mean the service is unavailable.",
+  "La recogida gratuita es distinta del envío gratuito a domicilio. La falta de información sobre la recogida no implica que el servicio no esté disponible."
+ ],
+ "Sim": [
+  "Yes",
+  "Sí"
+ ],
+ "Não": [
+  "No",
+  "No"
+ ],
+ "Status": [
+  "Status",
+  "Estado"
+ ],
+ "Consultar 1.182 fretes": [
+  "Check 1,182 shipping quotes",
+  "Consultar 1.182 envíos"
+ ],
+ "Consultar Google Brasil": [
+  "Check Google Brazil",
+  "Consultar Google Brasil"
+ ],
+ "Retomar consulta": [
+  "Resume query",
+  "Reanudar consulta"
+ ],
+ "Descartar a coleta parcial ao iniciar outra": [
+  "Discard partial results when starting a new survey",
+  "Descartar los datos parciales al iniciar otra ronda"
+ ],
+ "Consultando Google Shopping Brasil…": [
+  "Checking Google Shopping Brazil…",
+  "Consultando Google Shopping Brasil…"
+ ],
+ "Consulta concluída.": [
+  "Query complete.",
+  "Consulta completada."
+ ],
+ "A rodada exibida foi preservada.": [
+  "The displayed survey was preserved.",
+  "Se conservó la ronda mostrada."
+ ],
+ "Rodada incompleta.": [
+  "Incomplete survey.",
+  "Ronda incompleta."
+ ],
+ "Levantamento inválido.": [
+  "Invalid survey.",
+  "Estudio no válido."
+ ],
+ "Verificando a cesta fixa de seis anúncios…": [
+  "Checking the fixed set of six listings…",
+  "Verificando la cesta fija de seis anuncios…"
+ ],
+ "Conferindo 1.182 cotações e recalculando as seis camadas…": [
+  "Checking 1,182 quotes and recalculating all six layers…",
+  "Verificando 1.182 cotizaciones y recalculando las seis capas…"
+ ],
+ "Agência": [
+  "Service point",
+  "Agencia"
+ ],
+ "Centro de distribuição": [
+  "Distribution center",
+  "Centro de distribución"
+ ],
+ "Armazenagem / depósito": [
+  "Storage / warehouse",
+  "Almacenamiento / depósito"
+ ],
+ "Depósito": [
+  "Warehouse",
+  "Depósito"
+ ],
+ "Transporte rodoviário de carga": [
+  "Road freight transport",
+  "Transporte de carga por carretera"
+ ],
+ "Apoio ao transporte terrestre": [
+  "Land transport support",
+  "Apoyo al transporte terrestre"
+ ],
+ "Agenciamento de cargas": [
+  "Freight forwarding",
+  "Agenciamiento de cargas"
+ ],
+ "Organização logística de cargas": [
+  "Freight logistics",
+  "Logística de cargas"
+ ],
+ "Intermediação de serviços": [
+  "Service brokerage",
+  "Intermediación de servicios"
+ ],
+ "Representação comercial": [
+  "Commercial representation",
+  "Representación comercial"
+ ],
+ "Comércio varejista": [
+  "Retail trade",
+  "Comercio minorista"
+ ],
+ "Matriz empresarial": [
+  "Head office",
+  "Sede central"
+ ],
+ "Outro": [
+  "Other",
+  "Otro"
+ ],
+ "Unidade com CNAE de depósito. A função de centro de distribuição requer confirmação.": [
+  "Classified as a warehouse under CNAE. Its role as a distribution center is unconfirmed.",
+  "Unidad clasificada como depósito según la CNAE. Su función como centro de distribución está por confirmar."
+ ],
+ "Unidade com CNAE principal de transporte de cargas por rodovia.": [
+  "Primary CNAE activity: road freight transport.",
+  "Actividad CNAE principal de transporte de carga por carretera."
+ ],
+ "Unidade com CNAE de atividades auxiliares ao transporte terrestre.": [
+  "CNAE activity: land transport support.",
+  "Actividad CNAE de apoyo al transporte terrestre."
+ ],
+ "Unidade com CNAE de intermediação de transporte de cargas.": [
+  "CNAE activity: freight brokerage.",
+  "Actividad CNAE de intermediación del transporte de carga."
+ ],
+ "Unidade com CNAE de organização do transporte de cargas.": [
+  "CNAE activity: freight logistics.",
+  "Actividad CNAE de organización del transporte de carga."
+ ],
+ "Unidade com CNAE de intermediação ou agenciamento de serviços.": [
+  "CNAE activity: service brokerage or agency.",
+  "Actividad CNAE de intermediación o agencia de servicios."
+ ],
+ "Unidade com CNAE de representação comercial.": [
+  "CNAE activity: commercial representation.",
+  "Actividad CNAE de representación comercial."
+ ],
+ "Unidade com CNAE principal de varejo.": [
+  "Primary CNAE activity: retail.",
+  "Actividad CNAE principal de comercio minorista."
+ ],
+ "Sede identificada no cadastro nacional.": [
+  "Head office identified in the national registry.",
+  "Sede identificada en el registro nacional."
+ ],
+ "Grade de 1 km entre centros, sobre o CNEFE integral (47 municípios), e série radial preservada. Os novos CEPs aguardam validação postal e viária.": [
+  "Grid with 1 km between centers, based on the full CNEFE dataset (47 municipalities). The radial series is preserved. New postal codes await postal and road validation.",
+  "Cuadrícula con 1 km entre centros basada en el CNEFE completo (47 municipios). Se conserva la serie radial. Los nuevos códigos postales esperan validación postal y vial."
+ ],
+ "Auditoria da amostragem conjunta": [
+  "Combined sample audit",
+  "Auditoría de la muestra conjunta"
+ ],
+ "Nova seleção de 1 km sobre o CNEFE 2022 integral e malhas municipais IBGE 2025. As evidências anteriores são históricas. Nenhuma nova cotação foi incorporada.": [
+  "New 1 km selection based on the full 2022 CNEFE dataset and IBGE municipal boundaries for 2025. Previous evidence is historical. No new quotes were added.",
+  "Nueva selección de 1 km sobre el CNEFE 2022 completo y límites municipales del IBGE de 2025. Los registros anteriores son históricos. No se añadieron cotizaciones nuevas."
+ ],
+ "Todos os recortes": [
+  "All study areas",
+  "Todas las áreas"
+ ],
+ "Baixar auditoria de endereços": [
+  "Download address audit",
+  "Descargar auditoría de direcciones"
+ ],
+ "Baixar cobertura por anúncio": [
+  "Download coverage by listing",
+  "Descargar cobertura por anuncio"
+ ],
+ "Carregando auditoria…": [
+  "Loading audit…",
+  "Cargando auditoría…"
+ ],
+ "Recorte da auditoria": [
+  "Audit area",
+  "Área de auditoría"
+ ],
+ "Até 200 m da via": [
+  "Within 200 m of a road",
+  "Hasta 200 m de la vía"
+ ],
+ "Entre 200 m e 1.400 m": [
+  "Between 200 and 1,400 m",
+  "Entre 200 y 1.400 m"
+ ],
+ "Mais de 1.400 m": [
+  "Over 1,400 m",
+  "Más de 1.400 m"
+ ],
+ "Fora da máscara viária/terrestre": [
+  "Outside the road/land mask",
+  "Fuera de la máscara vial o terrestre"
+ ],
+ "Divergência postal documentada": [
+  "Documented postal discrepancy",
+  "Discrepancia postal documentada"
+ ],
+ "Falha postal arquivada": [
+  "Archived postal error",
+  "Error postal archivado"
+ ],
+ "Sem validação postal arquivada": [
+  "No archived postal validation",
+  "Sin validación postal archivada"
+ ],
+ "Oferta histórica válida": [
+  "Valid past offer",
+  "Oferta histórica válida"
+ ],
+ "Sem opção domiciliar documentada": [
+  "No documented home delivery option",
+  "Sin opción documentada de entrega a domicilio"
+ ],
+ "Falha histórica (não é ausência de oferta)": [
+  "Past error (not proof of no offer)",
+  "Error histórico (no implica ausencia de oferta)"
+ ],
+ "Sem tentativa arquivada": [
+  "No archived attempt",
+  "Sin intento archivado"
+ ],
+ "Cobertura candidata": [
+  "Candidate coverage",
+  "Cobertura candidata"
+ ],
+ "CEPs únicos": [
+  "Unique postal codes",
+  "Códigos postales únicos"
+ ],
+ "Métodos sobrepostos não são somados na amostra conjunta.": [
+  "The combined sample counts overlapping methods only once.",
+  "Los métodos superpuestos se cuentan una sola vez en la muestra conjunta."
+ ],
+ "Triagem viária": [
+  "Road screening",
+  "Evaluación vial"
+ ],
+ "Validação postal arquivada": [
+  "Archived postal validation",
+  "Validación postal archivada"
+ ],
+ "Corroboração cadastral Ipea/CNEFE 2022": [
+  "Ipea/CNEFE 2022 registry check",
+  "Comprobación del registro Ipea/CNEFE 2022"
+ ],
+ "Divergência cadastral": [
+  "Registry discrepancy",
+  "Discrepancia de registro"
+ ],
+ "Sem registro na base de referência": [
+  "No matching reference record",
+  "Sin registro en la base de referencia"
+ ],
+ "Cotações históricas": [
+  "Historical quotes",
+  "Cotizaciones históricas"
+ ],
+ "Sorocaba: 22/12/2026. Rio de Janeiro: 24/12/2026. As datas não são combinadas em uma nova rodada. A cesta é a que estava arquivada na versão 77.": [
+  "Sorocaba, 22 Dec 2026. Rio de Janeiro, 24 Dec 2026. Dates are kept separate. The product set comes from version 77.",
+  "Sorocaba, 22/12/2026. Río de Janeiro, 24/12/2026. No se combinan las fechas en una sola ronda. La cesta corresponde a la versión 77."
+ ],
+ "Superfícies históricas": [
+  "Historical surfaces",
+  "Superficies históricas"
+ ],
+ "cinco camadas conferidas": [
+  "five layers checked",
+  "cinco capas verificadas"
+ ],
+ "Superfícies da nova amostra": [
+  "New sample surfaces",
+  "Superficies de la nueva muestra"
+ ],
+ "Previsão (cinco indicadores × três recortes × três métodos)": [
+  "Expected total (five indicators × three areas × three methods)",
+  "Previsión (cinco indicadores × tres áreas × tres métodos)"
+ ],
+ "Validadas com dados novos": [
+  "Validated with new data",
+  "Validadas con datos nuevos"
+ ],
+ "Triagem concluída; validação postal e viária definitiva, coleta conjunta e novas superfícies permanecem pendentes.": [
+  "Screening complete. Final postal and road validation, combined collection and new surfaces are pending.",
+  "Evaluación inicial finalizada. Quedan pendientes la validación postal y vial definitiva, la recopilación conjunta y las nuevas superficies."
+ ],
+ "Validação e piloto · 1 km": [
+  "Validation and pilot · 1 km",
+  "Validación y piloto · 1 km"
+ ],
+ "Carregando a revisão…": [
+  "Loading review…",
+  "Cargando revisión…"
+ ],
+ "Baixar revisão completa · CSV": [
+  "Download full review · CSV",
+  "Descargar revisión completa · CSV"
+ ],
+ "Baixar amostra piloto · CSV": [
+  "Download pilot sample · CSV",
+  "Descargar muestra piloto · CSV"
+ ],
+ "Piloto de frete · 90 CEPs × 6 anúncios": [
+  "Shipping pilot · 90 postal codes × 6 listings",
+  "Piloto de envíos · 90 códigos postales × 6 anuncios"
+ ],
+ "Verificando manifesto…": [
+  "Checking manifest…",
+  "Verificando manifiesto…"
+ ],
+ "Limite autorizado (requisições/minuto)": [
+  "Authorized limit (requests/minute)",
+  "Límite autorizado (solicitudes/minuto)"
+ ],
+ "Iniciar ou retomar piloto": [
+  "Start or resume pilot",
+  "Iniciar o reanudar piloto"
+ ],
+ "Pausar": [
+  "Pause",
+  "Pausar"
+ ],
+ "Baixar resultados brutos · JSON": [
+  "Download raw results · JSON",
+  "Descargar resultados brutos · JSON"
+ ],
+ "Limite autorizado por minuto": [
+  "Authorized limit per minute",
+  "Límite autorizado por minuto"
+ ],
+ "Nenhuma cotação piloto realizada.": [
+  "No pilot quotes yet.",
+  "Aún no hay cotizaciones del piloto."
+ ],
+ "Tentativa sem confirmação. Não repita; revise o checkpoint.": [
+  "Unconfirmed attempt. Do not retry. Review the checkpoint.",
+  "Intento sin confirmar. No lo repita. Revise el punto de control."
+ ],
+ "Coleta interrompida:": [
+  "Collection stopped:",
+  "Recopilación interrumpida:"
+ ],
+ "de 540 tentativas registradas.": [
+  "of 540 attempts recorded.",
+  "de 540 intentos registrados."
+ ],
+ "Manifesto postal e viário do piloto preparado em": [
+  "Postal and road manifest prepared on",
+  "Manifiesto postal y vial preparado el"
+ ],
+ "Manifesto piloto incompleto.": [
+  "Pilot manifest incomplete.",
+  "Manifiesto piloto incompleto."
+ ],
+ "Validação postal do piloto precisa ser renovada.": [
+  "Pilot postal validation must be renewed.",
+  "Se debe renovar la validación postal del piloto."
+ ],
+ "Ausente na base complementar": [
+  "Not in the supplementary database",
+  "Ausente en la base complementaria"
+ ],
+ "Município divergente": [
+  "Municipality mismatch",
+  "Municipio distinto"
+ ],
+ "Conectado · até 100 m": [
+  "Connected · up to 100 m",
+  "Conectado · hasta 100 m"
+ ],
+ "Conectado · entre 100 e 200 m": [
+  "Connected · 100 to 200 m",
+  "Conectado · entre 100 y 200 m"
+ ],
+ "Mais de 200 m da via": [
+  "Over 200 m from the road",
+  "A más de 200 m de la vía"
+ ],
+ "Sem conectividade de ida e volta": [
+  "No two-way connectivity",
+  "Sin conexión de ida y vuelta"
+ ],
+ "Conector fora da malha terrestre": [
+  "Connector outside the land network",
+  "Conector fuera de la red terrestre"
+ ],
+ "Ponto fora da malha": [
+  "Point outside the network",
+  "Punto fuera de la red"
+ ],
+ "Sem segmento elegível": [
+  "No eligible segment",
+  "Sin tramo apto"
+ ],
+ "Cruzamento postal complementar": [
+  "Supplementary postal check",
+  "Cruce postal complementario"
+ ],
+ "Conectividade viária": [
+  "Road connectivity",
+  "Conectividad vial"
+ ],
+ "Unidade: registro amostral. OSM; conectividade topológica modelada, não comprova acesso à porta ou conversões permitidas.": [
+  "Unit of analysis: sample record. Modeled OSM connectivity does not establish door access or permitted turns.",
+  "Unidad de análisis: registro muestral. La conectividad modelada con OSM no garantiza el acceso a la puerta ni los giros permitidos."
+ ],
+ "Cruzamento concluído. A rodada integral permanece condicionada à validação atual dos CEPs e à revisão das divergências.": [
+  "Cross-check complete. The full survey still requires current postal validation and a review of discrepancies.",
+  "Cruce terminado. La ronda completa sigue sujeta a la validación postal actual y a la revisión de discrepancias."
+ ],
+ "OpenCEP (complementar)": [
+  "OpenCEP (supplementary)",
+  "OpenCEP (complementario)"
+ ],
+ "OSM (conectividade topológica)": [
+  "OSM (network connectivity)",
+  "OSM (conectividad topológica)"
+ ],
+ "Pausa solicitada. Uma tentativa já em curso poderá terminar.": [
+  "Pause requested. An attempt already in progress may finish.",
+  "Pausa solicitada. Un intento en curso puede finalizar."
+ ],
+ "A rodada avançou durante a exportação; pause e tente novamente.": [
+  "The survey advanced during export. Pause and try again.",
+  "La ronda avanzó durante la exportación. Pause y vuelva a intentarlo."
+ ],
+ "Vista aérea urbana": [
+  "Aerial view of the city",
+  "Vista aérea de la ciudad"
+ ],
+ "Observatório Digi.Urb": [
+  "Digi.Urb Observatory",
+  "Observatorio Digi.Urb"
+ ],
+ "Pesquisa sobre as relações entre comércio digital, logística e dinâmicas urbanas.": [
+  "Research on the relationships between digital commerce, logistics and urban dynamics.",
+  "Investigación sobre las relaciones entre el comercio digital, la logística y las dinámicas urbanas."
+ ],
+ "Sobre o observatório": [
+  "About the observatory",
+  "Acerca del observatorio"
+ ],
+ "URL do anúncio": [
+  "Listing URL",
+  "URL del anuncio"
+ ],
+ "Mantenha a página aberta.": [
+  "Keep this page open.",
+  "Mantenga la página abierta."
+ ],
+ "não confirmada": [
+  "unconfirmed",
+  "sin confirmar"
+ ],
+ "Carregando a metodologia e a cobertura regional…": [
+  "Loading regional methods and coverage…",
+  "Cargando metodología y cobertura regional…"
+ ],
+ "Amostra, concentração e validação": [
+  "Sample, concentration and validation",
+  "Muestra, concentración y validación"
+ ],
+ "CEPs candidatos": [
+  "Candidate postal codes",
+  "Códigos postales candidatos"
+ ],
+ "CEPs validados": [
+  "Verified postal codes",
+  "Códigos postales validados"
+ ],
+ "Não validados": [
+  "Unverified",
+  "Sin validar"
+ ],
+ "CEPs com 6 tentativas e oferta": [
+  "Postal codes with 6 attempts and an offer",
+  "Códigos postales con 6 intentos y oferta"
+ ],
+ "Repetição": [
+  "Repetition",
+  "Repetición"
+ ],
+ "Prazo, valor e antecipação": [
+  "Delivery times, fees and time saved",
+  "Plazos, costos y tiempo ahorrado"
+ ],
+ "Cartografias e acessibilidade viária": [
+  "Mapping and road access",
+  "Cartografía y accesibilidad vial"
+ ],
+ "Malha municipal 2025": [
+  "2025 municipal boundaries",
+  "Límites municipales de 2025"
+ ],
+ "Origem de mapas inválida": [
+  "Invalid map source",
+  "Origen de mapas no válido"
+ ],
+ "Estrato de distância": [
+  "Distance band",
+  "Franja de distancia"
+ ],
+ "Validação postal": [
+  "Postal validation",
+  "Validación postal"
+ ],
+ "Data de validação": [
+  "Validation date",
+  "Fecha de validación"
+ ],
+ "Conexão viária": [
+  "Road connection",
+  "Conexión vial"
+ ],
+ "Distância à via (m)": [
+  "Distance to road (m)",
+  "Distancia a la vía (m)"
+ ],
+ "Plataforma": [
+  "Platform",
+  "Plataforma"
+ ],
+ "Data da coleta": [
+  "Collection date",
+  "Fecha de recopilación"
+ ],
+ "Preço Pix (R$)": [
+  "Pix price (R$)",
+  "Precio con Pix (R$)"
+ ],
+ "Frete domiciliar (R$)": [
+  "Home delivery fee (R$)",
+  "Envío a domicilio (R$)"
+ ],
+ "Retirada (R$)": [
+  "Pickup (R$)",
+  "Recogida (R$)"
+ ]
+})
 function translate(s){
  if(lang==='pt'||!s)return s
  const pick=(a,b)=>lang==='en'?a:b
@@ -1573,3 +2455,4 @@ new MutationObserver(records=>{
 }).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:attrs})
 return translate
 })()
+

@@ -36,7 +36,13 @@ function monthlyPanel(){
  $('updatePanel').insertAdjacentHTML('afterend','<section class="box catalog">'+table(['Porte','Até R$ 250','Acima de R$ 250 até R$ 2.500','Acima de R$ 2.500'],cells)+dates+'<small>Imagens ilustrativas.</small></section>')
  const grid=document.querySelector('.catalog table')
  for(const row of grid.tBodies[0].rows){
-  row.cells[0].insertAdjacentHTML('afterbegin',icon('produtos'))
+  const scale=[0.54,0.76,1][row.sectionRowIndex]
+  row.cells[0].insertAdjacentHTML('afterbegin',`<svg class="parcel" aria-hidden="true" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-linejoin="round">
+   <g transform="translate(27 51) scale(${scale})" stroke-width="${1.8/scale}">
+    <path d="M-22-35 0-46 22-35 22-12 0 0-22-12Z" fill="#fff4e9"/>
+    <path d="M-22-35 0-24 22-35 M0-24V0"/>
+    <path d="M-11-40.5 11-29.5V-21" stroke="#e96d1c" stroke-width="${3/scale}"/>
+   </g></svg>`)
   for(const cell of [...row.cells].slice(1)){
    const caption=document.createElement('span')
    caption.className='priceBand'
@@ -65,3 +71,4 @@ async function refreshVisibleMap(){
   }
  }catch{}finally{checkingMap=false}
 }
+

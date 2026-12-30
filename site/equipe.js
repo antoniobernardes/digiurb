@@ -51,9 +51,7 @@ function teamProfiles(){
   <p class="teamSource"><span>Fotos disponíveis na Plataforma Lattes do CNPq.</span> <span>Perfis elaborados com base em currículos Lattes, súmulas curriculares e informações institucionais da UFSCar.</span></p>`
 }
 function researchGroups(){
- return `<svg class="networkArt" aria-hidden="true" viewBox="0 0 620 510" preserveAspectRatio="none">
- <path d="M28 264L124 123 280 210 454 92 564 251 371 355 183 418 28 264 280 210 371 355 454 92M124 123L183 418 280 210 564 251" stroke="white" stroke-width="1.1" opacity=".8" fill="none"/>
- <g fill="#fa5400" stroke="white" stroke-width=".8">${[[28,264],[124,123],[280,210],[454,92],[564,251],[371,355],[183,418]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.7"/>`).join('')}</g></svg><section class="teamSection">
+ return `<section class="teamSection">
   <h2><img class="recimeLogo" src="intro/recime.png" width="544" height="304" alt="ReCiMe"></h2>
   <article>
    <div><h3>Rede de Pesquisadores sobre Cidades Médias</h3>
@@ -65,14 +63,15 @@ function researchGroups(){
 function teamPage(){
  const groups=location.hash==='#equipe/grupos'
  $('view').innerHTML=`<div class="teamPage ${groups?'groupView':'profiles'}">
+  <h1 class="editorialTitle">Quem somos</h1>
   <div role="navigation" aria-label="Quem somos" class="teamTabs">
    <a href="#equipe" ${groups?'':'aria-current="page"'}>Equipe</a>
    <a href="#equipe/grupos" ${groups?'aria-current="page"':''}>Grupos de pesquisa</a>
   </div>
-  ${groups?researchGroups():`<div class="people">${teamProfiles()}</div>`}
+  ${groups?researchGroups():`<section class="teamIntro"><img src="intro/cidade.jpg" alt="Vista aérea urbana"><div><h2>Observatório Digi.Urb</h2><p>Pesquisa sobre as relações entre comércio digital, logística e dinâmicas urbanas.</p><hr><h3>Coordenação</h3><p>Antonio Henrique Bernardes<br><small>UFSCar – Sorocaba</small></p><a href="#sobre">Sobre o observatório</a></div></section><div class="people">${teamProfiles()}</div>`}
  </div>`
  for(const photo of $('view').querySelectorAll('.portrait')){
-  const show=()=>{if(photo.naturalWidth>24&&photo.naturalHeight>24)photo.classList.add('loaded')}
+  const show=()=>{if(photo.naturalWidth>24&&photo.naturalHeight>24){photo.parentElement.style.setProperty('--portrait-width',Math.min(116,photo.naturalWidth,photo.naturalHeight*.8)+'px');photo.classList.add('loaded')}}
   if(photo.complete)show()
   else photo.addEventListener('load',show,{once:true})
  }

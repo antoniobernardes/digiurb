@@ -158,7 +158,7 @@ function nationalAtlas(){
  const home=()=>m.fitBounds([[-34,-74],[6,-34]],{padding:[20,20],animate:false})
  home()
  mapButtons(frame,menu,key)
- $('open-indicators').hidden=true
+
  $('zoomPlus').onclick=()=>m.zoomIn()
  $('zoomMinus').onclick=()=>m.zoomOut()
  $('home').onclick=home
@@ -175,3 +175,4 @@ function nationalAtlas(){
  observer.observe(frame)
  m.on('unload',()=>observer.disconnect())
 }
+

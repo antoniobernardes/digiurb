@@ -1,0 +1,125 @@
+/* Layout aprovado do atlas: quadro integral, controles sobrepostos. */
+body.atlasView .mapwrap{--map-panel: #ffffffdc;--map-text:#26292b;--map-border:#d6d9db;--map-muted:#555b60;--map-shadow:0 5px 24px #20282c19}
+.atlasView .mapwrap[data-map-appearance="dark"]{--map-panel:#202124ee;--map-text:#f2f2f2;--map-border:#555659;--map-muted:#d1d1d1;--map-shadow:0 5px 24px #0005;background-color:#17191a;background-image:none;color:var(--map-text)}
+.atlasView .mapwrap[data-map-appearance="dark"] #map{background:transparent}
+.atlasView .mapwrap[data-map-appearance="dark"] .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.8) contrast(.85)}
+.atlasView .mapwrap[data-map-appearance="dark"] :is(.leaflet-land-pane,.leaflet-rjLand-pane){filter:brightness(.24)}
+.atlasView .mapwrap[data-map-appearance="dark"] .leaflet-rjRoads-pane{filter:brightness(0) invert(1)}
+.atlasView .mapwrap[data-map-appearance="dark"] .city{color:#eee;text-shadow:0 0 3px #222,0 0 4px #111,1px 1px 1px #111}
+.atlasView .mapwrap[data-map-appearance="dark"] :is(#scale,#north){color:#ededed;text-shadow:0 0 3px #161616}
+.atlasView .mapwrap[data-map-appearance="dark"] #north:after{background:#eee}
+.atlasView .mapwrap[data-map-appearance="dark"] .leaflet-overlay-pane path:is([stroke="#264c52"],[stroke="#15464b"]){stroke:#8c9296}
+.atlasView .mapwrap :is(#mapTitle,#layerMenu,#mapKey,.mapTools button,#closeFilters,.mapTheme){color:var(--map-text);background:var(--map-panel);border:1px solid var(--map-border);box-shadow:var(--map-shadow);backdrop-filter:blur(12px)}
+.atlasView .mapwrap :is(#mapTitle #heading,#mapKey summary,#layerMenu .label,#layerMenu .choice){color:var(--map-text)}
+.atlasView .mapwrap :is(#mapTitle small,#mapKey small,#layerMenu small){color:var(--map-muted)}
+.atlasView .mapwrap #mapKey[open] summary{background:var(--map-panel)}
+.atlasView .mapwrap[data-map-appearance="dark"] #layerMenu :is(select,input:not([type=checkbox]),#cityPicker summary,.btn:where(:not(#applyCities,#openBrazilMap))){background-color:#303235;color:#eee;border-color:#5c5e60}
+.atlasView .mapwrap[data-map-appearance="dark"] #layerMenu :is(.choice:hover,.choice[aria-pressed="true"]){background:#53351e;color:#ffcb9b;border-color:#a76128}
+.atlasView .mapwrap[data-map-appearance="dark"] #layerMenu :is(.check,.choice svg){color:#e4e4e4}
+.atlasView .mapwrap[data-map-appearance="dark"] #mapKey,
+.atlasView .mapwrap[data-map-appearance="dark"] #mapKey :not(i,svg,path),
+.atlasView .mapwrap[data-map-appearance="dark"] #mapKey summary::after{color:#fff!important}
+.atlasView .mapwrap[data-map-appearance="dark"] #mapKey .infra-key{background:#242526;color:#fff}
+.mapTheme{position:absolute;z-index:915;top:14px;right:14px;display:flex;align-items:center;gap:2px;border-radius:24px;padding:3px}
+.mapTheme button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--map-text)}
+.mapTheme button[aria-pressed="true"]{background:#ffead8;color:#ad4500}
+.mapTheme button:hover,.mapTheme button:focus-visible{outline:2px solid #e67a28;outline-offset:1px}
+.atlasView .mapwrap .mapTools:not(.filterTools){top:72px}
+@media(min-width:801px) and (min-height:501px){
+ body.atlasView{--wide:100%;background:#fff}
+ body.atlasView .mast{width:100%;margin:0;max-width:none}
+ body.atlasView #nav{border:0;border-radius:0;min-height:64px;padding:7px clamp(15px,2vw,34px);grid-template-columns:auto 1fr auto;box-shadow:none;border-bottom:1px solid #e3e3e3;gap:20px;background:#fff}
+ body.atlasView #nav .homeLink{padding:0;display:flex;align-items:center}
+ body.atlasView #nav .homeLink img{width:clamp(119px,13vw,188px);height:auto;max-height:51px}
+ body.atlasView #nav .mainLinks{justify-content:flex-end;gap:clamp(15px,2.4vw,40px);padding-right:10px}
+ body.atlasView #nav .pill{background:none;color:#292929;border-radius:0;padding:8px 0;font-weight:400}
+ body.atlasView .mast .uni{position:static;display:flex;justify-content:flex-end;align-items:center;padding:0 22px;min-height:0}
+ body.atlasView .mast .uni:empty{display:none}
+ body.atlasView main.wrap{width:100%;max-width:none;padding:0;margin:0}
+ body.atlasView .shell{border:0;border-radius:0}
+ .atlasView .mapCaption{left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 224px);text-align:center;display:flex;align-items:center;gap:9px}
+ .atlasView .mapCaption #mapTitle{border:0;background:transparent;box-shadow:none;backdrop-filter:blur(3px);padding:6px 14px}
+ .atlasView #mapTitle #heading{font-size:clamp(19px,1.65vw,27px);font-weight:450;letter-spacing:.06em}
+ .atlasView .mapCaption #north{margin:0;flex:none}
+ .atlasView .mapTools.filterTools{left:14px;top:14%;transform:none;gap:5px}
+ .atlasView .mapTools button{border-radius:12px;width:46px;height:46px}
+ .atlasView .mapTools.filterTools button{border-radius:50%}
+ .atlasView #layerMenu,.atlasView #layerMenu:has(#cityPicker[open]){inset:14% auto auto 74px;transform:none;width:min(318px,calc(100% - 150px));max-height:calc(86% - 100px);border-radius:22px;padding:21px}
+ .atlasView #layerMenu .label:first-child{font-weight:550;font-size:16px}
+ .atlasView #mapKey[open]{inset:auto 72px 76px auto;max-height:calc(100% - 165px);width:clamp(235px,24vw,320px);border-radius:16px}
+ .atlasView .mapTools button:hover{color:#dd670d}
+ .atlasView #scale{bottom:22px;left:23px}
+}
+@media(max-width:800px),(max-height:500px){
+ .mapTheme{top:14px;right:8px}
+ .atlasView .mapwrap .mapTools:not(.filterTools){top:auto}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .mapTheme{top:calc(var(--head,106px) + var(--warning,0px) + 84px);right:9px}
+ .atlasView #nav .homeLink img{width:36px;height:36px;object-fit:contain;object-position:left}
+}
+@media(max-width:760px) and (orientation:landscape),(pointer:coarse) and (max-width:960px) and (max-height:500px) and (orientation:landscape){
+ .mapTheme{top:auto;bottom:4px;right:57px}
+}
+
+/* Atlas editorial: painel unificado, com os mesmos filtros e dados do atlas. */
+body.atlasView .mapwrap:not([data-map-appearance="dark"]){background:#f3f3f1;background-image:none}
+.atlasView #layerMenu .panelHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 15px;padding:0 0 11px;border-bottom:1px solid var(--map-border)}
+.atlasView #filterHeading{font-size:18px;letter-spacing:-.035em;font-weight:650;margin:0;line-height:1.15}
+.atlasView #layerMenu #closeFilters{position:static;width:30px;height:30px;border:0;box-shadow:none;background:transparent;flex:none;display:grid;place-items:center}
+.atlasView #layerMenu #closeFilters svg{width:18px;height:18px}
+.atlasView #layerMenu[data-mode="all"]:not([hidden]){display:flex;flex-direction:column;gap:0}
+.atlasView #layerMenu[data-mode="all"] .indicators{order:1}
+.atlasView #layerMenu[data-mode="all"] .territory{order:2;margin-top:13px;padding-top:13px;border-top:1px solid var(--map-border)}
+.atlasView #layerMenu[data-mode="all"] .overlays{order:3;margin-top:13px;padding-top:13px;border-top:1px solid var(--map-border)}
+.atlasView #layerMenu :is(.indicators,.territory,.overlays)[hidden]{display:none!important}
+.atlasView #layerMenu[data-mode="all"] #choices{display:none}
+.atlasView #layerMenu[data-mode="all"] #mobileLayer{display:block;margin:0}
+.atlasView #layerMenu[data-mode="all"] .territory>.label:not([for]){display:none}
+.atlasView #layerMenu[data-mode="all"] :is(.label,.regionField .label,#cityLabel){font-weight:550;font-size:12px;letter-spacing:0;margin:0 0 5px;color:var(--map-text)}
+.atlasView #layerMenu[data-mode="all"] :is(select,#cityPicker summary){height:auto;min-height:37px;font-size:13px;border-radius:8px}
+.atlasView #layerMenu[data-mode="all"] .municipal{border:0;margin:0;padding:0}
+.atlasView #layerMenu[data-mode="all"] .regionField{margin-bottom:9px}
+.atlasView #layerMenu[data-mode="all"] #openBrazilMap{width:100%;margin:0 0 10px;min-height:38px;font-size:14px;font-weight:600;justify-content:center;border-radius:8px;background:#e96d19;border:1px solid #e96d19;color:white}
+.atlasView #layerMenu[data-mode="all"] #openBrazilMap:is(:hover,[aria-pressed="true"]){background:#c9520b;border-color:#c9520b}
+.atlasView #layerMenu[data-mode="all"] .check{min-height:31px;font-size:13px;border:0;padding:3px 0;gap:8px;color:var(--map-text)}
+.atlasView #layerMenu[data-mode="all"] .check input{accent-color:#e56818}
+.atlasView #layerMenu[data-mode="all"] .check svg{width:16px;height:16px}
+.atlasView #layerMenu[data-mode="all"] .overlays .label{margin-bottom:7px}
+.atlasView #open-all[aria-expanded="true"]{background:#ed731f;color:white;border-color:#ed731f}
+.filterText{display:none}
+@media(min-width:801px) and (min-height:501px){
+ .atlasView .mapTools.filterTools{top:82px;left:20px;gap:8px}
+ .atlasView #layerMenu,.atlasView #layerMenu:has(#cityPicker[open]){inset:82px auto auto 78px;width:290px;max-height:calc(100% - 164px);border-radius:14px;padding:17px 19px}
+ .atlasView .mapCaption{top:11px}
+ .atlasView #layerMenu[data-mode="all"]{background:var(--map-panel)}
+}
+@media(min-width:761px) and (max-width:800px){
+ .atlasView #layerMenu[data-mode="all"]:not([hidden]){width:min(310px,80%);max-height:calc(100% - 90px)}
+}
+@media(max-width:760px) and (orientation:portrait){
+ body.atlasView .mast{width:100%;margin:42px 0 0}
+ body.atlasView #nav{border-radius:0;box-shadow:none;border:0;border-block:1px solid #e7e7e7;padding-inline:9px}
+ .atlasView .mapCaption #mapTitle{background:var(--map-panel);border-radius:10px}
+ .atlasView .mapTools.filterTools{gap:5px}
+ .atlasView .mapTools.filterTools button{border-radius:50%;width:41px;height:41px}
+ .atlasView .mapTools.filterTools #open-all{width:78px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:5px;background:#e96d19;color:white;border-color:#e96d19}
+ .atlasView #open-all svg{width:18px;height:18px}
+ .filterText{display:inline;font-size:12px;font-weight:650}
+ .atlasView #layerMenu,.atlasView #layerMenu:has(#cityPicker[open]){padding:14px 18px;border-radius:18px 18px 10px 10px}
+ .atlasView #layerMenu[data-mode="all"] :is(select,#cityPicker summary){min-height:44px;font-size:16px}
+ .atlasView #layerMenu[data-mode="all"] .check{min-height:42px;font-size:14px}
+ .atlasView #layerMenu #closeFilters{height:40px;width:40px}
+ .atlasView #scale{bottom:calc(var(--edge) + 105px)}
+}
+
+.atlasView .mapwrap[data-map-appearance="dark"] #layerMenu{
+ --map-text:#fff;--map-muted:#fff;color:#fff;color-scheme:dark
+}
+.atlasView .mapwrap[data-map-appearance="dark"] #layerMenu :is(#filterHeading,.check,select,option,#cityPicker summary,#cityList label,#citySearch,#cityCount,#allCities,#resetCities,#applyCities,#closeFilters){color:#fff}
+.atlasView .mapwrap[data-map-appearance="dark"] #cityPicker summary::after{border-color:#fff}
+.atlasView .mapwrap[data-map-appearance="dark"] #layerMenu :is(.cityMenu,option){background:#303235;border-color:var(--map-border)}
+.atlasView .mapwrap[data-map-appearance="dark"] #citySearch::placeholder{color:#eee;opacity:1}
+.atlasView .mapwrap[data-map-appearance="dark"] #cityList label:is(:hover,:focus-within,:has(:checked)){background:#51402e}
+.atlasView .mapwrap[data-map-appearance="dark"] #layerMenu #applyCities{background:#ae4609;border-color:#da773b}
+.atlasView .mapwrap[data-map-appearance="dark"] #layerMenu #applyCities:hover{background:#bc4a08}
