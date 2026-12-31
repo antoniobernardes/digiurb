@@ -38,7 +38,7 @@ function wireRegions(){
  $('subregion').onchange=e=>{subregion=e.target.value;selectedCities.clear();render()}
  }
 }
-const regionalLayers=[NO_INDICATOR,0,1,2]
+const regionalLayers=[NO_INDICATOR,0,1,2,10]
 let rjStreets=false
 let rjSurveyPromise,rjGeomPromises={}
 function fetchRJ(path){return fetch('rj-atlas/'+path+'?v=54').then(r=>{if(!r.ok)throw Error('Base regional indisponível');return r.json()})}
@@ -146,16 +146,18 @@ async function regionalMap(){
  $('rjStreets').onchange=e=>{rjStreets=e.target.checked;road.set(rjStreets);legend()}
  road.set(rjStreets)
  function legend(){
+  if(agencyMode()){m.refreshAgency();return}
 
   key.querySelector('summary').textContent=layer===NO_INDICATOR?'Legenda e fontes':units[layer]
   $('legend').innerHTML=(layer===NO_INDICATOR?'':legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span><small>Tons claros: suporte de um único CEP.</small>')+'<small class="sampleStats">'+br(total)+' endereços na amostra · '+entries.length+' municípios</small><small id="mapCredits"><div>Rodada parcial · Plataforma A, '+date(survey.date)+'</div><div>Grade 200 m · IDW condicionada à acessibilidade viária · mar e ilhas excluídos.</div><div>IBGE, CNEFE 2022, malha 2025; ViaCEP; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Geofabrik 2026.</div>'+(rjStreets?'<div><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a></div>':'')+'<div>Antonio Bernardes · Digi.Urb, 2026.</div></small>'
  }
  function show(){
-  m.closePopup();pics.clearLayers();if(layer!==NO_INDICATOR)raster(String(layer),'rjColors').addTo(pics)
+  m.closePopup();pics.clearLayers();if(layer<NO_INDICATOR)raster(String(layer),'rjColors').addTo(pics)
   $('heading').textContent=layer===NO_INDICATOR?'':layers[layer].toLocaleUpperCase('pt-BR')
   $('mapContext').textContent=title.length>52?regionNames[reg]+' · '+entries.length+' municípios':title
   $('mapDate').textContent='Plataforma A · '+date(survey.date)+' · Rodada parcial'
   $('mobileLayer').value=layer;document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.layer)===layer))
+  if(!agencyMode())m.refreshAgency()
   legend()
  }
  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{layer=Number(b.dataset.layer);show();setMenu('',true)})
@@ -185,5 +187,6 @@ async function regionalMethods(){
 
 
   view.innerHTML='<article class="box notes"><h2>'+regionNames[reg]+' · Metodologia</h2><p>Rodada parcial de '+date(survey.date)+': '+st.candidateCEPs+' CEPs candidatos; '+st.verifiedCEPs+' validados no ViaCEP; '+st.rejectedCEPs+' com divergência ou falha de validação; '+st.completeAttempts+' com seis tentativas registradas e '+st.usableCEPs+' com ofertas aplicáveis. '+st.correctedAddresses+' endereços tiveram CEP atualizado por correspondência inequívoca de logradouro e município no ViaCEP, sem alteração da posição ou faixa de distância.</p><h2>Amostra, concentração e validação</h2><p>Selecionamos até 20 endereços residenciais por faixa viária de 5 km, com prioridade para municípios ainda sem pontos, diversidade de CEPs e dispersão espacial. A validação exige CEP, UF e município IBGE correspondentes no ViaCEP. Somente correspondências únicas de logradouro e município sem faixa de numeração ou código especial permitem corrigir CEPs históricos; os demais ficam não validados. CEPs territoriais repetidos não são substituídos por códigos arbitrários, e cada CEP contribui uma única vez por anúncio e célula. A última coluna indica a proporção de endereços excedente em relação aos CEPs distintos; valores altos sinalizam concentração postal, não necessariamente erro.</p>'+table(['Município','Sub-região','Endereços','CEPs candidatos','CEPs validados','Não validados','CEPs com 6 tentativas e oferta','Repetição'],rows)+'<h2>Prazo, valor e antecipação</h2><p>Usamos os mesmos seis anúncios e critérios de Sorocaba: menor data prometida na modalidade, menor custo em caso de empate, prazo em dias corridos, ganho não negativo e custo por dia somente se há antecipação. O ganho por anúncio é calculado antes da mediana. A síntese por CEP exige as seis tentativas; a mediana usa somente ofertas válidas. Erros de API, divergências de CEP/localidade e opções não domiciliares não entram no cálculo. Uma resposta de erro não prova falta de oferta.</p><h2>Cartografias e acessibilidade viária</h2><p>Grade de 200 m em SIRGAS 2000/UTM 23S (EPSG:31983), recortada pela malha municipal de 2025. A rede viária OSM (Geofabrik, 23/12/2026) condiciona o cálculo aos segmentos rodoviários conectados ao centro de referência; CNEFE 2022 define as células domiciliares. A distância de custo mínimo usa Dijkstra de oito vizinhos (custos 1 em vias próximas a domicílios, 2 nas demais células domiciliares e 5 no restante). Como em Sorocaba, d &lt; 16.000 m e peso (1 − (d/16000)²)² / (d² + 200²), limitado a células até 1.400 m da rede conectada. O cálculo não permite cortar cantos sobre água. Se o CEP de maior peso não possui o indicador, a célula não recebe estimativa. Tons claros indicam um único CEP.</p><p>O insumo viário difere de Sorocaba (OpenStreetMap em lugar das faces viárias IBGE); é uma aproximação, não um modelo de rotas efetivas das entregas. O mar, ilhas e trechos desconectados não recebem estimativas. A seleção municipal recorta a superfície regional, que pode incorporar CEPs de municípios vizinhos. A rodada ainda não é completa: não se devem interpretar as manchas como cobertura integral dos municípios. Pontos exibidos na grade de 1 km; endereços e coordenadas exatas somente na Área privada.</p><p>IBGE · <a href="https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/33_RJ/">CNEFE 2022</a> · <a href="https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2025/UFs/RJ/">Malha municipal 2025</a> · <a href="https://viacep.com.br/">ViaCEP</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Geofabrik, 2026</p></article>'
+  if(location.hash.startsWith('#metodologia'))view.querySelector('article')?.insertAdjacentHTML('beforeend','<section class="methodText"><h2>'+voronoiMethod[0]+'</h2>'+voronoiMethod.slice(1).map(v=>'<p>'+v+'</p>').join('')+'</section>')
  }catch(e){if(view.firstChild===initial)initial.querySelector('p').textContent='Base regional indisponível.'}
 }

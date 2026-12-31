@@ -24,7 +24,11 @@ function duContext(m,menu,key,regionTowns){
  const classes=n=>n===0?0:n<=100?1:n<=1000?2:n<=5000?3:n<=10000?4:5
  let pop,biz,density,visible=[],polys=[],errors=new Set()
  const active=()=>$('business').checked
- const choropleth=()=>opt.people&&opt.populationMode==='density'
+ const vor=voronoiLayer(m,menu,towns,reg,draw)
+
+ const choropleth=()=>!agencyMode()&&opt.people&&opt.populationMode==='density'
+ const needShapes=()=>choropleth()||agencyMode()
+ m.refreshAgency=update
  const radius=n=>Math.max(1.5,Math.sqrt(n/4203)*Math.min(11,Math.max(4,1.55*2**m.getZoom())))
  function reset(c,size){
   const ratio=Math.min(2,devicePixelRatio||1)
@@ -57,6 +61,8 @@ function duContext(m,menu,key,regionTowns){
   const z=2**m.getZoom(),origin=m.latLngToContainerPoint([0,0])
   visible=[];polys=[];legend.replaceChildren()
   const add=s=>legend.insertAdjacentHTML('beforeend',s)
+
+  vor.paint(bg,ctx,z,origin,pop,density)
   if(choropleth()&&density&&pop){
    bg.save();bg.translate(origin.x,origin.y);bg.scale(z,-z);bg.globalAlpha=opt.popOpacity/100
    bg.strokeStyle='#60656a';bg.lineWidth=.35/z
@@ -89,14 +95,15 @@ function duContext(m,menu,key,regionTowns){
    add('<span>'+br(pop.length)+' setores · '+br(pop.reduce((s,p)=>s+p[2],0))+' moradores</span><span>Clique no mapa para consultar um setor.</span>')
   }
   if(active()&&biz)businessCircles(ctx)
-  m.duHeight=(opt.people?190:0)+(active()?122:0)
-  const pending=opt.people&&!pop||active()&&!biz||choropleth()&&!density
+  m.duHeight=(opt.people?190:0)+(active()?122:0)+(agencyMode()?215:0)
+  const pending=opt.people&&!pop||active()&&!biz||needShapes()&&(!density||!pop)
   $('duStatus').textContent=pending?(errors.size?'Falha ao carregar as camadas. Tente novamente.':'Carregando camadas…'):''
  }
  m.duPaint=(c,w,h,under)=>c.drawImage(under?base:canvas,0,0,w,h)
  m.duPrint=(c,left,y)=>{
   c.save();c.fillStyle='#31373b';c.font='13px "Digi Sans", sans-serif'
   const line=(s,indent=0)=>{c.fillText(digiText(s),left+indent,y,278-indent);y+=22}
+  if(layer===10)y=vor.print(c,left,y)
   if(opt.people){
    line(choropleth()?'Densidade demográfica':'Habitantes por setor')
    line(choropleth()?'hab/km² · IBGE 2022':'IBGE · Censo 2022')
@@ -111,8 +118,10 @@ function duContext(m,menu,key,regionTowns){
  const loads={}
  function request(type,url,handle){
   if(loads[type])return
-  loads[type]=(typeof url==="function"?url():duLoad(url)).then(d=>{if(map!==m)return;handle(d);draw()}).catch(()=>{delete loads[type];errors.add(type);if(map===m)$('duStatus').textContent='Falha ao carregar as camadas. Tente novamente.'})
+  loads[type]=(typeof url==="function"?url():duLoad(url)).then(d=>{if(map!==m)return;handle(d);draw()}).catch(()=>{delete loads[type];errors.add(type);if(map===m&&agencyMode())vor.fail();if(map===m)$('duStatus').textContent='Falha ao carregar as camadas. Tente novamente.'})
  }
+ let geometry
+ const readShapes=()=>geometry??=duLoad("densidade-"+reg+".json?v=123").catch(e=>{geometry=null;throw e})
  function update(){
   for(const id of ['popOpacity','bizOpacity']){
    const l=$(id).parentElement;l.hidden=id==='popOpacity'?!opt.people:!active()
@@ -120,9 +129,14 @@ function duContext(m,menu,key,regionTowns){
   }
   $('populationMode').hidden=!opt.people
   $('variant').hidden=!active()
-  if(opt.people)request('people',readSectors,d=>{pop=towns.flatMap(name=>d[name].map(p=>[...p,name])).sort((a,b)=>Number(!a[2])-Number(!b[2])||((+a[3]%997)-(+b[3]%997)))})
+  vor.prepare(request,readSectors,readShapes)
+
+  const densityOption=$('populationMode').querySelector('option[value=density]')
+  densityOption.disabled=agencyMode()
+  $('populationMode').value=agencyMode()?'total':opt.populationMode
+  if(opt.people||agencyMode())request('people',readSectors,d=>{pop=towns.flatMap(name=>d[name].map(p=>[...p,name])).sort((a,b)=>Number(!a[2])-Number(!b[2])||((+a[3]%997)-(+b[3]%997)))})
   if(active())request('business',()=>Promise.all([duLoad('intensidade.json?v=123'),readSectors()]),([d,pts])=>{biz={...d,points:areas.flatMap(([name])=>pts[name])}})
-  if(choropleth())request('density','densidade-'+reg+'.json?v=123',data=>{
+  if(needShapes())request('density',readShapes,data=>{
    const shapes={}
    for(const [id,[value,paths]] of Object.entries(data)){
     const path=new Path2D()
@@ -158,6 +172,7 @@ function duContext(m,menu,key,regionTowns){
  m.on('click',e=>{
   const {lat:y,lng:x}=e.latlng
   const ctx=base.getContext('2d');ctx.save();ctx.resetTransform()
+  if(agencyMode()){vor.inspect(ctx,e);ctx.restore();return}
   const found=choropleth()?polys.find(q=>x>=q.x0&&x<=q.x1&&y>=q.y0&&y<=q.y1&&ctx.isPointInPath(q.path,x,y,'evenodd')):visible.filter(q=>q.p.distanceTo(e.containerPoint)<q.r+2).sort((a,b)=>a.p.distanceTo(e.containerPoint)-b.p.distanceTo(e.containerPoint))[0]
   ctx.restore()
   if(found){const box=document.createElement('div');box.textContent=found.name+' · '+found.id+' · '+br(found.n)+' '+digiText('moradores')+(choropleth()?' · '+br(found.value)+' hab/km²':'')+' · IBGE 2022';L.popup().setLatLng(e.latlng).setContent(box).openOn(m)}

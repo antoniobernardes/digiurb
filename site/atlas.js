@@ -17,6 +17,9 @@ const brief=['Fone Anker P20i','Air Fryer Britânia 11 L','Geladeira Brastemp 38
 const timeKeys=['Até 2','2 a 4','4 a 6','6 a 10','10 a 15','15 a 25','Acima de 25']
 const legends=[timeKeys,timeKeys,['Até 10','10 a 20','20 a 50','50 a 100','Acima de 100'],['5 de 6','6 de 6'],['Sem ganho','Até 2','2 a 4','4 a 7','Acima de 7'],['Até 1','1 a 2','2 a 3','3 a 5','Acima de 5']]
 const units=['Prazo (dias corridos)','Prazo (dias corridos)','Frete (R$)','Produtos com frete grátis','Dias antecipados','R$ por dia']
+layers[10]='População por agência'
+units[10]='Moradores potenciais'
+symbols[10]='dots'
 const median=a=>{a=a.filter(x=>x!=null).sort((a,b)=>a-b);let i=a.length/2;return a.length?(a[Math.floor(i)]+a[Math.ceil(i)-1])/2:null}
 const opts=(list,index)=>list.map((s,j)=>'<option value="'+j+'" '+(j===index?'selected':'')+'>'+s+'</option>').join('')
 const portal='https://digiurb-observatorio-ab.tony-bern.chatgpt.site/#privada'
@@ -33,6 +36,11 @@ function pointLegend(){
 }
 let streets=false,roadsPromise,infra=false,D,layer=0,map,pointsOn=false,labelsOn=true,focusCEP,temporal=0
 function render(){
+ if(['#mapa/agencias','#mapa/voronoi','#mapa/raio','#mapa/acesso'].includes(location.hash)){
+  layer=10;subregion='';regionId='sp';selectedCities.clear()
+  selectedCities.add('Sorocaba')
+  history.replaceState(null,'','#mapa')
+ }
  if(map){map.remove();map=null}
  $('view').onkeydown=$('view').onfullscreenchange=null
  if(location.hash!=='#mapa'){
@@ -199,7 +207,7 @@ function mapButtons(frame,menu,key,towns){
  return setMenu
 }
 function mapPage(){
- const available=[NO_INDICATOR,0,1,2]
+ const available=[NO_INDICATOR,0,1,2,10]
  if(!available.includes(layer))layer=0
  if(focusCEP&&!samplePointVisible(D.ceps[focusCEP.cep],D.ceps[focusCEP.cep].p[focusCEP.point]))selectedCities.clear()
  $('view').innerHTML='<div class="shell"><aside id="layerMenu" aria-label="Filtros do mapa"><div class="indicators"><label for="mobileLayer" class="label">Indicadores</label><select id="mobileLayer" class="mobile">'+available.map(i=>'<option value="'+i+'">'+layers[i]+'</option>').join('')+'</select><div id="choices">'+available.map(i=>'<button class="choice" data-layer="'+i+'">'+icon(symbols[i])+layers[i]+'</button>').join('')+'</div></div><div class="toggles overlays"><div class="label">Camadas complementares</div><label class="check">'+icon('streets')+'Arruamento<input type="checkbox" id="streets" '+(streets?'checked':'')+'></label><small id="streetSource" role="status"></small>'+samplingToggle()+[['names','Municípios',labelsOn]].map(([id,s,v])=>'<label class="check">'+icon(id)+s+'<input id="'+id+'" type="checkbox" '+(v?'checked':'')+'></label>').join('')+infrastructureToggle()+'</div></aside><div class="workspace"><div class="mapwrap"><div class="mapCaption"><div id="mapTitle"><h2 id="heading"></h2><small id="mapContext"></small><small id="mapDate"></small></div><div id="north">N</div></div><div id="map" aria-label="Mapa das cotações na Região Metropolitana de Sorocaba"></div><div class="mapTools"></div><div id="scale"></div><details id="mapKey"><summary>Legenda e fontes</summary><div id="legend"></div></details></div></div></div>'
@@ -321,6 +329,8 @@ function mapPage(){
   $('heading').textContent=layer===NO_INDICATOR?'':layers[layer].toLocaleUpperCase('pt-BR')
   $('mobileLayer').value=layer
   document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.layer)===layer))
+  m.refreshAgency()
+  if(agencyMode())return
   if(layer!==NO_INDICATOR)paintDates(pics,[[0,0],[D.H,D.W]])
   key.querySelector('summary').textContent=layer===NO_INDICATOR?'Legenda e fontes':units[layer]
   $('legend').innerHTML=(layer===NO_INDICATOR?'':legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span>')+pointLegend()+'<small class="sampleStats" title="Logradouros agrupados por nome e município">'+mapStats()+'</small>'+'<small id="mapCredits"></small>'
@@ -389,6 +399,7 @@ function methods(){
   "Fontes de dados e ferramentas"
  ]
 ]
+ sections.splice(2,0,voronoiMethod)
  const article=document.createElement('article')
  article.className='box notes'
  for(const [title,...paragraphs] of sections){

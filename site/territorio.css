@@ -39,3 +39,36 @@ body.sectionView #view .catalog .rank{position:absolute;top:0;right:2px;padding:
 .duUnit.depot{transform:rotate(45deg)}
 .duUnit.other{border-radius:2px}
 .duLogistics{background:none;border:0}
+.agencyBlock[hidden],.walkControls[hidden]{display:none!important}
+.agencyBlock{margin:10px 0 2px}
+.walkControls label{font-size:12px;font-weight:550}
+.walkControls>div{display:flex;gap:3px;margin:5px 0 10px;border:1px solid var(--map-border);padding:3px;border-radius:9px}
+.walkControls button{flex:1;font:inherit;font-size:12px;color:var(--map-text);background:transparent;border:0;border-radius:6px;min-height:30px;cursor:pointer}
+.walkControls button[aria-pressed=true]{background:#006d77;color:#fff}
+.agencySummary{background:#368f9617;padding:8px 10px;border-left:3px solid #18969c;font-size:12px;line-height:1.45}
+.agencySummary strong{font-size:20px;letter-spacing:-.5px;vertical-align:baseline;margin-right:3px}
+#layerMenu .agencyBlock small,#mapKey #legend>small{display:block;font-size:11px;line-height:1.4;margin:3px 0}
+.agencyScale{margin:10px 0 6px}
+.agencyScale>div{display:grid;grid-template-columns:repeat(6,1fr);font-size:10px;text-align:center;gap:1px}
+.agencyScale i,.agencyLegend i{display:inline-block;width:100%;height:10px;box-shadow:inset 0 0 0 1px #24424c1c;margin-bottom:3px}
+.agencyScale small i,.agencyLegend i{width:15px;margin:0 4px 0 0}
+.agencyLegend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin:8px 0}
+#legend .agencyLegend span{display:inline;font-size:12px}
+.agencyPopup>*{display:block;line-height:1.5}
+.agencyPopup strong{color:#006d77;font-size:24px}
+.agencyPopup small{font-size:12px}
+.agencyLegend{grid-column:1/-1}.agencyLegend>div{display:flex;gap:5px;align-items:center}
+.agencySummary strong{margin-right:6px}
+.atlasView #layerMenu[data-mode=all] #mobileLayer{font-size:12.5px;padding-right:24px}
+.agencySummary>small:last-child{margin-bottom:0}
+.agencyPopup span{font-size:13px}
+.vorPanel{margin:12px 0 6px}
+.vorPanel[hidden],.agencyBlock[hidden]{display:none!important}
+.vorPanel small{display:block;margin:6px 0;font-size:11px;line-height:1.35}
+.vorPanel select{width:100%;margin:5px 0}
+.vorScale,#mapKey .vorScale{display:flex;grid-column:1/-1;align-items:flex-end;justify-content:space-evenly;gap:5px;margin:5px 0 8px}
+.vorScale span,#mapKey .vorScale span{display:grid;text-align:center;font-size:11px;line-height:1.6;justify-items:center}
+
+.vorScale .popRamp{width:100%;display:block;padding:4px 0}
+.popRamp>div:first-child{height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px #0001}
+.popRamp>div+div{display:flex;justify-content:space-between;font-size:11px;margin-top:4px}

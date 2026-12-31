@@ -1,5 +1,257 @@
 const digiText=(()=>{
 const dictionary={
+"Nos setores habitados, a cor suaviza as estimativas das agências do município em uma grade de 200 m. Cada valor recebe peso inversamente proporcional ao quadrado da distância até a agência. Os pontos mostram as unidades e a consulta informa o total da área de influência da agência mais próxima. O modelo não considera travessias, rede viária, atendimento em municípios vizinhos, capacidade da unidade, preferências de compra ou volume real de encomendas.": [
+  "In inhabited tracts, estimates for agencies within each municipality are interpolated on a 200 m grid using inverse squared distance. Points mark agencies. Selecting a location shows the total population of the nearest agency’s catchment. The model excludes crossings, road networks, service in neighboring municipalities, agency capacity, shopping preferences and actual parcel volume.",
+  "En los sectores habitados, las estimaciones de las agencias del municipio se interpolan en una cuadrícula de 200 m por distancia inversa al cuadrado. Los puntos indican agencias. La consulta muestra el total del área de influencia de la agencia más cercana. El modelo excluye cruces, red vial, servicios en municipios vecinos, capacidad, preferencias de compra y volumen real de paquetes."
+ ],
+ "Estimativa de população · IBGE 2022 · Digi.Urb 2026": [
+  "Population estimate · IBGE 2022 · Digi.Urb 2026",
+  "Estimación de población · IBGE 2022 · Digi.Urb 2026"
+ ],
+ "Limites das áreas de influência": [
+  "Catchment boundaries",
+  "Límites de las áreas de influencia"
+ ],
+ "Clique no mapa ou escolha uma agência para consultar sua área de influência.": [
+  "Click the map or select an agency to see its catchment.",
+  "Pulse el mapa o elija una agencia para ver su área de influencia."
+ ],
+ "O vermelho indica menos moradores por agência e o azul indica mais.": [
+  "Red indicates fewer residents per agency and blue indicates more.",
+  "El rojo indica menos habitantes por agencia y el azul indica más."
+ ],
+ "Pontos indicam agências. Cinza indica setores sem moradores ou sem estimativa.": [
+  "Dots mark agencies. Gray indicates tracts without residents or estimates.",
+  "Los puntos indican agencias. El gris indica sectores sin habitantes o sin estimación."
+ ],
+ "Pontos indicam agências.": [
+  "Dots mark agencies.",
+  "Los puntos indican agencias."
+ ],
+"População potencial por agência": [
+  "Potential population per agency",
+  "Población potencial por agencia"
+ ],
+ "Cada agência recebe a parcela do município mais próxima dela em linha reta (polígono de Voronoi). Quando um setor censitário atravessa várias áreas, dividimos seus moradores proporcionalmente à área de cada parte, supondo distribuição uniforme dentro do setor. O arredondamento preserva o total de habitantes do município.": [
+  "Each agency is assigned the part of its municipality closest to it in a straight line (Voronoi polygon). Residents of census tracts spanning multiple polygons are split in proportion to area, assuming a uniform distribution within each tract. Rounding preserves municipal totals.",
+  "A cada agencia se le asigna la parte del municipio más cercana en línea recta (polígono de Voronoi). Los habitantes de sectores censales que cruzan varias áreas se reparten en proporción a la superficie de cada parte, suponiendo una distribución uniforme dentro del sector. El redondeo conserva el total municipal."
+ ],
+ "O modelo usa o Censo 2022 e 153 agências com coordenadas no cadastro de dezembro de 2026. Uma agência de Itapetininga ficou de fora por falta de coordenada validada. Municípios sem agências georreferenciadas ficam em cinza. Onde há só uma agência mapeada, ela recebe a população de todo o município.": [
+  "The model uses the 2022 Census and 153 agencies geolocated in December 2026. One agency in Itapetininga lacked validated coordinates and was excluded. Municipalities without geolocated agencies appear in gray. A single mapped agency receives the entire municipal population.",
+  "El modelo usa el Censo 2022 y 153 agencias georreferenciadas del registro de diciembre de 2026. Se excluyó una agencia en Itapetininga sin coordenadas validadas. Los municipios sin agencias georreferenciadas aparecen en gris. Si hay una sola agencia, se le asigna toda la población municipal."
+ ],
+ "A área do círculo representa a população potencial. O modelo não considera travessias, rede viária, atendimento em municípios vizinhos, capacidade da unidade, preferências de compra ou volume real de encomendas.": [
+  "Circle area represents potential population. The model excludes crossings, road networks, services in adjacent municipalities, agency capacity, shopping preferences and actual parcel volumes.",
+  "El área del círculo representa la población potencial. El modelo no considera cruces, red vial, atención en municipios vecinos, capacidad de las agencias, preferencias de compra ni volumen real de paquetes."
+ ],
+ "População por agência": [
+  "Population per agency",
+  "Población por agencia"
+ ],
+ "Moradores potenciais": [
+  "Potential residents",
+  "Residentes potenciales"
+ ],
+ "Voronoi municipal · IBGE 2022 · Digi.Urb 2026": [
+  "Municipal Voronoi · IBGE 2022 · Digi.Urb 2026",
+  "Voronoi municipal · IBGE 2022 · Digi.Urb 2026"
+ ],
+ "Áreas de influência": [
+  "Catchment areas",
+  "Áreas de influencia"
+ ],
+ "Consultar agência": [
+  "Select agency",
+  "Consultar agencia"
+ ],
+ "Clique em uma área ou escolha uma agência para consultar a estimativa.": [
+  "Click an area or select an agency to view its estimate.",
+  "Pulse un área o seleccione una agencia para ver la estimación."
+ ],
+ "habitantes por agência": [
+  "residents per agency",
+  "habitantes por agencia"
+ ],
+ "Menor e maior estimativa": [
+  "Lowest and highest estimates",
+  "Estimaciones mínima y máxima"
+ ],
+ "A área do círculo indica o número estimado de moradores por agência.": [
+  "Circle area shows estimated residents per agency.",
+  "El área del círculo indica la población estimada por agencia."
+ ],
+ "Proximidade em linha reta dentro do município. Cinza indica ausência de dados.": [
+  "Straight-line distance within municipal boundaries. Gray indicates missing data.",
+  "Distancia en línea recta dentro del municipio. El gris indica falta de datos."
+ ],
+ "setores com contribuição": [
+  "contributing tracts",
+  "sectores que aportan población"
+ ],
+ "População municipal": [
+  "Municipal population",
+  "Población municipal"
+ ],
+ "Média municipal": [
+  "Municipal average",
+  "Media municipal"
+ ],
+"Agências em raio de 1 km": [
+  "Agencies within 1 km",
+  "Agencias en un radio de 1 km"
+ ],
+ "Por 10 mil habitantes · Distância em linha reta": [
+  "Per 10,000 residents · Straight-line distance",
+  "Por 10 mil habitantes · Distancia en línea recta"
+ ],
+ "Clique em um setor para ver o raio de 1 km e o cálculo.": [
+  "Click a tract to see its 1 km radius and calculation.",
+  "Pulse un sector para ver el radio de 1 km y el cálculo."
+ ],
+ "Taxa por 10 mil moradores estimados no círculo. Branco indica zero agências cadastradas. Cinza indica dados insuficientes.": [
+  "Rate per 10,000 estimated residents in the circle. White means no registered agencies. Gray means insufficient data.",
+  "Tasa por 10 mil habitantes estimados en el círculo. Blanco indica cero agencias registradas. Gris indica datos insuficientes."
+ ],
+ "mediana dos setores": [
+  "median across tracts",
+  "mediana de los sectores"
+ ],
+ "setores sem agência no raio": [
+  "tracts without an agency in range",
+  "sectores sin agencia en el radio"
+ ],
+ "Cobertura parcial": [
+  "Partial coverage",
+  "Cobertura parcial"
+ ],
+ "Agências no raio": [
+  "Agencies in range",
+  "Agencias en el radio"
+ ],
+ "Moradores no raio": [
+  "Residents in range",
+  "Habitantes en el radio"
+ ],
+ "No raio móvel de 1 km, cada setor com moradores recebe uma taxa local. Centramos o círculo no ponto de referência do setor e usamos um ponto interno se a referência cair fora do polígono. Contamos as agências a até 1 km em linha reta, dividimos pela população estimada no círculo e multiplicamos por 10 mil.": [
+  "Each inhabited tract receives a local rate. The 1 km circle is centered at the tract reference point or an interior point if the reference falls outside. We divide the agency count within 1 km in a straight line by estimated residents in the circle and multiply by 10,000.",
+  "Cada sector habitado recibe una tasa local. Centramos el círculo de 1 km en el punto de referencia del sector o en un punto interior si la referencia queda fuera. Dividimos el número de agencias a 1 km o menos en línea recta por los habitantes estimados en el círculo y multiplicamos por 10 mil."
+ ],
+ "Para estimar a população, ponderamos os moradores de cada setor pela proporção da área dentro do círculo, supondo distribuição uniforme. Incluímos municípios vizinhos da base mesmo quando o filtro os oculta. Os círculos podem se sobrepor. A mediana atribui o mesmo peso a cada setor com estimativa.": [
+  "We weight tract populations by the fraction of area inside the circle, assuming uniform distribution. Neighboring municipalities in the study are included even when filtered out. Circles may overlap. Each tract with an estimate has equal weight in the median.",
+  "Ponderamos la población según la fracción de área de cada sector dentro del círculo, suponiendo una distribución uniforme. Incluimos los municipios vecinos del estudio aunque el filtro los oculte. Los círculos pueden superponerse. Cada sector con estimación tiene el mismo peso en la mediana."
+ ],
+ "Usamos 153 das 154 agências cadastradas. Falta uma coordenada validada em Itapetininga. Sinalizamos círculos com mais de 1% da área fora da cobertura, inclusive no litoral. Poucos moradores podem gerar taxas elevadas. A distância em linha reta não considera barreiras nem trajetos a pé.": [
+  "We use 153 of 154 registered agencies. One location in Itapetininga is unverified. Circles with over 1% of their area outside coverage are flagged, including on the coast. Small populations can produce high rates. Straight-line distance ignores barriers and walking routes.",
+  "Usamos 153 de 154 agencias. Falta validar una ubicación en Itapetininga. Señalamos los círculos con más del 1% de área fuera de cobertura, incluso en la costa. Pocos habitantes pueden generar tasas elevadas. La distancia en línea recta ignora barreras y rutas a pie."
+ ],
+"Agências por 10 mil habitantes": [
+  "Agencies per 10,000 residents",
+  "Agencias por 10 mil habitantes"
+ ],
+ "Acessibilidade às agências": [
+  "Access to agencies",
+  "Accesibilidad a las agencias"
+ ],
+ "Agências equivalentes por 10 mil hab.": [
+  "Equivalent agencies per 10,000 residents",
+  "Agencias equivalentes por 10 mil hab."
+ ],
+ "Sem dados": [
+  "No data",
+  "Sin datos"
+ ],
+ "Tempo a pé": [
+  "Walking time",
+  "Tiempo a pie"
+ ],
+ "Estimativa por setor": [
+  "Estimate by census tract",
+  "Estimación por sector"
+ ],
+ "Municípios · IBGE 2022 · Digi.Urb 2026": [
+  "Municipalities · IBGE 2022 · Digi.Urb 2026",
+  "Municipios · IBGE 2022 · Digi.Urb 2026"
+ ],
+ "por 10 mil habitantes": [
+  "per 10,000 residents",
+  "por 10 mil habitantes"
+ ],
+ "agências": [
+  "agencies",
+  "agencias"
+ ],
+ "municípios com registros": [
+  "municipalities with records",
+  "municipios con registros"
+ ],
+ "com acesso estimado": [
+  "with estimated access",
+  "con acceso estimado"
+ ],
+ "agências na malha": [
+  "agencies on the network",
+  "agencias en la red"
+ ],
+ "Índice por 10 mil habitantes": [
+  "Index per 10,000 residents",
+  "Índice por 10 mil habitantes"
+ ],
+ "Estimativa em malha de 50 m. Clique em um setor.": [
+  "50 m grid estimate. Click a tract.",
+  "Estimación en malla de 50 m. Haga clic en un sector."
+ ],
+ "Clique no município para consultar a taxa.": [
+  "Click a municipality to see its rate.",
+  "Haga clic en un municipio para ver su tasa."
+ ],
+ "Agências listadas por município. Municípios sem registros ficam sem dados.": [
+  "Agencies listed by municipality. Municipalities without records are marked as missing data.",
+  "Agencias por municipio. Los municipios sin registros aparecen sin datos."
+ ],
+ "2SFCA · Média das células viárias do setor. Branco indica acesso zero no cenário. Cinza indica dados insuficientes.": [
+  "2SFCA · Average across street cells in the tract. White indicates zero modeled access. Gray indicates insufficient data.",
+  "2SFCA · Media de las celdas viales del sector. Blanco indica acceso nulo en el escenario. Gris indica datos insuficientes."
+ ],
+ "Município sem registros": [
+  "No records for this municipality",
+  "Municipio sin registros"
+ ],
+ "Setor sem moradores": [
+  "Uninhabited tract",
+  "Sector sin habitantes"
+ ],
+ "Sem cobertura viária": [
+  "No road data",
+  "Sin cobertura vial"
+ ],
+ "Disponibilidade e acessibilidade às agências": [
+  "Agency availability and accessibility",
+  "Disponibilidad y accesibilidad de las agencias"
+ ],
+ "A taxa municipal divide o número de agências listadas em dezembro de 2026 pela população do Censo 2022 e multiplica o resultado por 10 mil. Atribuímos cada unidade ao município cadastrado. Excluímos depósitos e centros de distribuição. Nos municípios sem registros, a cobertura é incerta.": [
+  "We divide the agencies listed in December 2026 by the 2022 census population of the registered municipality and multiply by 10,000. Warehouses and distribution centers are excluded. Coverage is uncertain where no agencies were recorded.",
+  "Dividimos el número de agencias registradas en diciembre de 2026 por la población censada en 2022 en el municipio de registro y multiplicamos por 10 mil. Se excluyen depósitos y centros de distribución. La cobertura es incierta en municipios sin registros."
+ ],
+ "O índice de acessibilidade (2SFCA) considera 5, 10 ou 15 minutos a pé a 4,8 km/h. Para cada agência, dividimos 10 mil pela população estimada dentro do alcance. Em cada célula, somamos as contribuições das agências alcançáveis. O mapa mostra a média por setor, em agências equivalentes por 10 mil habitantes. Cada agência tem o mesmo peso.": [
+  "The 2SFCA index models 5, 10 or 15 minutes on foot at 4.8 km/h. Each agency contributes 10,000 divided by its estimated catchment population. We sum the contributions of reachable agencies at each cell and average these values by tract. The unit is equivalent agencies per 10,000 residents. Each agency has equal weight.",
+  "El índice 2SFCA considera 5, 10 o 15 minutos a pie a 4,8 km/h. Cada agencia aporta 10 mil divididos por la población estimada a su alcance. Sumamos las contribuciones de las agencias accesibles en cada celda y calculamos la media por sector, en agencias equivalentes por 10 mil habitantes. Cada agencia tiene el mismo peso."
+ ],
+ "Distribuímos os moradores de cada setor igualmente entre suas células viárias de 50 m. Calculamos os menores percursos entre centros de células vizinhas, inclusive diagonais, somando a distância de ligação da agência à malha. A rede considera o recorte regional completo, mesmo ao filtrar municípios. Pode haver efeitos de borda.": [
+  "We spread tract residents evenly across its 50 m street cells. Shortest paths join adjacent cell centers, including diagonals, plus the distance from the agency to the grid. The network covers the full region even when filtering municipalities. Edge effects are possible.",
+  "Distribuimos la población de cada sector por igual entre sus celdas viales de 50 m. Las rutas más cortas unen centros de celdas adyacentes, incluso en diagonal, más la distancia de la agencia a la malla. La red cubre la región completa incluso al filtrar municipios. Puede haber efectos de borde."
+ ],
+ "Das 154 unidades listadas, 151 entraram no cálculo de caminhada. Uma em Itapetininga não tem coordenada validada. Uma em Sorocaba e outra em Piedade ficaram a mais de 150 m da malha. Os setores sem moradores, sem células viárias ou em municípios sem registros ficam em cinza. Branco indica índice zero no modelo.": [
+  "Of 154 listed agencies, 151 entered the walking model. One in Itapetininga lacks validated coordinates. One in Sorocaba and one in Piedade are more than 150 m from the network. Gray indicates no residents, no street cells or a municipality without records. White means zero modeled access.",
+  "De 154 agencias, 151 entraron en el cálculo. Una de Itapetininga no tiene coordenadas validadas. Una de Sorocaba y otra de Piedade distan más de 150 m de la red. El gris indica sectores sin habitantes, sin celdas viales o en municipios sin registros. El blanco indica índice cero en el modelo."
+ ],
+ "O percentual no painel estima a parcela de moradores que alcança ao menos uma agência no tempo escolhido. A base considera apenas a população dos setores com estimativa. Os filtros territoriais alteram o resumo, sem recalcular as rotas ou eliminar agências vizinhas.": [
+  "The panel estimates the share of residents reaching at least one agency within the selected time, using only residents of tracts with estimates. Filters change the summary without recalculating paths or excluding neighboring agencies.",
+  "El panel estima el porcentaje de habitantes que alcanza al menos una agencia en el tiempo elegido. Solo incluye la población de sectores con estimaciones. Los filtros cambian el resumen sin recalcular trayectos ni excluir agencias vecinas."
+ ],
+ "A malha de ruas do atlas (IBGE em SP e © OpenStreetMap em RJ) é aproximada. A grade pode conectar vias separadas ou omitir caminhos, calçadas, travessias e barreiras. Os tempos são cenários exploratórios. O índice não mede capacidade de atendimento nem prazo de entrega.": [
+  "The street network (IBGE in SP and © OpenStreetMap in RJ) is approximate. The grid may connect separate streets or omit paths, sidewalks, crossings and barriers. Times are exploratory scenarios. The index does not measure service capacity or delivery times.",
+  "La red vial (IBGE en SP y © OpenStreetMap en RJ) es aproximada. La malla puede conectar vías separadas u omitir caminos, aceras, cruces y barreras. Los tiempos son escenarios exploratorios. El índice no mide capacidad de atención ni plazos de entrega."
+ ],
 "População absoluta": ["Total population", "Población absoluta"], "Densidade demográfica": ["Population density", "Densidad de población"], "Representação da população": ["Population display", "Representación de la población"], "Menor → maior concentração relativa": ["Lower → higher relative concentration", "Menor → mayor concentración relativa"], "A área do círculo indica a intensidade estimada no ponto de referência do setor. Não representa uma contagem de empresas.": ["Circle area shows estimated intensity at the tract reference point. It does not count businesses.", "El área del círculo indica la intensidad estimada en el punto de referencia del sector. No representa un recuento de empresas."], "Clique no mapa para consultar um setor.": ["Click the map to inspect a census tract.", "Haga clic en el mapa para consultar un sector."], "Setores sem moradores ficam sem círculo.": ["Uninhabited tracts have no circle.", "Los sectores sin habitantes quedan sin círculo."], "Círculos indicam agências, losangos indicam depósitos e quadrados indicam outras funções. A cor identifica a especialidade.": ["Circles mark agencies, diamonds mark warehouses and squares mark other functions. Color identifies the specialty.", "Los círculos indican agencias, los rombos depósitos y los cuadrados otras funciones. El color identifica la especialidad."], "◆ Distribuição e armazenagem": ["◆ Distribution and storage", "◆ Distribución y almacenamiento"],
 
 "Opacidade": ["Opacity", "Opacidad"], "Microempresas": ["Microenterprises", "Microempresas"], "Médias e grandes empresas": ["Medium and large businesses", "Medianas y grandes empresas"], "Todas as empresas (síntese)": ["All sizes combined", "Síntesis de todos los tamaños"], "Empresas · Sorocaba e Votorantim": ["Businesses · Sorocaba and Votorantim", "Empresas · Sorocaba y Votorantim"], "Média das intensidades relativas dos três grupos.": ["Mean relative intensity of the three groups.", "Media de las intensidades relativas de los tres grupos."], "Amplie para ver mais setores. Clique em um símbolo para consultar a população.": ["Zoom in for more census tracts. Select a symbol to see the population.", "Amplíe para ver más sectores. Seleccione un símbolo para consultar la población."], "IBGE · Censo 2022": ["IBGE · 2022 Census", "IBGE · Censo 2022"], "moradores": ["residents", "habitantes"], "Carregando camadas…": ["Loading layers…", "Cargando capas…"],
