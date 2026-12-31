@@ -1,0 +1,56 @@
+Hermes License 1.0
+
+Copyright (c) 2026 Lucas Ribeiro. All rights reserved except as granted below.
+
+1. Use. You may, free of charge, install and use this software (the "Library"),
+   unmodified, for any purpose, including commercial purposes.
+
+2. Applications. You may include the unmodified Library in an application or
+   service you build and distribute or make that application available to others
+   (for example, a compiled web application bundle, a container image or an
+   installed program), provided the Library is not offered as a separate,
+   standalone component and this license notice is kept with it.
+
+3. No modification. You may not modify, adapt, translate or create derivative
+   works of the Library.
+
+4. No redistribution. Except as allowed in section 2, you may not publish,
+   redistribute, sublicense, sell or otherwise make available the Library —
+   including as a package in a public or private registry, a fork or a copy of
+   its source code.
+
+5. Notice. You must keep this license and the copyright notice with every copy
+   of the Library.
+
+6. No warranty. The Library is provided "as is", without warranty of any kind,
+   express or implied. In no event shall the author be liable for any claim,
+   damages or other liability arising from the use of the Library.
+
+7. Third-party components. Some files in the Library are, or are derived from,
+   third-party software and fonts. They are identified in the NOTICE files, in
+   the LICENSES folders and in the font license files shipped with the package,
+   and remain under their own licenses. Nothing in this license limits the
+   rights those licenses grant for those parts.
+
+---
+
+Licença Hermes 1.0 (tradução de referência; em caso de divergência vale o texto em inglês)
+
+1. Uso. Você pode, gratuitamente, instalar e usar esta biblioteca, sem modificações,
+   para qualquer finalidade, inclusive comercial.
+2. Aplicações. Você pode incluir a biblioteca, sem modificações, numa aplicação ou
+   serviço seu e distribuir ou disponibilizar essa aplicação (por exemplo, o bundle de
+   um app web, uma imagem de container ou um programa instalado), desde que a biblioteca
+   não seja oferecida como componente avulso e este aviso de licença a acompanhe.
+3. Sem modificação. Você não pode modificar, adaptar, traduzir nem criar obras
+   derivadas da biblioteca.
+4. Sem redistribuição. Fora o permitido no item 2, você não pode publicar, redistribuir,
+   sublicenciar, vender ou disponibilizar a biblioteca — inclusive como pacote num
+   registry público ou privado, fork ou cópia do código-fonte.
+5. Aviso. Mantenha esta licença e o aviso de copyright em todas as cópias.
+6. Sem garantia. A biblioteca é fornecida "como está", sem garantia de qualquer tipo.
+7. Componentes de terceiros. Alguns arquivos da biblioteca são, ou derivam de, software
+   e fontes de terceiros. Eles estão identificados nos arquivos NOTICE, nas pastas
+   LICENSES e nos arquivos de licença das fontes que acompanham o pacote, e continuam
+   sob as licenças originais. Nada nesta licença limita os direitos que elas concedem
+   sobre essas partes.

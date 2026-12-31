@@ -1,0 +1,41 @@
+.atlasView #layerMenu[data-mode=all] .territory{order:0;margin:0;padding:0;border:0}
+.atlasView #layerMenu[data-mode=all] .indicators{margin-top:12px;padding-top:12px;border-top:1px solid var(--map-border)}
+#layerMenu .duNote,#mapKey .duKey{font-size:12px;line-height:1.45;display:block;margin:8px 0;white-space:normal}
+#layerMenu .check:has(input:disabled){opacity:.63}
+#layerMenu .duRange{width:100%;accent-color:#db570d;margin:5px 0}
+#layerMenu .duRange[hidden],#layerMenu .duExtra[hidden]{display:none!important}
+#layerMenu .duExtra{display:block;width:100%;font-size:13px;margin:6px 0}
+.duKey b,.duKey span{display:block;margin:5px 0}
+.duKey .ramp{background:linear-gradient(90deg,#ffd19a,#f5791b,#9d3503);height:8px}
+.duKey svg{vertical-align:middle;margin-right:10px}
+#layerMenu .regionField{width:100%}
+#layerMenu .check{cursor:pointer}
+#layerMenu .check input{flex-shrink:0}
+#layerMenu .duNote:empty,.duKey:empty{display:none!important}
+#layerMenu .duOpacity:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:1px 10px;margin:4px 0 10px 26px;font-size:12px}
+.duOpacity output{font-weight:650;font-variant-numeric:tabular-nums}
+.duOpacity input{grid-column:1/-1}
+#layerMenu .duOpacity[hidden]{display:none!important}
+#layerMenu #openBrazilMap[aria-pressed=true]{color:white}
+#layerMenu .duExtra{margin:6px 0 8px}
+body.sectionView #view .steps .methodText{padding:22px clamp(16px,2.2vw,36px);border:0;margin:0}
+.methodText+.methodText{border-top:1px solid var(--line)!important}
+body.sectionView #view .methodText h2{font:500 clamp(21px,1.7vw,27px)/1.2 "Digi Jost",sans-serif;letter-spacing:-.025em;text-transform:none;border:0;margin:0 0 12px;padding:0}
+body.sectionView #view .methodText p{max-width:88ch;font-size:16px;line-height:1.6;margin:0 0 10px;color:#414141}
+body.sectionView #view .catalog :is(td,th){text-align:center;vertical-align:middle;border:1px solid #e5e5e2}
+body.sectionView #view .catalog th{background:#f4f4f1;padding:15px 8px;font-weight:600}
+body.sectionView #view .catalog td:first-child{background:#fbfaf7;font-size:21px}
+body.sectionView #view .catalog .parcel{display:block;margin:0 auto 7px}
+body.sectionView #view .catalog .cellContents{display:flex;justify-content:center;align-items:center;gap:5px;text-align:center;color:#6f7375;font-size:13px}
+body.sectionView #view .catalog .cellContents .item{position:relative;display:flex;flex:1 1 0;width:auto;min-width:0;max-width:210px;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 3px;gap:7px;border-radius:8px;transition:background .2s}
+body.sectionView #view .catalog .item:hover{background:#fff7ef}
+body.sectionView #view .catalog .item img{display:block;height:clamp(78px,7vw,110px);width:100%;object-fit:contain;mix-blend-mode:multiply}
+body.sectionView #view .catalog .item a{display:block;color:#23272a;line-height:1.3;font-size:14px;font-weight:500}
+body.sectionView #view .catalog .item strong{display:block;margin-top:4px;font:600 14px "Digi Sans",sans-serif;color:#b54508}
+body.sectionView #view .catalog .rank{position:absolute;top:0;right:2px;padding:3px 7px;font-size:11px;border-radius:12px;color:#6a452b;background:#fff1df}
+@media(max-width:760px){body.sectionView #view .catalog td{padding:12px 8px;border-width:0 0 1px}body.sectionView #view .catalog .priceBand{text-align:center;width:100%}}
+.duUnit{border:1.7px solid #fff;box-shadow:0 0 0 1px #20283390;display:block;width:13px;height:13px}
+.duUnit.agency{border-radius:50%}
+.duUnit.depot{transform:rotate(45deg)}
+.duUnit.other{border-radius:2px}
+.duLogistics{background:none;border:0}

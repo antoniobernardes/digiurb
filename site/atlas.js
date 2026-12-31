@@ -11,6 +11,8 @@ icons.privada='M6 10V7a6 6 0 0 1 12 0v3M4 10h16v11H4zM12 14v3'
 icons.equipe='M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2M17 4a4 4 0 0 1 0 8M19 15q3 1 3 6'
 const tabs=['Mapas','Produtos','Metodologia','Quem somos','Área privada'],routes=['mapa','produtos','metodologia','equipe','privada']
 const layers=['Prazo do frete grátis','Prazo do frete pago','Valor do frete pago','Disponibilidade de frete grátis','Ganho de tempo','Custo por dia antecipado'],symbols=['clock','fast','price','truck','gain','cash']
+layers[NO_INDICATOR]='Sem indicador'
+symbols[NO_INDICATOR]='mapa'
 const brief=['Fone Anker P20i','Air Fryer Britânia 11 L','Geladeira Brastemp 385 L','Cabo USB-C para Lightning','Samsung Galaxy Fit3','Samsung Galaxy A17']
 const timeKeys=['Até 2','2 a 4','4 a 6','6 a 10','10 a 15','15 a 25','Acima de 25']
 const legends=[timeKeys,timeKeys,['Até 10','10 a 20','20 a 50','50 a 100','Acima de 100'],['5 de 6','6 de 6'],['Sem ganho','Até 2','2 a 4','4 a 7','Acima de 7'],['Até 1','1 a 2','2 a 3','3 a 5','Acima de 5']]
@@ -117,7 +119,7 @@ Object.assign(icons,{
 
 let mapAppearance='light'
 try{if(localStorage.getItem('digiurb-map-appearance')==='dark')mapAppearance='dark'}catch{}
-function mapButtons(frame,menu,key){
+function mapButtons(frame,menu,key,towns){
  const view=$('view')
  const button=(id,name,symbol)=>'<button type="button" id="'+id+'" aria-label="'+name+'" title="'+name+'">'+icon(symbol)+'</button>'
  const tools=frame.querySelector('.mapTools')
@@ -142,7 +144,7 @@ function mapButtons(frame,menu,key){
  $('mapLight').onclick=()=>applyAppearance('light')
  $('mapDark').onclick=()=>applyAppearance('dark')
  applyAppearance(mapAppearance)
- if(regionId!=='br')key.open=false
+ if(regionId!=='br'){key.open=false;duContext(map,menu,key,towns)}
  menu.insertAdjacentHTML('afterbegin','<div class="panelHeading"><h2 id="filterHeading">Camadas e filtros</h2>'+button('closeFilters','Fechar painel','closePanel')+'</div>')
  menu.setAttribute('aria-labelledby','filterHeading')
  for(const group of menu.querySelectorAll('.territory,.indicators,.overlays'))group.hidden=!group.children.length
@@ -197,7 +199,7 @@ function mapButtons(frame,menu,key){
  return setMenu
 }
 function mapPage(){
- const available=[0,1,2,4,5]
+ const available=[NO_INDICATOR,0,1,2]
  if(!available.includes(layer))layer=0
  if(focusCEP&&!samplePointVisible(D.ceps[focusCEP.cep],D.ceps[focusCEP.cep].p[focusCEP.point]))selectedCities.clear()
  $('view').innerHTML='<div class="shell"><aside id="layerMenu" aria-label="Filtros do mapa"><div class="indicators"><label for="mobileLayer" class="label">Indicadores</label><select id="mobileLayer" class="mobile">'+available.map(i=>'<option value="'+i+'">'+layers[i]+'</option>').join('')+'</select><div id="choices">'+available.map(i=>'<button class="choice" data-layer="'+i+'">'+icon(symbols[i])+layers[i]+'</button>').join('')+'</div></div><div class="toggles overlays"><div class="label">Camadas complementares</div><label class="check">'+icon('streets')+'Arruamento<input type="checkbox" id="streets" '+(streets?'checked':'')+'></label><small id="streetSource" role="status"></small>'+samplingToggle()+[['names','Municípios',labelsOn]].map(([id,s,v])=>'<label class="check">'+icon(id)+s+'<input id="'+id+'" type="checkbox" '+(v?'checked':'')+'></label>').join('')+infrastructureToggle()+'</div></aside><div class="workspace"><div class="mapwrap"><div class="mapCaption"><div id="mapTitle"><h2 id="heading"></h2><small id="mapContext"></small><small id="mapDate"></small></div><div id="north">N</div></div><div id="map" aria-label="Mapa das cotações na Região Metropolitana de Sorocaba"></div><div class="mapTools"></div><div id="scale"></div><details id="mapKey"><summary>Legenda e fontes</summary><div id="legend"></div></details></div></div></div>'
@@ -278,9 +280,11 @@ function mapPage(){
  m.createPane('land').style.zIndex=180
  L.polygon(selectedCities.size?citiesInView().map(c=>c[1]):D.border,{pane:'land',stroke:false,fillColor:'#d7dfdf',fillOpacity:1,interactive:false}).addTo(m)
  const labels=L.layerGroup().addTo(m),dots=L.layerGroup(),markers={},pics=L.layerGroup().addTo(m)
- citiesInView().forEach(([k,co])=>L.polygon(co,{color:selectedCities.size?'#15464b':'#264c52',opacity:selectedCities.size?1:.6,weight:selectedCities.size?1.5:.9,fill:false,interactive:false}).addTo(m))
+ const municipalLines=L.layerGroup()
+ citiesInView().forEach(([k,co])=>L.polygon(co,{color:selectedCities.size?'#15464b':'#264c52',opacity:selectedCities.size?1:.6,weight:selectedCities.size?1.5:.9,fill:false,interactive:false}).addTo(municipalLines))
  if(!selectedCities.size)L.polygon(D.border,{color:'#15464b',weight:1.7,fill:false,interactive:false}).addTo(m)
  function refresh(){
+  if(labelsOn)municipalLines.addTo(m);else municipalLines.remove()
   labels.clearLayers();let z=m.getZoom()
   if(labelsOn)for(const [k,co,pt] of citiesInView()){
    if((!selectedCities.size||selectedCities.size>8)&&z<.75&&!['Sorocaba','Itapetininga','Itu','Ibiúna','Tatuí','Piedade','Tapiraí','Tietê','Cerquilho','São Miguel Arcanjo','Pilar do Sul','São Roque','Boituva'].includes(k))continue
@@ -293,7 +297,7 @@ function mapPage(){
  let wide=wideMap(frame)
  const obs=new ResizeObserver(()=>{
   if(map!==m){obs.disconnect();return}
-  if(wide!==wideMap(frame)){wide=!wide;key.open=wide}
+  if(wide!==wideMap(frame)){wide=!wide;key.open=false}
   m.invalidateSize({animate:false})
   if(!focusCEP&&(selectedCities.size||m.getZoom()<.8))home()
  })
@@ -314,12 +318,12 @@ function mapPage(){
   m.closePopup();pics.clearLayers()
   $('mapContext').textContent=selectionName()
   $('mapDate').textContent='Plataforma A · '+date(shot())
-  $('heading').textContent=layers[layer].toLocaleUpperCase('pt-BR')
+  $('heading').textContent=layer===NO_INDICATOR?'':layers[layer].toLocaleUpperCase('pt-BR')
   $('mobileLayer').value=layer
   document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.layer)===layer))
-  paintDates(pics,[[0,0],[D.H,D.W]])
-  key.querySelector('summary').textContent=units[layer]
-  $('legend').innerHTML=legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span>'+pointLegend()+'<small class="sampleStats" title="Logradouros agrupados por nome e município">'+mapStats()+'</small>'+'<small id="mapCredits"></small>'
+  if(layer!==NO_INDICATOR)paintDates(pics,[[0,0],[D.H,D.W]])
+  key.querySelector('summary').textContent=layer===NO_INDICATOR?'Legenda e fontes':units[layer]
+  $('legend').innerHTML=(layer===NO_INDICATOR?'':legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span>')+pointLegend()+'<small class="sampleStats" title="Logradouros agrupados por nome e município">'+mapStats()+'</small>'+'<small id="mapCredits"></small>'
   updateCredits()
  }
  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{layer=Number(b.dataset.layer);show()})
@@ -388,9 +392,9 @@ function methods(){
  const article=document.createElement('article')
  article.className='box notes'
  for(const [title,...paragraphs] of sections){
-  const item=document.createElement('details')
+  const item=document.createElement('section');item.className='methodText'
   if(title==='Seleção dos endereços')item.dataset.sampling=''
-  const summary=document.createElement('summary')
+  const summary=document.createElement('h2')
   summary.textContent=title
   item.append(summary)
   for(const text of paragraphs){

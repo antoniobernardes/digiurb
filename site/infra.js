@@ -43,6 +43,7 @@ const distributionTypes=new Set(['Centro de distribuição','Armazenagem / depó
 const agencyTypes=new Set(['Agência'])
 const neutralPlatform=value=>typeof value==='string'?value.replace(/Agência do Mercado Livre/gi,'Agência').replace(/Mercado Livre|MercadoLibre|Mercado Libre/gi,'Plataforma A'):value
 let nationalOtherUnits=false
+function duShape(type){return agencyTypes.has(type)?'agency':distributionTypes.has(type)?'depot':'other'}
 function unitMarker(point,row,group){
  const popup=document.createElement('div')
  const name=document.createElement('strong')
@@ -53,7 +54,8 @@ function unitMarker(point,row,group){
   line.textContent=neutralPlatform(value)
   popup.append(line)
  }
- L.circleMarker(point,{radius:6,fillColor:logisticsColors[row[1]]||logisticsColors.Outro,fillOpacity:0.95,color:'#fff',weight:1.5})
+ const color=logisticsColors[row[1]]||logisticsColors.Outro
+ L.marker(point,{title:row[1],icon:L.divIcon({className:'duLogistics',iconSize:[13,13],html:'<span class="duUnit '+duShape(row[1])+'" style="background:'+color+'"></span>'})})
   .bindPopup(popup).addTo(group)
 }
 function unitLegend(container,labels,counts){
@@ -61,7 +63,7 @@ function unitLegend(container,labels,counts){
  const title=document.createElement('strong')
  title.textContent='Especialidades logísticas'
  const note=document.createElement('small')
- note.textContent='Cada círculo representa uma unidade. A cor indica a especialidade; o número indica quantas unidades desse tipo aparecem no recorte.'
+ note.textContent='Círculos indicam agências, losangos indicam depósitos e quadrados indicam outras funções. A cor identifica a especialidade.'
  container.append(title,note)
  for(const type of labels){
   const label=document.createElement('div')
@@ -69,7 +71,7 @@ function unitLegend(container,labels,counts){
   line.className='infra-key-line'
   const marker=document.createElement('span')
   marker.style.backgroundColor=logisticsColors[type]||logisticsColors.Outro
-  marker.className='infra-swatch'
+  marker.className='duUnit '+duShape(type)
   marker.setAttribute('aria-hidden','true')
   const name=document.createElement('b')
   name.textContent=type+' ('+counts.get(type)+')'
@@ -144,12 +146,11 @@ function infrastructureLayer(m,pointFor=r=>{
 }
 function nationalAtlas(){
  const key=$('mapKey'),frame=key.parentElement,menu=$('layerMenu')
- menu.innerHTML='<div class="territory"><label for="regionSelect" class="label">Região</label><select id="regionSelect"></select></div><div class="indicators"></div><div class="toggles overlays"><div class="label">Camadas complementares</div>'+infrastructureToggle(false)+'<label class="check">Outras especialidades logísticas<input id="nationalOtherUnits" type="checkbox" '+(nationalOtherUnits?'checked':'')+'></label></div>'
+ duBrazilMenu(menu)
  wireRegions()
- $('heading').textContent='DISTRIBUIÇÃO E ARMAZENAGEM'
  $('mapContext').textContent='Brasil'
- $('mapDate').textContent='Plataforma A'
- $('map').setAttribute('aria-label','Distribuição e armazenagem da Plataforma A no Brasil')
+ $('mapDate').textContent='Cadastro de estabelecimentos · 2026'
+ $('map').setAttribute('aria-label','Infraestrutura logística no Brasil')
  $('scale').hidden=true
  key.querySelector('summary').textContent='Legenda e fontes'
  key.open=wideMap(frame)
@@ -166,11 +167,7 @@ function nationalAtlas(){
   $('zoomPlus').disabled=m.getZoom()>=m.getMaxZoom()
   $('zoomMinus').disabled=m.getZoom()<=m.getMinZoom()
  })
- $('legend').textContent='Cadastro nacional da Plataforma A. A função das unidades classificadas como depósitos segue em verificação.'
- infrastructureLayer(m,r=>{
-  if(agencyTypes.has(r[1]))return null
-  return (distributionTypes.has(r[1])?infra:nationalOtherUnits)?[r[4],r[5]]:null
- },$('nationalOtherUnits'))
+ duBrazilMap(m,key)
  const observer=new ResizeObserver(()=>m.invalidateSize({animate:false}))
  observer.observe(frame)
  m.on('unload',()=>observer.disconnect())

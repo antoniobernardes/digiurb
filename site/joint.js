@@ -1,6 +1,10 @@
 'use strict'
 let sampleCache, jointVisible=false
-const sampleStyles=[null,['#f35200','Radial'],['#006d69','Hexagonal'],['#70289f','Ambas na mesma célula']]
+const sampleStyles=[null,
+ ['#d6895b','Amostragem radial',0.75],
+ ['#488c88','Amostragem hexagonal',0.65],
+ ['#916ca8','Amostragem hexagonal e radial',0.75]
+]
 function sampleGrid(){
  return sampleCache??=fetch('sampling-grid-1km.json?v=79').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{sampleCache=null;throw e})
 }
@@ -22,13 +26,14 @@ function jointLayer(m,geo,accept){
  legend.className='jointLegend'
  $('legend').before(legend)
  const pane=m.createPane('jointPane')
- pane.style.cssText='z-index:395;pointer-events:none'
+ // Acima do indicador (300), abaixo das vias (350) e dos limites e unidades (400).
+ pane.style.cssText='z-index:325;pointer-events:none'
  const canvas=L.DomUtil.create('canvas','leaflet-zoom-hide',pane)
  let active=false,revision=0
  const groups=[[],[],[],[]]
  let loaded=false
  function category(k){
-  return k===2?'Só hexagonal':k===1?'Só radial':sampleStyles[k][1]
+  return sampleStyles[k][1]
  }
  function describe(){
   legend.replaceChildren()
@@ -56,8 +61,8 @@ function jointLayer(m,geo,accept){
   ctx.save()
   for(const k of [2,1,3]){
    const size=Math.max(k===2?1.15:3.2,r*.93)
-   ctx.fillStyle=sampleStyles[k][0];ctx.strokeStyle='#fff';ctx.lineWidth=k===2?.4:.9
-   ctx.globalAlpha=k===2?.76:.98
+   ctx.fillStyle=sampleStyles[k][0];ctx.strokeStyle='#ffffff99';ctx.lineWidth=k===2?.35:.65
+   ctx.globalAlpha=sampleStyles[k][2]
    ctx.beginPath()
    for(const [a,b] of groups[k]){
     const x=origin.x+b*z,y=origin.y-a*z
@@ -105,9 +110,9 @@ function jointLayer(m,geo,accept){
  m.on('moveend zoomend resize',redraw)
  m.joint={paint,get visible(){return !!active},print(ctx,x,y){
   if(!active)return y
-  ctx.save();ctx.textAlign='left';ctx.font='bold 13px system-ui';ctx.fillStyle='#223337'
+  ctx.save();ctx.textAlign='left';ctx.font='bold 13px "Digi Sans", sans-serif';ctx.fillStyle='#223337'
   ctx.fillText(digiText('Pontos de amostragem'),x,y+=18)
-  ctx.font='13px system-ui'
+  ctx.font='13px "Digi Sans", sans-serif'
   for(const k of [2,1,3])if(groups[k].length){
    ctx.fillStyle=sampleStyles[k][0];ctx.fillRect(x,(y+=20)-10,12,12);ctx.fillStyle='#223337'
    ctx.fillText(digiText(category(k))+' · '+br(groups[k].length),x+18,y,258)

@@ -1,7 +1,8 @@
 
 'use strict'
+const NO_INDICATOR=6
 let regionId='sp',subregion='',rjNames=true,lastRegionalId='sp'
-const regionNames={sp:'R. M. de Sorocaba',vr:'Volta Redonda–Barra Mansa',cv:'Costa Verde'}
+const regionNames={sp:'RMS – Sorocaba',vr:'Volta Redonda–Barra Mansa',cv:'Costa Verde'}
 const centers={vr:[-22.5202,-44.0996],cv:[-23.0011,-44.3196]}
 const rjActive=()=>regionId==='vr'||regionId==='cv'
 const rjColors=['#12605f','#318e92','#6263ad','#a34b88','#bd511b']
@@ -10,32 +11,24 @@ const bandColor=b=>rjColors[Math.min(4,Math.floor(b/5))]
 function openNationalAtlas(){
  if(regionId!=='br')lastRegionalId=regionId
  regionId='br'
- infra=true
 }
 function wireRegions(){
  const select=$('regionSelect'),national=regionId==='br'
- const territory=select.closest('.territory')
- const button=document.createElement('button')
- button.type='button'
- button.id='openBrazilMap'
- button.className='btn'+(national?' primary':'')
- button.setAttribute('aria-pressed',String(national))
- button.textContent='Mapa do Brasil'
- territory.prepend(button)
- button.onclick=()=>{
-  if(national)regionId=lastRegionalId
-  else openNationalAtlas()
-  render()
- }
- select.replaceChildren(new Option('Selecione uma região','',national,national))
- select.firstElementChild.disabled=true
+ select.closest('.territory').querySelectorAll('.label').forEach(x=>{if(x.htmlFor==='regionSelect')x.textContent='Recorte geográfico';else if(x.textContent==='Recorte territorial')x.remove()})
+ const brButton=document.createElement('button')
+ brButton.id='openBrazilMap';brButton.className='btn';brButton.textContent='Brasil'
+ brButton.setAttribute('aria-pressed',String(national))
+ brButton.onclick=()=>{selectedCities.clear();subregion='';if(national)regionId=lastRegionalId;else openNationalAtlas();render()}
+ select.closest('.territory').prepend(brButton)
+ select.replaceChildren()
+ if(national){select.add(new Option('Selecione uma região',''));select.options[0].disabled=true}
  for(const [id,name] of Object.entries(regionNames))select.add(new Option(name,id))
  select.value=national?'':regionId
  select.onchange=()=>{
-  if(!Object.hasOwn(regionNames,select.value))return
-  regionId=select.value
-  subregion=''
   selectedCities.clear()
+  subregion=''
+  if(select.value==='br')openNationalAtlas()
+  else regionId=select.value
   render()
  }
  if(regionId==='vr'){
@@ -45,7 +38,7 @@ function wireRegions(){
  $('subregion').onchange=e=>{subregion=e.target.value;selectedCities.clear();render()}
  }
 }
-const regionalLayers=[0,1,2,4,5]
+const regionalLayers=[NO_INDICATOR,0,1,2]
 let rjStreets=false
 let rjSurveyPromise,rjGeomPromises={}
 function fetchRJ(path){return fetch('rj-atlas/'+path+'?v=54').then(r=>{if(!r.ok)throw Error('Base regional indisponível');return r.json()})}
@@ -92,7 +85,7 @@ async function regionalMap(){
  cityPicker(options.map(([k,t])=>[t.name]))
  menu.querySelector('.territory').append(menu.querySelector('.municipal'))
  wireRegions()
- const setMenu=mapButtons(frame,menu,key)
+ const setMenu=mapButtons(frame,menu,key,entries.map(([,t])=>t.name))
  const townKey=name=>name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  const townsVisible=new Set(entries.map(([,town])=>townKey(town.name)))
  const townIds=new Set(entries.map(([id])=>id))
@@ -128,7 +121,8 @@ async function regionalMap(){
  for(const [k,t] of entries)L.polygon(g.towns[k].rings,{color:'#264c52',weight:1,opacity:.75,fill:false,interactive:false}).addTo(zone)
  function names(){
   labels.clearLayers()
-  if(!rjNames)return
+  if(!rjNames){zone.remove();return}
+  zone.addTo(m)
   const used=[]
   for(const [k,t] of entries){
    const p=m.latLngToContainerPoint(g.towns[k].label)
@@ -153,12 +147,12 @@ async function regionalMap(){
  road.set(rjStreets)
  function legend(){
 
-  key.querySelector('summary').textContent=units[layer]
-  $('legend').innerHTML=legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span><small>Tons claros: suporte de um único CEP.</small>'+'<small class="sampleStats">'+br(total)+' endereços na amostra · '+entries.length+' municípios</small><small id="mapCredits"><div>Rodada parcial · Plataforma A, '+date(survey.date)+'</div><div>Grade 200 m · IDW condicionada à acessibilidade viária · mar e ilhas excluídos.</div><div>IBGE, CNEFE 2022, malha 2025; ViaCEP; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Geofabrik 2026.</div>'+(rjStreets?'<div><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a></div>':'')+'<div>Antonio Bernardes · Digi.Urb, 2026.</div></small>'
+  key.querySelector('summary').textContent=layer===NO_INDICATOR?'Legenda e fontes':units[layer]
+  $('legend').innerHTML=(layer===NO_INDICATOR?'':legends[layer].map((s,j)=>'<span><i style="background:'+D.colors[layer][j]+'"></i>'+s+'</span>').join('')+'<span><i style="background:#d7dfdf"></i>Sem estimativa</span><small>Tons claros: suporte de um único CEP.</small>')+'<small class="sampleStats">'+br(total)+' endereços na amostra · '+entries.length+' municípios</small><small id="mapCredits"><div>Rodada parcial · Plataforma A, '+date(survey.date)+'</div><div>Grade 200 m · IDW condicionada à acessibilidade viária · mar e ilhas excluídos.</div><div>IBGE, CNEFE 2022, malha 2025; ViaCEP; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Geofabrik 2026.</div>'+(rjStreets?'<div><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a></div>':'')+'<div>Antonio Bernardes · Digi.Urb, 2026.</div></small>'
  }
  function show(){
-  m.closePopup();pics.clearLayers();raster(String(layer),'rjColors').addTo(pics)
-  $('heading').textContent=layers[layer].toLocaleUpperCase('pt-BR')
+  m.closePopup();pics.clearLayers();if(layer!==NO_INDICATOR)raster(String(layer),'rjColors').addTo(pics)
+  $('heading').textContent=layer===NO_INDICATOR?'':layers[layer].toLocaleUpperCase('pt-BR')
   $('mapContext').textContent=title.length>52?regionNames[reg]+' · '+entries.length+' municípios':title
   $('mapDate').textContent='Plataforma A · '+date(survey.date)+' · Rodada parcial'
   $('mobileLayer').value=layer;document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.layer)===layer))

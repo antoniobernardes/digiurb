@@ -1,0 +1,29 @@
+@trismegisto/maps
+============
+
+O código deste pacote (projeção, grade de tiles, vista, gestos, vetores e leitura de GeoJSON) foi escrito do zero
+("clean room"), a partir de normas públicas (EPSG:3857, RFC 7946 para GeoJSON, as normas da web do W3C/WHATWG).
+Nenhum código de terceiros é lido, copiado ou redistribuído. Os créditos abaixo são dos DADOS embutidos.
+
+-------------------------------------------------------------------------------
+Mapas base embutidos (hm-map-basemap, hm-map-choropleth, basemaps/*, tools/basemap)
+-------------------------------------------------------------------------------
+
+Países do mundo (pontos de entrada basemaps/world e basemaps/world-50m):
+
+- Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.
+  Natural Earth v5.1.2, Admin 0 – Countries, escalas 1:110m e 1:50m
+  https://www.naturalearthdata.com/  —  https://github.com/nvkelso/natural-earth-vector
+  Domínio público (https://www.naturalearthdata.com/about/terms-of-use/); o crédito é opcional e é dado
+  assim mesmo. Os dados foram simplificados, quantizados e a Antártida foi removida.
+
+Brasil — regiões, unidades da federação, mesorregiões, microrregiões e municípios (basemaps/br,
+basemaps/br-mesorregioes, basemaps/br-microrregioes, basemaps/br-municipios/*):
+
+- Instituto Brasileiro de Geografia e Estatística (IBGE), Malha Municipal 2022, obtida pela API de
+  malhas v3 (https://servicodados.ibge.gov.br/api/docs/malhas?versao=3), e nomes/hierarquia da API de
+  localidades v1 (https://servicodados.ibge.gov.br/api/docs/localidades).
+
+Fonte: IBGE. Os dados foram transformados (níveis acima do município obtidos por dissolução da malha
+municipal, geometria simplificada e quantizada); o IBGE não endossa este produto. Os créditos
+"Natural Earth" e "IBGE" são exibidos na atribuição do mapa conforme a camada.
